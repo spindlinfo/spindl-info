@@ -84,6 +84,8 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
         <a class="button btn-mlynar" id="lnk-skialpy" href="skialpy.html?lang=cs">🎿 Skialpinismus</a>
         <a class="button btn-mlynar" id="lnk-bezky" href="bezky.html?lang=cs">❄️ Běžecké lyžování</a>
         <a class="button btn-mlynar" id="lnk-rentals" href="pujcovny.html?lang=cs">🎿 Půjčovny vybavení</a>
+        <a class="button btn-mlynar" id="lnk-schools" href="skoly.html?lang=cs">🎿 Lyžařské školy</a>
+        <a class="button btn-mlynar" id="lnk-walks" href="zimnipesi.html?lang=cs">🥾 Zimní pěší výlety</a>
         <a class="button btn-mlynar" id="lnk-winter-attractions" href="atrakce.html?lang=cs&amp;season=winter">🛷 Zimní atrakce</a>
         <div class="section-title" id="sec-summer">☀️ Letní aktivity</div>
         <button class="button btn-mlynar" id="btn-tourism" type="button" onclick="toggleTourism()" aria-expanded="false">🥾 Turistika</button>
@@ -96,6 +98,10 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
         </div>
         <a class="button btn-mlynar" id="lnk-cyklo" href="cyklo.html?lang=cs">🚴 Cykloturistika</a>
         <a class="button btn-mlynar" id="lnk-atrakce" href="atrakce.html?lang=cs&amp;season=summer">🎡 Letní atrakce</a>
+
+        <div class="section-title" id="sec-year-round">Celoročně</div>
+        <a class="button btn-mlynar" id="lnk-wellness" href="wellness.html?lang=cs">🏊 Bazény, wellness a sauny</a>
+        <a class="button btn-mlynar" id="lnk-events" href="akce.html?lang=cs">📅 Kalendář akcí</a>
 
         <div class="section-title" id="txt-sec-weather">Webkamery & Počasí</div>
         <a class="button btn-news" id="lnk-cams" href="#" target="_blank">🎥 Webkamery Špindl</a>
@@ -403,6 +409,15 @@ function setLang(lang) {
   updateEl('lnk-atrakce', 'innerText', t.atrakceBtn);
   const seasonalLabels = {"cs":["❄️ Zimní aktivity","☀️ Letní aktivity","🛷 Zimní atrakce","🎡 Letní atrakce"],"de":["❄️ Winteraktivitäten","☀️ Sommeraktivitäten","🛷 Winterattraktionen","🎡 Sommerattraktionen"],"pl":["❄️ Aktywności zimowe","☀️ Aktywności letnie","🛷 Atrakcje zimowe","🎡 Atrakcje letnie"],"en":["❄️ Winter activities","☀️ Summer activities","🛷 Winter attractions","🎡 Summer attractions"]}[lang] || ["❄️ Winter activities","☀️ Summer activities","🛷 Winter attractions","🎡 Summer attractions"];
   updateEl('sec-winter', 'innerText', seasonalLabels[0]);
+  updateEl('lnk-schools', 'innerText', ({"cs":"🎿 Lyžařské školy","de":"🎿 Skischulen","pl":"🎿 Szkoły narciarskie","en":"🎿 Ski schools"})[lang]);
+  updateEl('lnk-schools', 'href', 'skoly.html?lang=' + lang);
+  updateEl('lnk-walks', 'innerText', ({"cs":"🥾 Zimní pěší výlety","de":"🥾 Winterwanderungen","pl":"🥾 Zimowe wycieczki piesze","en":"🥾 Winter walks"})[lang]);
+  updateEl('lnk-walks', 'href', 'zimnipesi.html?lang=' + lang);
+  updateEl('lnk-wellness', 'innerText', ({"cs":"🏊 Bazény, wellness a sauny","de":"🏊 Schwimmbäder, Wellness und Saunen","pl":"🏊 Baseny, wellness i sauny","en":"🏊 Pools, wellness and saunas"})[lang]);
+  updateEl('lnk-wellness', 'href', 'wellness.html?lang=' + lang);
+  updateEl('lnk-events', 'innerText', ({"cs":"📅 Kalendář akcí","de":"📅 Veranstaltungskalender","pl":"📅 Kalendarz wydarzeń","en":"📅 Events calendar"})[lang]);
+  updateEl('lnk-events', 'href', 'akce.html?lang=' + lang);
+  updateEl('sec-year-round', 'innerText', ({cs:'Celoročně',de:'Ganzjährig',pl:'Cały rok',en:'Year-round'})[lang]);
   updateEl('lnk-skipasy', 'innerText', ({"cs":"⛷️ Lyžování a skipasy","de":"⛷️ Skifahren und Skipässe","pl":"⛷️ Narty i skipassy","en":"⛷️ Skiing and ski passes"})[lang]);
   updateEl('lnk-skipasy', 'href', 'skipasy.html?lang=' + lang);
   updateEl('sec-summer', 'innerText', seasonalLabels[1]);
