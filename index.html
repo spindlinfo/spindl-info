@@ -80,6 +80,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
         
         <div class="section-title" id="txt-sec-tourism">Aktivity ve Špindlerově Mlýně</div>
         <div class="section-title" id="sec-winter">❄️ Zimní aktivity</div>
+        <a class="button btn-mlynar" id="lnk-skipasy" href="skipasy.html?lang=cs">⛷️ Lyžování a skipasy</a>
         <a class="button btn-mlynar" id="lnk-skialpy" href="skialpy.html?lang=cs">🎿 Skialpinismus</a>
         <a class="button btn-mlynar" id="lnk-bezky" href="bezky.html?lang=cs">❄️ Běžecké lyžování</a>
         <a class="button btn-mlynar" id="lnk-rentals" href="pujcovny.html?lang=cs">🎿 Půjčovny vybavení</a>
@@ -402,6 +403,8 @@ function setLang(lang) {
   updateEl('lnk-atrakce', 'innerText', t.atrakceBtn);
   const seasonalLabels = {"cs":["❄️ Zimní aktivity","☀️ Letní aktivity","🛷 Zimní atrakce","🎡 Letní atrakce"],"de":["❄️ Winteraktivitäten","☀️ Sommeraktivitäten","🛷 Winterattraktionen","🎡 Sommerattraktionen"],"pl":["❄️ Aktywności zimowe","☀️ Aktywności letnie","🛷 Atrakcje zimowe","🎡 Atrakcje letnie"],"en":["❄️ Winter activities","☀️ Summer activities","🛷 Winter attractions","🎡 Summer attractions"]}[lang] || ["❄️ Winter activities","☀️ Summer activities","🛷 Winter attractions","🎡 Summer attractions"];
   updateEl('sec-winter', 'innerText', seasonalLabels[0]);
+  updateEl('lnk-skipasy', 'innerText', ({"cs":"⛷️ Lyžování a skipasy","de":"⛷️ Skifahren und Skipässe","pl":"⛷️ Narty i skipassy","en":"⛷️ Skiing and ski passes"})[lang]);
+  updateEl('lnk-skipasy', 'href', 'skipasy.html?lang=' + lang);
   updateEl('sec-summer', 'innerText', seasonalLabels[1]);
   updateEl('lnk-rentals', 'innerText', ({"cs":"🎿 Půjčovny vybavení","de":"🎿 Ausrüstungsverleih","pl":"🎿 Wypożyczalnie sprzętu","en":"🎿 Equipment rental"})[lang]);
   updateEl('lnk-rentals', 'href', 'pujcovny.html?lang=' + lang);
