@@ -1,0 +1,38 @@
+name: Refresh public parking availability
+on:
+  schedule:
+    - cron: '7,22,37,52 5-21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: spindl-parking-live
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate public parking counts
+        run: |
+          python3 scripts/fetch_parking.py --test
+          python3 scripts/fetch_parking.py > "$RUNNER_TEMP/parking.json"
+      - name: Publish latest data on a separate cache branch
+        env:
+          CACHE_BRANCH: spindl-parking-live
+        run: |
+          git config user.name "spindl-parking[bot]"
+          git config user.email "spindl-parking[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$CACHE_BRANCH" >/dev/null; then
+            git fetch --depth=1 origin "$CACHE_BRANCH"
+            git switch --detach FETCH_HEAD
+            test "$(git ls-tree --name-only HEAD)" = "parking.json"
+            git switch -c "$CACHE_BRANCH"
+          else
+            git switch --orphan "$CACHE_BRANCH"
+          fi
+          cp "$RUNNER_TEMP/parking.json" parking.json
+          git add parking.json
+          git commit -m "Refresh parking availability"
+          git push origin "HEAD:refs/heads/$CACHE_BRANCH"
