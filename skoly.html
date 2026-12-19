@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12204a"><title>SPINDL info</title><link rel="manifest" href="manifest.json"><script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ8FH9BRE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PJQ8FH9BRE');
+</script><style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #12204a; display: flex; align-items: flex-start; justify-content: center; padding: 15px; color: #333; }
+.card { width: 100%; max-width: 430px; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center; position: relative; }
+.top { background: #12b800; padding: 28px 20px 24px; }
+.logo-box { width: 100%; max-width: 260px; margin: 0 auto 10px; }
+.logo-box img { width: 100%; height: auto; display: block; }
+.subtitle { color: #ffffff; font-size: 15px; font-weight: 700; opacity: 0.96; }
+.content { padding: 22px 18px; }
+.button { display: block; width: 100%; color: #ffffff; text-decoration: none; padding: 15px; border-radius: 12px; font-size: 15px; font-weight: 800; margin-bottom: 12px; border: none; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); line-height: 1.2; text-align: center; }
+.button:active { transform: translateY(2px); box-shadow: none; }
+.btn-main { background: #12204a; color: white !important; }
+.btn-map { background: #12b800; color: #ffffff !important; }
+.btn-web { background: #12204a; color: #ffffff !important; }
+.button-row { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 2px; }
+.section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #a0a0a0; margin: 22px 0 12px; display: flex; align-items: center; justify-content: center; letter-spacing: 1px; }
+.section-title::before, .section-title::after { content: ""; flex: 1; height: 1px; background: #eee; margin: 0 10px; }
+.hero-title { color: #12204a; font-size: 25px; line-height: 1.05; margin: 0 0 10px; font-weight: 900; letter-spacing: -0.6px; }
+.hero-lead { color: #555; font-size: 14px; line-height: 1.5; margin: 0 0 12px; text-align: left; }
+.tap-hint { background: #f0f2f5; border-radius: 12px; color: #555; font-size: 12.5px; line-height: 1.45; padding: 10px 12px; margin: 0 0 12px; text-align: left; border-left: 5px solid #12b800; }
+.notice-hint { background: #fff8e8; border-left-color: #f2a900; color: #4a3a10; font-weight: 650; }
+.route-card { background: #f8f9fa; border-radius: 14px; margin-bottom: 11px; text-align: left; border-left: 5px solid #12b800; box-shadow: 0 4px 12px rgba(0,0,0,0.04); overflow: hidden; }
+.route-trigger { appearance: none; -webkit-appearance: none; width: 100%; background: transparent; border: 0; padding: 14px 13px; text-align: left; cursor: pointer; display: block; }
+.route-trigger:active { background: #eef2f4; }
+.route-head { display: flex; gap: 10px; align-items: flex-start; }
+.route-number { width: 32px; height: 32px; border-radius: 10px; background: #12204a; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: 0 0 32px; font-size: 14px; }
+.route-main { flex: 1; min-width: 0; }
+.route-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.route-title { margin: 0; color: #12204a; font-size: 17px; line-height: 1.15; font-weight: 900; }
+.route-type { margin-top: 3px; color: #666; font-size: 12px; font-weight: 700; line-height: 1.3; }
+.chevron { color: #12204a; font-size: 18px; font-weight: 900; line-height: 1; transition: transform .2s ease; margin-top: 1px; }
+.route-card.open .chevron { transform: rotate(180deg); }
+.quick-stats { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 6px; margin: 11px 0 0; }
+.quick-stat { background: #ffffff; border: 1px solid #eee; border-radius: 9px; padding: 7px 8px; min-width: 0; }
+.quick-label { display: block; color: #888; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+.quick-value { display: block; color: #12204a; font-size: 12.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.route-details { display: none; padding: 0 13px 14px 13px; border-top: 1px solid #e8eaed; }
+.route-card.open .route-details { display: block; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 13px 0 12px; }
+.stat { background: #ffffff; border-radius: 10px; padding: 9px 10px; border: 1px solid #eee; }
+.stat-label { display: block; color: #888; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+.stat-value { color: #12204a; font-weight: 900; font-size: 15px; }
+.route-desc { margin: 0 0 11px; color: #333; font-size: 13px; line-height: 1.5; }
+.footer { font-size: 12px; color: #999; margin-top: 20px; border-top: 1px solid #eee; padding: 18px 18px 22px; line-height: 1.45; }
+.footer a { color: #12b800; text-decoration: none; font-weight: 800; }
+.footer-note { margin: 8px 0 0; }
+@media (max-width: 360px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .quick-stats { grid-template-columns: 1fr 1fr; }
+  .hero-title { font-size: 23px; }
+}
+</style><style>details.route-card summary{list-style:none}details.route-card summary::-webkit-details-marker{display:none}details.route-card[open] .chevron{transform:rotate(180deg)}.item-body{padding:0 13px 10px}.item-body .button{padding:12px;font-size:13px}</style></head><body><main class="card"><section class="top"><div class="logo-box"><img src="hora.png" alt="SPINDL info"></div><div class="subtitle" id="subtitle"></div></section><section class="content" id="content"></section><div class="footer"><a href="https://www.spindleruv-mlyn.com/">WWW.SPINDLERUV-MLYN.COM</a></div></main><script>
+const data={"title":{"cs":"🎿 Lyžařské školy","de":"🎿 Skischulen","pl":"🎿 Szkoły narciarskie","en":"🎿 Ski schools"},"lead":{"cs":"Přehled škol podle městského seznamu a webů provozovatelů. Výuku, ceny, jazyky a volné termíny ověřte přímo u školy.","de":"Skischulen laut Stadtverzeichnis und Anbieter-Websites. Unterricht, Preise, Sprachen und Termine direkt erfragen.","pl":"Szkoły według wykazu miejskiego i stron operatorów. Lekcje, ceny, języki i terminy ustal bezpośrednio ze szkołą.","en":"Schools listed by the city and operators. Confirm lessons, prices, languages and availability directly."},"notice":{"cs":"Před koupí skipasu zjistěte, zda ho potřebujete na první lekci.","de":"Vor dem Skipasskauf fragen, ob er für die erste Stunde nötig ist.","pl":"Przed zakupem skipassu sprawdź, czy potrzebujesz go na pierwszą lekcję.","en":"Before buying a ski pass, ask whether you need one for the first lesson."},"items":[{"name":"DEMOTEAM.cz","sub":"Svatopetrská 297","tel":"+420 602 726 360","links":[{"label":{"cs":"🌐 Web a informace","de":"🌐 Website und Infos","pl":"🌐 Strona i informacje","en":"🌐 Website and information"},"url":"https://demoteam.cz/"}]},{"name":"MAJA SPORT","sub":"Labská 84","tel":"+420 499 523 339","links":[{"label":{"cs":"🌐 Web a informace","de":"🌐 Website und Infos","pl":"🌐 Strona i informacje","en":"🌐 Website and information"},"url":"https://www.majasport.cz/cz/"}]},{"name":"SK Loquita’s","sub":"Špindlerův Mlýn 11","tel":"+420 775 957 797","links":[{"label":{"cs":"🌐 Web a informace","de":"🌐 Website und Infos","pl":"🌐 Strona i informacje","en":"🌐 Website and information"},"url":"https://www.loquitas.org/"}]},{"name":"Ski Krakonoš / SportMixer","sub":"Bedřichov 70 · Hotel Montana","tel":null,"links":[{"label":{"cs":"🌐 Web a informace","de":"🌐 Website und Infos","pl":"🌐 Strona i informacje","en":"🌐 Website and information"},"url":"https://www.skikrakonos.cz/cs"}]},{"name":"Ski school V.I.P.","sub":"Bedřichov 93 · Hotel Lesana","tel":"+420 603 708 099","links":[{"label":{"cs":"🌐 Web a informace","de":"🌐 Website und Infos","pl":"🌐 Strona i informacje","en":"🌐 Website and information"},"url":"https://www.skischoolvip.cz/"}]},{"name":"SKOL MAX","sub":"Svatopetrská 297","tel":"+420 499 467 101","links":[{"label":{"cs":"🌐 Web a informace","de":"🌐 Website und Infos","pl":"🌐 Strona i informacje","en":"🌐 Website and information"},"url":"https://www.skiareal.cz/lyzarska-skola"}]},{"name":"Snowmonkey","sub":"Špindlerův Mlýn 168","tel":"+420 776 184 827","links":[{"label":{"cs":"🌐 Web a informace","de":"🌐 Website und Infos","pl":"🌐 Strona i informacje","en":"🌐 Website and information"},"url":"https://www.skischoolspindleruvmlyn.com/"}]},{"name":"Yellow Point","sub":"Svatopetrská 125 · Hotel Lomnice","tel":"+420 731 160 152","links":[{"label":{"cs":"🌐 Web a informace","de":"🌐 Website und Infos","pl":"🌐 Strona i informacje","en":"🌐 Website and information"},"url":"https://www.yellow-point.cz/"}]}],"links":[{"label":{"cs":"Městský přehled škol","de":"Städtisches Schulverzeichnis","pl":"Miejski wykaz szkół","en":"City directory of schools"},"url":"https://www.mestospindleruvmlyn.cz/lyzarske-skoly"},{"label":{"cs":"Půjčovny vybavení","de":"Ausrüstungsverleih","pl":"Wypożyczalnie sprzętu","en":"Equipment rental"},"url":"pujcovny.html"}]},labels={"back":{"cs":"⬅ Zpět na hlavního průvodce","de":"⬅ Zurück zum Hauptführer","pl":"⬅ Powrót do przewodnika","en":"⬅ Back to main guide"},"call":{"cs":"☎ Zavolat","de":"☎ Anrufen","pl":"☎ Zadzwoń","en":"☎ Call"},"external":{"cs":"Externí weby mohou být pouze v češtině.","de":"Externe Seiten ggf. nur auf Tschechisch.","pl":"Strony zewnętrzne mogą być tylko po czesku.","en":"External websites may be Czech only."}};
+const langs=["cs","de","pl","en"],requested=new URLSearchParams(location.search).get("lang"),lang=langs.includes(requested)?requested:"cs";
+const t=x=>typeof x==="string"?x:x?.[lang]||"",esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function btn(l){let url=l.url,ext=url.startsWith("https:");if(!ext)url+=(url.includes("?")?"&":"?")+"lang="+lang;return '<a class="button btn-main" href="'+esc(url)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(t(l.label))+'</a>';}
+document.documentElement.lang=lang;document.title="SPINDL info – "+t(data.title);document.getElementById("subtitle").textContent=t(data.title);
+document.getElementById("content").innerHTML=btn({label:labels.back,url:"index.html"})+'<h1 class="hero-title">'+esc(t(data.title))+'</h1><p class="hero-lead">'+esc(t(data.lead))+'</p>'+(data.notice?'<div class="tap-hint notice-hint">'+esc(t(data.notice))+'</div>':'')+(data.links||[]).map(btn).join("")+data.items.map((r,i)=>'<details class="route-card"><summary class="route-trigger"><div class="route-head"><span class="route-number">'+(i+1)+'</span><div class="route-main"><div class="route-topline"><h2 class="route-title">'+esc(t(r.name))+'</h2><span class="chevron" aria-hidden="true">⌄</span></div><div class="route-type">'+esc(t(r.sub))+'</div></div></div></summary><div class="item-body">'+(r.desc?'<p class="route-desc">'+esc(t(r.desc))+'</p>':'')+(r.links||[]).map(btn).join("")+(r.tel?'<a class="button btn-main" href="tel:'+esc(r.tel.replace(/ /g,""))+'">'+esc(t(labels.call))+' '+esc(r.tel)+'</a>':'')+'</div></details>').join("")+'<p class="footer-note">'+esc(t(labels.external))+'</p>';
+</script></body></html>
