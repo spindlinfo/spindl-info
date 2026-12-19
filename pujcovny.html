@@ -77,4 +77,5 @@ document.getElementById("count").textContent=shown.length+" / "+data.length;
 document.getElementById("rentals").innerHTML=shown.map(r=>'<details class="route-card rental-card"><summary class="route-trigger"><span class="chevron" aria-hidden="true">⌄</span><h2 class="route-title">'+esc(r.name)+'</h2><div class="route-type">'+esc(r.location)+'</div><div class="tags">'+r.tags.map(k=>'<span class="tag">'+esc(t(k))+'</span>').join("")+'</div></summary><div class="rental-detail">'+(r.note?'<p class="route-desc">'+esc(r.note[lang])+'</p>':'')+(r.web?link(t("web"),r.web):'')+(r.price?link(t("price"),r.price):'')+(r.service?link(t("serviceLink"),r.service):'')+(r.directory?link(t("directory"),r.directory):'')+(r.map?link(t("map"),"https://mapy.com/fnc/v1/search?query="+encodeURIComponent(r.map+" Špindlerův Mlýn")+"&center=15.609,50.725&zoom=14","btn-map"):'')+(r.tel?'<a class="button btn-main" href="tel:'+esc(r.tel.replace(/ /g,""))+'">☎ '+esc(r.tel)+'</a>':'')+'</div></details>').join("")||'<p class="tap-hint">'+esc(t("none"))+'</p>';
 }
 render();
-</script></body></html>
+</script><script src="localized-links.js"></script>
+</body></html>
