@@ -89,6 +89,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
   <div class="footer"><a href="https://www.spindleruv-mlyn.com/" target="_blank" rel="noopener">WWW.SPINDLERUV-MLYN.COM</a><p class="footer-note" id="txt-footer"></p></div>
 </main>
 
+<script src="destination-maps.js"></script>
 <script>
 const attractions=[
 {"icon":"🛷","mapUrl":"https://mapy.com/cs/zakladni?x=15.6068953&y=50.7260364&z=18","webUrls":{"cs":"https://www.sankarska-draha.cz/"},"kind":{"cs":"Sáňkování","de":"Rodeln","pl":"Sanki","en":"Sledging"},"area":{"cs":"centrum – Dívčí lávky","de":"Zentrum – Dívčí lávky","pl":"centrum – Dívčí lávky","en":"centre – Dívčí lávky"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Sáňkařská dráha","de":"Rodelbahn","pl":"Trasa saneczkowa","en":"Sledge run"},"types":{"cs":"cca 3 km · denní i večerní jízdy","de":"ca. 3 km · Tag- und Abendfahrten","pl":"ok. 3 km · zjazdy dzienne i wieczorne","en":"approx. 3 km · day and evening rides"},"texts":{"cs":"Autobus na start odjíždí z náměstí u vánočního stromku. Sjezd končí na Dívčích lávkách. Na webu ověřte provoz, ceny, odjezdy a podmínky zapůjčení saní.","de":"Der Bus zum Start fährt am Marktplatz beim Weihnachtsbaum ab. Die Abfahrt endet an Dívčí lávky. Betrieb, Preise, Abfahrten und Rodelverleih auf der Website prüfen.","pl":"Autobus na start odjeżdża z rynku przy choince. Zjazd kończy się na Dívčích lávkách. Sprawdź godziny, ceny, odjazdy i zasady wypożyczenia sanek na stronie.","en":"The bus to the start departs from the square by the Christmas tree. The run ends at Dívčí lávky. Check operation, prices, departures and sledge rental conditions online."},"extraLinks":[{"url":"https://www.sankarska-draha.cz/o-nas/","label":{"cs":"🚌 Odjezdy a praktické informace","de":"🚌 Abfahrten und Infos","pl":"🚌 Odjazdy i informacje","en":"🚌 Departures and practical information"}}]},
@@ -389,7 +390,7 @@ function render() {
           </div>
           <p class="route-desc">${esc(desc)}</p>
           <div class="button-row">
-            <a class="button btn-map" href="${esc(item.mapUrl)}" target="_blank" rel="noopener">${esc(t.openMap)}</a>
+             ${SpindlMaps.render(item.icon === "🛷" ? ["Sáňkařská dráha Špindlerův Mlýn odjezd autobus centrum"] : item.icon === "⛸️" ? [item.names.cs.includes("Vrchlabí") ? "Zimní stadion Vrchlabí Fügnerova 1288" : "Městské kluziště Bedřichov Artex Špindlerův Mlýn"] : ({"1":["Snowtubing Park Bedřichov Špindlerův Mlýn"],"2":["Adventure Park Yellow Point Špindlerův Mlýn"],"3":["Bobová dráha Špindlerův Mlýn"],"4":["Monkey Park Špindlerův Mlýn"],"5":["Zip line Yellow Point Labská přehrada Špindlerův Mlýn"],"6":["Lanovka Svatý Petr Pláň dolní stanice Špindlerův Mlýn"],"7":["Lanovka Medvědín dolní stanice Špindlerův Mlýn"]})[item.icon] || [item.names.cs+" Špindlerův Mlýn"])}
             <a class="button btn-web" href="${esc(url)}" target="_blank" rel="noopener">${esc(t.openWeb)}</a>
             ${(item.extraLinks || []).map(link => `<a class="button btn-web" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label[lang] || link.label.cs)}</a>`).join("")}
           </div>
