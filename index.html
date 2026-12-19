@@ -79,6 +79,11 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
         <a class="button btn-google" href="https://g.page/r/Ca_VRigL1XZyEBM/review" id="txt-review" target="_blank">⭐ Ohodnoťte nás na Google</a>
         
         <div class="section-title" id="txt-sec-tourism">Aktivity ve Špindlerově Mlýně</div>
+        <div class="section-title" id="sec-winter">❄️ Zimní aktivity</div>
+        <a class="button btn-mlynar" id="lnk-skialpy" href="skialpy.html?lang=cs">🎿 Skialpinismus</a>
+        <a class="button btn-mlynar" id="lnk-bezky" href="bezky.html?lang=cs">❄️ Běžecké lyžování</a>
+        <a class="button btn-mlynar" id="lnk-winter-attractions" href="atrakce.html?lang=cs&amp;season=winter">🛷 Zimní atrakce</a>
+        <div class="section-title" id="sec-summer">☀️ Letní aktivity</div>
         <button class="button btn-mlynar" id="btn-tourism" type="button" onclick="toggleTourism()" aria-expanded="false">🥾 Turistika</button>
         <div class="tourism-list" id="tourism-list">
             <a class="button" id="lnk-mlynar" href="mlynar.html?lang=cs">🚶 Mlynářovy okruhy</a>
@@ -88,9 +93,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
             <a class="button" id="lnk-plan" href="plan.html?lang=cs">🚡 Trasy z Plání</a>
         </div>
         <a class="button btn-mlynar" id="lnk-cyklo" href="cyklo.html?lang=cs">🚴 Cykloturistika</a>
-        <a class="button btn-mlynar" id="lnk-skialpy" href="skialpy.html?lang=cs">🎿 Skialpinismus</a>
-        <a class="button btn-mlynar" id="lnk-bezky" href="bezky.html?lang=cs">❄️ Běžecké lyžování</a>
-        <a class="button btn-mlynar" id="lnk-atrakce" href="atrakce.html?lang=cs">🎡 Atrakce</a>
+        <a class="button btn-mlynar" id="lnk-atrakce" href="atrakce.html?lang=cs&amp;season=summer">🎡 Letní atrakce</a>
 
         <div class="section-title" id="txt-sec-weather">Webkamery & Počasí</div>
         <a class="button btn-news" id="lnk-cams" href="#" target="_blank">🎥 Webkamery Špindl</a>
@@ -396,7 +399,13 @@ function setLang(lang) {
   updateEl('lnk-bezky', 'innerText', t.bezkyBtn);
   updateEl('lnk-bezky', 'href', 'bezky.html?lang=' + lang);
   updateEl('lnk-atrakce', 'innerText', t.atrakceBtn);
-  updateEl('lnk-atrakce', 'href', 'atrakce.html?lang=' + lang);
+  const seasonalLabels = {"cs":["❄️ Zimní aktivity","☀️ Letní aktivity","🛷 Zimní atrakce","🎡 Letní atrakce"],"de":["❄️ Winteraktivitäten","☀️ Sommeraktivitäten","🛷 Winterattraktionen","🎡 Sommerattraktionen"],"pl":["❄️ Aktywności zimowe","☀️ Aktywności letnie","🛷 Atrakcje zimowe","🎡 Atrakcje letnie"],"en":["❄️ Winter activities","☀️ Summer activities","🛷 Winter attractions","🎡 Summer attractions"]}[lang] || ["❄️ Winter activities","☀️ Summer activities","🛷 Winter attractions","🎡 Summer attractions"];
+  updateEl('sec-winter', 'innerText', seasonalLabels[0]);
+  updateEl('sec-summer', 'innerText', seasonalLabels[1]);
+  updateEl('lnk-winter-attractions', 'innerText', seasonalLabels[2]);
+  updateEl('lnk-winter-attractions', 'href', 'atrakce.html?lang=' + lang + '&season=winter');
+  updateEl('lnk-atrakce', 'innerText', seasonalLabels[3]);
+  updateEl('lnk-atrakce', 'href', 'atrakce.html?lang=' + lang + '&season=summer');
 
   updateEl('txt-sec-weather', 'innerText', t.secWeather);
   updateEl('lnk-cams', 'innerText', t.cams);
