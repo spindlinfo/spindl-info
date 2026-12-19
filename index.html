@@ -77,6 +77,17 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
   #main-menu #txt-sec-tourism { margin-top:0; }
   #main-menu .season-toggle { padding-top:14px; padding-bottom:14px; margin-bottom:9px; }
 }
+.parking-winter-note{font-size:12px;line-height:1.45;text-align:left;background:#f0f2f5;border-radius:10px;padding:10px;margin-bottom:12px}
+.winter-parking-price{font-size:14px;font-weight:800;color:#12204a;margin:5px 0}
+.winter-parking-price[data-parking-rate="0"]{color:#087b00}
+.parking-capacity{font-size:13px;font-weight:700;margin:7px 0 2px;color:#344054}
+.parking-freshness{display:block;color:#777;font-size:10px;font-weight:400;margin-top:3px}
+.parking-meter{height:6px;background:#dfe3e8;border-radius:5px;margin:6px 0;overflow:hidden}
+.parking-meter-fill{height:100%;background:#12b800;border-radius:5px}
+.parking-capacity[data-state="low"]{color:#a96000}
+.parking-capacity[data-state="full"]{color:#b42318}
+.parking-capacity[data-state="low"] .parking-meter-fill{background:#ff9f00}
+.parking-capacity[data-state="full"] .parking-meter-fill{background:#e74c3c}
 </style>
 </head>
 <body>
@@ -170,42 +181,47 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
     <section class="content">
         <div class="section-title" id="txt-parking-title">Parkoviště / Parking</div>
         
-        <div class="parking-card closed">
-            <strong>P1 - Bedřichov</strong><br>
-            <span style="color:#e74c3c; font-size: 12px; font-weight: bold;" id="txt-p1-closed">⛔ UZAVŘENO</span>
-        </div>
-
+        <div class="parking-winter-note" id="parking-winter-note">Zimní ceník: 1. 12. 2026 – 31. 3. 2027. Parkoviště P1–P3 jsou v provozu 7:00–22:00. V noci mimo provoz; poplatek 1 000 Kč.</div>
         <div class="parking-card">
-            <strong>P2 - Hromovka</strong>
-            <div class="grid" style="margin-top:10px;">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;grid-column:1/-1"><a href="https://mapy.com/fnc/v1/search?query=Parkovi%C5%A1t%C4%9B%20P2%20Hromovka%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-transport" style="padding:10px 6px;font-size:12px;margin:0">📍 Mapy.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Parkovi%C5%A1t%C4%9B%20P2%20Hromovka%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-main" style="padding:10px 6px;font-size:12px;margin:0">📍 Google Maps</a></div>
-                <button onclick="togglePrice('price-p2')" class="button btn-info" style="padding:10px; font-size:13px; margin-bottom:0;">💰 <span class="txt-price-btn">Ceník</span></button>
+            <strong>P1 – Bedřichov / Terminál</strong>
+            <div class="winter-parking-price" data-parking-rate="150">150 Kč · 7:00–22:00</div>
+            <div class="parking-capacity" data-parking-id="p1" data-capacity="110" aria-live="polite">
+                <span class="parking-capacity-text">Kapacita: 110 míst</span>
+                <div class="parking-meter" hidden><div class="parking-meter-fill"></div></div>
+                <small class="parking-freshness"></small>
             </div>
-            <table class="price-table" id="price-p2">
-                <tr><td class="price-hour-1">1 hodina</td><td class="price-30">30 Kč</td></tr>
-                <tr><td class="price-hour-2">2 hodiny</td><td class="price-50">50 Kč</td></tr>
-                <tr><td class="price-hour-3">3 hodiny</td><td class="price-80">80 Kč</td></tr>
-                <tr><td class="price-hour-4">4 hodiny</td><td class="price-120">120 Kč</td></tr>
-                <tr><td class="price-day">1 den (24h)</td><td class="price-200">200 Kč</td></tr>
-                <tr><td colspan="2" class="price-extra-day" style="font-size:10px; font-weight:normal; text-align:center;">Každý další započatý den 200 Kč</td></tr>
-            </table>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+                <a href="https://mapy.com/fnc/v1/search?query=Parkovi%C5%A1t%C4%9B%20P1%20Bed%C5%99ichov%20Termin%C3%A1l%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-transport" style="padding:10px 6px;font-size:12px;margin:0">📍 Mapy.com</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Parkovi%C5%A1t%C4%9B%20P1%20Bed%C5%99ichov%20Termin%C3%A1l%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-main" style="padding:10px 6px;font-size:12px;margin:0">📍 Google Maps</a>
+            </div>
         </div>
-
         <div class="parking-card">
-            <strong>P3 - Medvědín</strong>
-            <div class="grid" style="margin-top:10px;">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;grid-column:1/-1"><a href="https://mapy.com/fnc/v1/search?query=Parkovi%C5%A1t%C4%9B%20P3%20Medv%C4%9Bd%C3%ADn%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-transport" style="padding:10px 6px;font-size:12px;margin:0">📍 Mapy.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Parkovi%C5%A1t%C4%9B%20P3%20Medv%C4%9Bd%C3%ADn%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-main" style="padding:10px 6px;font-size:12px;margin:0">📍 Google Maps</a></div>
-                <button onclick="togglePrice('price-p3')" class="button btn-info" style="padding:10px; font-size:13px; margin-bottom:0;">💰 <span class="txt-price-btn">Ceník</span></button>
+            <strong>P2 – Hromovka</strong>
+            <div class="winter-parking-price" data-parking-rate="0">ZDARMA · 7:00–22:00</div>
+            <div class="parking-capacity" data-parking-id="p2" data-capacity="250" aria-live="polite">
+                <span class="parking-capacity-text">Kapacita: 250 míst</span>
+                <div class="parking-meter" hidden><div class="parking-meter-fill"></div></div>
+                <small class="parking-freshness"></small>
             </div>
-            <table class="price-table" id="price-p3">
-                <tr><td class="price-hour-1">1 hodina</td><td class="price-30">30 Kč</td></tr>
-                <tr><td class="price-hour-2">2 hodiny</td><td class="price-50">50 Kč</td></tr>
-                <tr><td class="price-hour-3">3 hodiny</td><td class="price-100">100 Kč</td></tr>
-                <tr><td class="price-hour-4">4 hodiny</td><td class="price-150">150 Kč</td></tr>
-                <tr><td class="price-day">1 den (24h)</td><td class="price-250">250 Kč</td></tr>
-                <tr><td colspan="2" class="price-extra-day" style="font-size:10px; font-weight:normal; text-align:center;">Každý další započatý den 200 Kč</td></tr>
-            </table>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+                <a href="https://mapy.com/fnc/v1/search?query=Parkovi%C5%A1t%C4%9B%20P2%20Hromovka%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-transport" style="padding:10px 6px;font-size:12px;margin:0">📍 Mapy.com</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Parkovi%C5%A1t%C4%9B%20P2%20Hromovka%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-main" style="padding:10px 6px;font-size:12px;margin:0">📍 Google Maps</a>
+            </div>
         </div>
+        <div class="parking-card">
+            <strong>P3 – Medvědín</strong>
+            <div class="winter-parking-price" data-parking-rate="0">ZDARMA · 7:00–22:00</div>
+            <div class="parking-capacity" data-parking-id="p3" data-capacity="280" aria-live="polite">
+                <span class="parking-capacity-text">Kapacita: 280 míst</span>
+                <div class="parking-meter" hidden><div class="parking-meter-fill"></div></div>
+                <small class="parking-freshness"></small>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+                <a href="https://mapy.com/fnc/v1/search?query=Parkovi%C5%A1t%C4%9B%20P3%20Medv%C4%9Bd%C3%ADn%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-transport" style="padding:10px 6px;font-size:12px;margin:0">📍 Mapy.com</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Parkovi%C5%A1t%C4%9B%20P3%20Medv%C4%9Bd%C3%ADn%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-main" style="padding:10px 6px;font-size:12px;margin:0">📍 Google Maps</a>
+            </div>
+        </div>
+        <a href="https://www.sluzbyspindleruvmlyn.cz/parkoviste/" target="_blank" rel="noopener noreferrer" class="button btn-outline" id="parking-live-source" style="font-size:13px">🔄 Aktuální obsazenost a oficiální ceníky</a>
 
         <div class="parking-card">
             <strong>Parkoviště CENTRAL</strong>
@@ -376,6 +392,7 @@ function toggleMenu(menu) {
     document.getElementById('main-menu').style.display = menu === 'transport' ? 'none' : 'block';
     document.getElementById('transport-menu').style.display = menu === 'transport' ? 'block' : 'none';
     window.scrollTo(0,0);
+    if (menu === 'transport') window.SpindlParking?.refresh();
 }
 
 function toggleSeason(season) {
@@ -479,7 +496,7 @@ function setLang(lang) {
   updateEl('txt-spindlerovka', 'href', t.urlBus);
   updateEl('txt-parking-title', 'innerText', t.parkingTitle);
   updateEl('txt-sec-shop', 'innerText', t.secShop);
-  updateEl('txt-p1-closed', 'innerText', t.p1Closed);
+  window.SpindlParking?.render();
   updateEl('txt-feedback-ph', 'placeholder', t.feedPh);
   updateEl('btn-feedback', 'innerText', t.feedBtn);
   updateEl('txt-more-info', 'innerText', t.moreInfoText);
@@ -542,5 +559,6 @@ setLang(getInitialLang());
 fetchWeather();
 </script>
 <script src="localized-links.js"></script>
+<script src="parking-live.js"></script>
 </body>
 </html>
