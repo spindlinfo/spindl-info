@@ -60,6 +60,23 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
 .tourism-list.open { display: block; }
 .tourism-list .button { background: #12204a; color: #ffffff !important; padding: 13px 14px; font-size: 14px; margin-bottom: 8px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
 #transport-menu { display: none; }
+.season-toggle { position:relative; padding-right:42px; padding-left:42px; letter-spacing:.04em; }
+.season-toggle::after { content:"⌄"; position:absolute; right:17px; top:50%; transform:translateY(-56%); font-size:21px; line-height:1; transition:transform .15s ease; }
+.season-toggle[aria-expanded="true"]::after { transform:translateY(-44%) rotate(180deg); }
+.season-list { margin:-4px 0 12px; padding-left:10px; border-left:3px solid #12b800; }
+.season-list[hidden] { display:none !important; }
+.season-list > .button { font-size:14px; padding:13px 14px; margin-bottom:8px; text-align:left; }
+.review-bottom { margin:18px 0 0; }
+#main-menu > .content { padding-top:16px; }
+#txt-sec-tourism { margin-top:0; }
+@media (max-width:480px) {
+  #main-menu > .top { padding:20px 16px; }
+  #main-menu > .lang-switcher { padding:12px; }
+  #main-menu > .content { padding:16px; }
+  #main-menu .section-title { margin-top:18px; margin-bottom:9px; }
+  #main-menu #txt-sec-tourism { margin-top:0; }
+  #main-menu .season-toggle { padding-top:14px; padding-bottom:14px; margin-bottom:9px; }
+}
 </style>
 </head>
 <body>
@@ -76,10 +93,10 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
         <div class="subtitle" id="txt-subtitle">Digitální průvodce Špindlerovým Mlýnem</div>
     </section>
     <section class="content">
-        <a class="button btn-google" href="https://g.page/r/Ca_VRigL1XZyEBM/review" id="txt-review" target="_blank">⭐ Ohodnoťte nás na Google</a>
         
         <div class="section-title" id="txt-sec-tourism">Aktivity ve Špindlerově Mlýně</div>
-        <div class="section-title" id="sec-winter">❄️ Zimní aktivity</div>
+        <button class="button btn-mlynar season-toggle" id="sec-winter" type="button" aria-expanded="false" aria-controls="winter-list" onclick="toggleSeason('winter')">❄️ ZIMA</button>
+        <div class="season-list" id="winter-list" hidden>
         <a class="button btn-mlynar" id="lnk-skipasy" href="skipasy.html?lang=cs">⛷️ Lyžování a skipasy</a>
         <a class="button btn-mlynar" id="lnk-skialpy" href="skialpy.html?lang=cs">🎿 Skialpinismus</a>
         <a class="button btn-mlynar" id="lnk-bezky" href="bezky.html?lang=cs">❄️ Běžecké lyžování</a>
@@ -87,7 +104,9 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
         <a class="button btn-mlynar" id="lnk-schools" href="skoly.html?lang=cs">🎿 Lyžařské školy</a>
         <a class="button btn-mlynar" id="lnk-walks" href="zimnipesi.html?lang=cs">🥾 Zimní pěší výlety</a>
         <a class="button btn-mlynar" id="lnk-winter-attractions" href="atrakce.html?lang=cs&amp;season=winter">🛷 Zimní atrakce</a>
-        <div class="section-title" id="sec-summer">☀️ Letní aktivity</div>
+        </div>
+        <button class="button btn-mlynar season-toggle" id="sec-summer" type="button" aria-expanded="false" aria-controls="summer-list" onclick="toggleSeason('summer')">☀️ LÉTO</button>
+        <div class="season-list" id="summer-list" hidden>
         <button class="button btn-mlynar" id="btn-tourism" type="button" onclick="toggleTourism()" aria-expanded="false">🥾 Turistika</button>
         <div class="tourism-list" id="tourism-list">
             <a class="button" id="lnk-mlynar" href="mlynar.html?lang=cs">🚶 Mlynářovy okruhy</a>
@@ -99,6 +118,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
         <a class="button btn-mlynar" id="lnk-cyklo" href="cyklo.html?lang=cs">🚴 Cykloturistika</a>
         <a class="button btn-mlynar" id="lnk-atrakce" href="atrakce.html?lang=cs&amp;season=summer">🎡 Letní atrakce</a>
 
+        </div>
         <div class="section-title" id="sec-year-round">Celoročně</div>
         <a class="button btn-mlynar" id="lnk-wellness" href="wellness.html?lang=cs">🏊 Bazény, wellness a sauny</a>
         <a class="button btn-mlynar" id="lnk-events" href="akce.html?lang=cs">📅 Kalendář akcí</a>
@@ -141,6 +161,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
             <p id="txt-more-info">Pro více informací, tipy na výlety, aktuální akce a praktické informace navštivte náš web Spindl.info.</p>
             <a class="button btn-main" id="lnk-more-info" href="https://spindl.info/" target="_blank" rel="noopener">🌐 Více informací na Spindl.info</a>
         </div>
+        <a class="button btn-outline review-bottom" href="https://g.page/r/Ca_VRigL1XZyEBM/review" id="txt-review" target="_blank">⭐ Ohodnoťte nás na Google</a>
     </section>
   </div>
 
@@ -357,6 +378,17 @@ function toggleMenu(menu) {
     window.scrollTo(0,0);
 }
 
+function toggleSeason(season) {
+    if (!['winter','summer'].includes(season)) return;
+    const target = document.getElementById(season + '-list');
+    const open = target.hidden;
+    for (const name of ['winter','summer']) {
+        const show = name === season && open;
+        document.getElementById(name + '-list').hidden = !show;
+        document.getElementById('sec-' + name).setAttribute('aria-expanded', String(show));
+    }
+}
+
 function toggleTourism() {
     const list = document.getElementById('tourism-list');
     const btn = document.getElementById('btn-tourism');
@@ -408,7 +440,8 @@ function setLang(lang) {
   updateEl('lnk-bezky', 'href', 'bezky.html?lang=' + lang);
   updateEl('lnk-atrakce', 'innerText', t.atrakceBtn);
   const seasonalLabels = {"cs":["❄️ Zimní aktivity","☀️ Letní aktivity","🛷 Zimní atrakce","🎡 Letní atrakce"],"de":["❄️ Winteraktivitäten","☀️ Sommeraktivitäten","🛷 Winterattraktionen","🎡 Sommerattraktionen"],"pl":["❄️ Aktywności zimowe","☀️ Aktywności letnie","🛷 Atrakcje zimowe","🎡 Atrakcje letnie"],"en":["❄️ Winter activities","☀️ Summer activities","🛷 Winter attractions","🎡 Summer attractions"]}[lang] || ["❄️ Winter activities","☀️ Summer activities","🛷 Winter attractions","🎡 Summer attractions"];
-  updateEl('sec-winter', 'innerText', seasonalLabels[0]);
+  const seasonNames = {cs:['❄️ ZIMA','☀️ LÉTO'],de:['❄️ WINTER','☀️ SOMMER'],pl:['❄️ ZIMA','☀️ LATO'],en:['❄️ WINTER','☀️ SUMMER']}[lang];
+  updateEl('sec-winter', 'innerText', seasonNames[0]);
   updateEl('lnk-schools', 'innerText', ({"cs":"🎿 Lyžařské školy","de":"🎿 Skischulen","pl":"🎿 Szkoły narciarskie","en":"🎿 Ski schools"})[lang]);
   updateEl('lnk-schools', 'href', 'skoly.html?lang=' + lang);
   updateEl('lnk-walks', 'innerText', ({"cs":"🥾 Zimní pěší výlety","de":"🥾 Winterwanderungen","pl":"🥾 Zimowe wycieczki piesze","en":"🥾 Winter walks"})[lang]);
@@ -420,7 +453,7 @@ function setLang(lang) {
   updateEl('sec-year-round', 'innerText', ({cs:'Celoročně',de:'Ganzjährig',pl:'Cały rok',en:'Year-round'})[lang]);
   updateEl('lnk-skipasy', 'innerText', ({"cs":"⛷️ Lyžování a skipasy","de":"⛷️ Skifahren und Skipässe","pl":"⛷️ Narty i skipassy","en":"⛷️ Skiing and ski passes"})[lang]);
   updateEl('lnk-skipasy', 'href', 'skipasy.html?lang=' + lang);
-  updateEl('sec-summer', 'innerText', seasonalLabels[1]);
+  updateEl('sec-summer', 'innerText', seasonNames[1]);
   updateEl('lnk-rentals', 'innerText', ({"cs":"🎿 Půjčovny vybavení","de":"🎿 Ausrüstungsverleih","pl":"🎿 Wypożyczalnie sprzętu","en":"🎿 Equipment rental"})[lang]);
   updateEl('lnk-rentals', 'href', 'pujcovny.html?lang=' + lang);
   updateEl('lnk-winter-attractions', 'innerText', seasonalLabels[2]);
