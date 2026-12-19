@@ -128,7 +128,9 @@ const variants={
   },
   "https://snowmonkey.cz/cs/rental/": {
     "cs": "https://snowmonkey.cz/cs/rental/",
-    "en": "https://snowmonkey.cz/rental/"
+    "en": "https://snowmonkey.cz/rental/",
+    "de": "https://snowmonkey.cz/de/rental/",
+    "pl": "https://snowmonkey.cz/pl/rental/"
   },
   "https://www.skikrakonos.cz/cs/pujcovna-zima": {
     "cs": "https://www.skikrakonos.cz/cs/pujcovna-zima",
@@ -145,7 +147,7 @@ const variants={
   "https://www.krkonose.eu/zimnim-udolim-bileho-labe": {
     "cs": "https://www.krkonose.eu/zimnim-udolim-bileho-labe",
     "en": "https://www.krkonose.eu/en/through-winter-valley-bile-labe-white-elbe-river",
-    "de": null,
+    "de": "https://www.krkonose.eu/de/durch-das-wintertal-der-weissen-elbe",
     "pl": "https://www.krkonose.eu/pl/zimowa-dolina-bialej-laby"
   },
   "https://moravskabouda.cz/cs": {
@@ -208,6 +210,30 @@ const variants={
     "cs": "https://idos.cz/",
     "en": "https://idos.idnes.cz/en/vlakyautobusymhdvse/spojeni/?L=en",
     "de": "https://idos.idnes.cz/de/vlakyautobusymhdvse/spojeni/?L=DE"
+  },
+  "https://www.holidayinfo.cz/cs/locgrpinfo/spindl": {
+    "cs": "https://www.holidayinfo.cz/cs/locgrpinfo/spindl",
+    "en": "https://www.holidayinfo.cz/en/locgrpinfo/spindl",
+    "de": "https://www.holidayinfo.cz/de/locgrpinfo/spindl",
+    "pl": "https://www.holidayinfo.cz/pl/locgrpinfo/spindl"
+  },
+  "https://www.skischoolspindleruvmlyn.com/": {
+    "cs": "https://snowmonkey.cz/cs/",
+    "en": "https://snowmonkey.cz/",
+    "de": "https://snowmonkey.cz/de/",
+    "pl": "https://snowmonkey.cz/pl/"
+  },
+  "https://www.spindleruvmlyn.org/volny-cas-a-turistika/verejna-ledova-plocha/": {
+    "cs": "https://www.spindleruvmlyn.org/volny-cas-a-turistika/verejna-ledova-plocha/",
+    "en": "https://www.mestospindleruvmlyn.cz/en/municipal-ice-skating-place",
+    "de": "https://www.mestospindleruvmlyn.cz/de/stadtische-eis-bahn",
+    "pl": "https://www.mestospindleruvmlyn.cz/pl/lyzwiarstwo"
+  },
+  "https://www.spindleruv-mlyn.com/cz/vylety-stare/85-zimni-romanticky-vylet-moravska-bouda-sanky-bezky-pesky/": {
+    "cs": "https://www.spindleruv-mlyn.com/cz/vylety-stare/85-zimni-romanticky-vylet-moravska-bouda-sanky-bezky-pesky/",
+    "en": "https://www.spindleruv-mlyn.com/en/trips-old/85-experience-a-winter-trip-and-romance-on-the-ridges-of-the-giant-mountains/",
+    "de": "https://www.krkonose.eu/de/mit-dem-schlitten-zur-moravska-bouda",
+    "pl": "https://www.spindleruv-mlyn.com/pl/wycieczki-old/85-ta-zimowa-wycieczka-to-swietna-propozycja-na-romantyczna-zimowa-turystyke-w-szpindlerowym-mlynie-w-karkonoszach/"
   }
 };
 const normalize=u=>{try{return new URL(u).href}catch{return u}};
