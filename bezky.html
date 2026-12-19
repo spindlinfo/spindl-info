@@ -55,4 +55,5 @@ const data={"title":["Běžecké lyžování","Langlauf","Narciarstwo biegowe","
 const requested=new URLSearchParams(location.search).get("lang"); const i=Math.max(0,langs.indexOf(requested)); const t=a=>a[i]; document.documentElement.lang=langs[i]; document.title="SPINDL info – "+t(data.title); document.getElementById("subtitle").textContent=t(data.title);
 const link=(text,url)=>'<a class="button btn-main" target="_blank" rel="noopener noreferrer" href="'+url+'">'+text+'</a>';
 document.getElementById("content").innerHTML='<a class="button btn-main" href="index.html?lang='+langs[i]+'">'+t(labels.back)+'</a><h1 class="hero-title">'+t(data.title)+'</h1><p class="hero-lead">'+t(data.lead)+'</p><div class="tap-hint notice-hint">'+t(data.notice)+'</div>'+data.links.map(a=>link(t(a[0]),a[1])).join("")+'<div class="section-title">'+t(labels.detail)+'</div>'+data.routes.map((r,n)=>'<details class="route-card"><summary class="route-trigger"><span class="route-title">'+r.title+'</span><div class="route-type">'+r.sub+'</div></summary><div style="padding:0 13px 13px"><p class="route-desc">'+t(r.desc)+'</p>'+r.links.map(a=>link(t(a[0]),a[1])).join("")+'</div></details>').join("")+'<p class="tap-hint">'+t(labels.note)+'</p>';
-</script></body></html>
+</script><script src="localized-links.js"></script>
+</body></html>
