@@ -1,0 +1,478 @@
+import {
+  price
+} from './fares.mjs'
+import {
+  planner,
+  now,
+  walk,
+  clock,
+  epoch,
+  minutes,
+  distance
+} from './engine.mjs'
+import {
+  langs,
+  dictionary
+} from './text.mjs'
+const $ = id => document.getElementById(id)
+const params = new URLSearchParams(location.search)
+let lang = params.get('lang')
+try {
+  lang ||= localStorage.getItem('spindlLang')
+} catch {}
+if (!langs.includes(lang)) lang = 'cs'
+const tr = k => dictionary[k][langs.indexOf(lang)]
+const esc = v => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+const dayName = d => new Intl.DateTimeFormat(lang, {
+  dateStyle: 'medium',
+  timeZone: 'Europe/Prague'
+}).format(new Date(d + 'T12:00Z'))
+const fold = s => s.toLowerCase().replaceAll('ł', 'l').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]/g, '')
+document.documentElement.lang = lang
+document.title = 'SPINDL info • ' + tr('title')
+$('title').textContent = tr('title')
+$('home').href = 'index.html?lang=' + lang
+document.querySelectorAll('[data-t]').forEach(x => x.textContent = tr(x.dataset.t))
+for (const id of ['day', 'time', 'swap']) $(id).setAttribute('aria-label', tr(id))
+$('langs').innerHTML = langs.map(l => `<a href="?lang=${l}${params.get('to')==='21337'?'&amp;to=21337':''}" lang="${l}" ${l===lang?'aria-current="page"':''}>${l==='cs'?'CZ':l.toUpperCase()}</a>`).join('')
+let data, api, gps, board = false,
+  running = false,
+  limit = 5,
+  nearCount = 3,
+  live = true
+const chosen = {
+  from: '',
+  to: ''
+}
+const hut = '21337',
+  center = '23377',
+  terminal = '2151',
+  labska = '2150'
+const keys = [center, '23378', '34854', '2155', '23375', '34852', labska, terminal, '2153', '2155', '3603', hut, '3592']
+const names = [tr('center'), tr('ski'), tr('valley'), 'Medvědín', 'Bedřichov', tr('horal'), 'Labská / Nico', tr('lift'), 'P2 • Hromovka', 'P3 • Medvědín', tr('station'), 'Špindlerova bouda', 'Vrchlabí']
+const stop = id => data.stops[id][0].replaceAll(',', ', ')
+const short = id => stop(id).replace('Špindlerův Mlýn, ', '').replace(/^aut.st.$/, 'Špindlerův Mlýn, aut.st.')
+const label = id => short(id) + (id === terminal ? ' • P1' : id === labska ? ' • Nico' : '')
+const link = (href, name) => `<a href="${esc(href)}" rel="noopener noreferrer" target="_blank">${esc(name)} ↗</a>`
+
+function maps(id, nav = false, point = data.stops[id]) {
+  const [, lat, lon] = point, xy = lon + ',' + lat
+  const map = nav ? 'https://mapy.com/fnc/v1/route?end=' + xy + '&routeType=foot_fast' : 'https://mapy.com/fnc/v1/showmap?mapset=basic&center=' + xy + '&zoom=18&marker=true'
+  const google = 'https://www.google.com/maps/' + (nav ? 'dir/?api=1&travelmode=walking&destination=' : 'search/?api=1&query=') + lat + ',' + lon
+  return link(map, 'Mapy.com') + ' ' + link(google, 'Google Maps')
+}
+const walking = m => `${tr('walk')} ${walk(m)} min · ${m} m`
+
+function select(field, id) {
+  chosen[field] = id
+  $(field).value = id ? label(id) : field === 'from' && gps ? tr('auto') : ''
+  $(field + 'List').replaceChildren()
+  $('message').textContent = ''
+}
+
+function invalidate() {
+  running = false;
+  limit = 5
+  $('results').replaceChildren();
+  $('nearby').replaceChildren()
+}
+
+function suggestions(field, query = '') {
+  const ids = Object.keys(data.stops).filter(id => {
+    const extra = (['3592', '3603'].includes(id) ? ' autobusové stanoviště autobusové nádraží bus station Busbahnhof dworzec autobusowy ' : '') + keys.map((k, i) => k === id ? names[i] : '').join(' ')
+    const tokens = fold(stop(id) + ' ' + extra + ' ' + label(id) + (id === hut ? ' Spindlerbaude' : '') + (id === '3592' ? ' Hohenelbe' : '') + (id === '3603' ? ' Spindlermühle' : ''))
+    return query.split(/\s+/).every(word => tokens.includes(fold(word)))
+  }).sort((a, b) => short(a).localeCompare(short(b), 'cs'))
+  const list = $(field + 'List')
+  list.innerHTML = ids.map(id => `<button type="button" data-choose="${id}">${esc(label(id))}</button>`).join('')
+  list.scrollTop = 0
+}
+
+function setMode(b) {
+  board = b;
+  invalidate()
+  $('near').setAttribute('aria-pressed', String(b));
+  $('where').setAttribute('aria-pressed', String(!b))
+  $('dest').hidden = $('swap').hidden = $('quickToggle').hidden = b
+  $('to').required = !b;
+  $('from').required = !gps
+  $('submit').textContent = tr(b ? 'depart' : 'search')
+  $('chips').hidden = true
+  $('nearby').replaceChildren()
+}
+
+function setTime(d = now()) {
+  $('day').value = d.date;
+  $('time').value = d.time
+  $('day').min = now().date
+}
+
+function input() {
+  const n = now()
+  if (live || $('day').value < n.date) {
+    live = true;
+    setTime(n)
+  }
+  const date = $('day').value || n.date
+  return {
+    date,
+    min: Math.max(minutes($('time').value || '00:00'), date === n.date ? n.min : 0),
+    gps,
+    from: chosen.from,
+    to: board ? '' : chosen.to,
+    board
+  }
+}
+
+function start() {
+  invalidate()
+  if ((!chosen.from && !gps) || (!board && !chosen.to) || $('day').value < now().date) {
+    $('message').textContent = tr('manual');
+    return
+  }
+  $('message').textContent = ''
+  running = true;
+  refresh()
+}
+
+function locate() {
+  invalidate();
+  $('message').textContent = tr('locating')
+  const failed = () => {
+    gps = null;
+    $('message').textContent = tr('geoFail');
+    $('from').required = true;
+    if (!chosen.from) selectManual()
+  }
+
+  function selectManual() {
+    $('from').value = '';
+    $('nearby').replaceChildren()
+  }
+  if (!navigator.geolocation || !window.isSecureContext) return failed()
+  navigator.geolocation.getCurrentPosition(({
+    coords
+  }) => {
+    gps = ['', coords.latitude, coords.longitude]
+    select('from', '');
+    $('from').required = false;
+    nearCount = 3
+    if (board || chosen.to) {
+      start();
+      $('submit').scrollIntoView()
+    } else $('to').focus()
+  }, failed, {
+    timeout: 10000,
+    maximumAge: 30000,
+    enableHighAccuracy: true
+  })
+}
+
+function type(line) {
+  return line.kind.startsWith('ski') ? tr('skiBus') + ' L' + line.kind.at(-1) : tr(line.kind)
+}
+
+function remaining(d, m) {
+  const diff = Math.max(0, Math.ceil((epoch(d, m) - Date.now()) / 60000))
+  return diff === 0 ? tr('now') : tr('in') + ' ' + diff + ' min'
+}
+
+function timeline(l, d) {
+  return l.t.calls.map(([id, a, b], i) => {
+    const active = i === l.i ? 'on' : i === l.j ? 'off' : epoch(d, b) < Date.now() ? 'past' : ''
+    return `<div class="point ${active}"><time>${clock(a)}${b===a?'':' / '+clock(b)}</time>${i===l.i?'▲ ':i===l.j?'◆ ':''}${esc(label(id))}<br>${maps(id,false,l.t.points[i])}</div>`
+  }).join('')
+}
+
+function leg(l, d) {
+  const {
+    t,
+    i,
+    j,
+    dep,
+    arr,
+    m
+  } = l, a = t.calls[i][0], b = t.calls[j][0]
+  const free = t.line.kind.startsWith('ski')
+  const fare = price(t.line.kind, a, b, tr)
+  const platform = t.points[i] === data.stops[a] ? '' : t.points[i][0]
+  const via = t.calls.slice(i + 1, j).find(x => x[0] !== a && x[0] !== b)
+  return `<div class="row"><b class="${t.line.kind}">${type(t.line)} · ${t.line.number}</b><span class="price ${free?'free':''}">${fare}</span></div>
+ <div class="times">${clock(dep)} <span>${remaining(d,dep)}</span> → ${clock(arr)}</div>
+ <div class="place">▲ ${esc(label(a))}${platform?' · '+tr('platform')+' '+esc(platform):''}</div>
+ <p>${tr('dir')} ${esc(t.end.replaceAll(',',', '))}${via&&free?' · '+tr('via')+' '+esc(short(via[0])):''}</p>
+ <div class="place">◆ ${esc(label(b))}</div>
+ ${t.line.kind==='city'?'<p>'+tr('conflict')+'</p>':''}
+ ${m?`<p>${walking(m)}${l.late?' · <strong class="late">'+tr('late')+'</strong>':''}</p>`:''}
+ <div class="foot">${maps(a,true,t.points[i])}</div>
+ <details data-trip="${esc(t.id)}-${d}-${i}-${j}"><summary>${tr('detail')}</summary>${timeline(l,d)}</details>`
+}
+
+function card(p) {
+  return `<article><div class="minor">${p.legs.length===1?tr('direct'):tr('transfer')} · ${p.legs.at(-1).arr-p.legs[0].dep} min</div>${p.legs.map((l,i)=>i?`<div class="change">${tr('transfer')} · ${l.dep-p.legs[i-1].arr} min </div>`+leg(l,p.date):leg(l,p.date)).join('')}</article>`
+}
+
+function around(q) {
+  if (!gps || chosen.from || !board) return ''
+  const nearby = api.nearby(gps).slice(0,nearCount)
+  const cards = nearby.map(({id,m})=>{
+    const list = api.search({...q,from:id,board:true,to:''}).slice(0,3)
+    const departures = list.map(({date,legs:[l]})=>{
+      const point = l.t.points[l.i]
+      const meters = distance(gps,point)
+      const late = date===q.date && l.dep < q.min+walk(meters)
+      const fare = price(l.t.line.kind,id,l.t.calls[l.j][0],tr)
+      return `<p>${date!==q.date?dayName(date):''} <b>${clock(l.dep)}</b>
+       · ${type(l.t.line)} ${l.t.line.number} · ${fare}
+       → ${esc(l.t.end.replaceAll(',',', '))} · ${remaining(date,l.dep)}
+       <br>${walking(meters)} ${late?'<strong class="late">'+tr('late')+'</strong>':''}
+       <br>${maps(id,true,point)}</p>`
+    }).join('')
+    return `<article><b>${esc(label(id))}</b><p>${walking(m)}</p>
+      ${departures||tr('empty')+' '+maps(id,true)}
+      <button data-origin="${id}">${tr('select')}</button></article>`
+  }).join('')
+  return cards+(nearCount<Object.keys(data.stops).length?'<button id="farther">'+tr('more')+'</button>':'')
+}
+
+function render() {
+  if (!running) return
+  const q = input(),
+    open = new Set([...$('results').querySelectorAll('details[open]')].map(e => e.dataset.trip))
+  $('nearby').innerHTML = around(q)
+  if (board && !q.from) {
+    $('results').innerHTML = '';
+    return
+  }
+  if (!board && q.from === q.to && q.from) {
+    $('results').textContent = tr('same');
+    return
+  }
+  const list = api.search(q)
+  let alternatives = []
+  // The centre is a walking destination as well as a specific stop.
+  if (!board && (q.from === center || q.to === center)) {
+    const leave = q.from === center
+    for (const id of ['3603', '2153', '2154']) {
+      const m = distance(data.stops[id], data.stops[center])
+      const opts = leave ? {
+        from: id,
+        min: q.min + walk(m)
+      } : {
+        to: id
+      }
+      for (const p of api.search({
+          ...q,
+          ...opts
+        }).slice(0, 5)) {
+        if (p.legs.length !== 1 || p.legs[0].a[0] === p.legs[0].t.calls[p.legs[0].j][0]) continue
+        if (leave) p.legs[0].m = m
+        else p.endWalk = m
+        alternatives.push(p)
+      }
+    }
+  }
+  const sorted = board ? list : [...list, ...alternatives].sort((a, b) => a.date.localeCompare(b.date) || a.legs.at(-1).arr + walk(a.endWalk || 0) - b.legs.at(-1).arr - walk(b.endWalk || 0) || a.legs.length - b.legs.length || a.legs[0].m - b.legs[0].m)
+  const seen = new Set(),
+    shown = sorted.filter(p => {
+      const k = p.legs.map(l => l.t.id + (board ? l.i : '')).join('/')
+      if (p.date !== sorted[0].date || seen.has(k)) return false
+      seen.add(k);
+      return true
+    })
+  const day = shown[0]?.date
+  $('results').innerHTML = day ? `<h2>${day===q.date?'':tr('next')+' · '}${dayName(day)}</h2>` +
+    shown.slice(0, limit).map(p => card(p) + (p.endWalk ? `<div class="change">${walking(p.endWalk)} → ${label(center)} · ≈ ${clock(p.legs.at(-1).arr+walk(p.endWalk))}</div>` : '')).join('') +
+    (shown.length > limit ? `<button id="more">${tr('more')}</button>` : '') : `<p role="status">${tr('empty')} <a href="https://idos.cz/">IDOS ↗</a></p>`
+  $('results').querySelectorAll('details').forEach(el => el.open = open.has(el.dataset.trip))
+}
+
+function hutOrigin(q) {
+  if (!gps || chosen.from) return ''
+  const day = api.dayTrips(q.date).filter(t => t.line.number === '696001' && t.calls.at(-1)[0] === hut)
+  const stops = day.flatMap(t => t.calls.slice(0, -1).map((a, i) => ({
+      a,
+      pt: t.points[i],
+      m: distance(gps, t.points[i]),
+      arr: t.calls.at(-1)[1]
+    })))
+    .filter(x => x.a[2] >= q.min + walk(x.m) && x.m <= 1500 && !(x.a[3] & 1)).sort((a, b) => a.m - b.m || a.a[2] - b.a[2])
+  const best = stops[0]
+  if (!best) return ''
+  return `<article>696001 · ${esc(label(best.a[0]))}<p>${walking(best.m)} · ${remaining(q.date,best.a[2])}</p><b>${clock(best.a[2])} → ${clock(best.arr)}</b><div class="foot">${maps(best.a[0],true,best.pt)}</div></article>`
+}
+
+function lodge() {
+  const q = input()
+  const routes = api.dayTrips(q.date).filter(t => t.calls[0][0] === hut && t.calls.some(a => a[0] === '2153' || a[0] === '3603')).sort((a, b) => b.calls[0][2] - a.calls[0][2])
+  const last = routes[0]
+
+  $('special').innerHTML = `<h2>Špindlerova bouda</h2>${hutOrigin(q)}
+ ${last?`<p>${tr('last')} · ${dayName(q.date)}<br><b>${clock(last.calls[0][2])} · ${last.line.number} → ${esc(last.end.replaceAll(',',', '))}</b></p>`:''}
+ <button id="up">${tr('out')}</button><button id="down">${tr('return')}</button>
+ <details class="block"><summary>696001 · ${tr('prices')}</summary><p>${tr('tariff')}</p><p>${tr('tariffDate')}</p><p>${tr('conflict')}</p><p>${tr('weather')}</p>
+ ${link(data.sources.hut,'696001')} · ${link(data.sources.fares,tr('prices'))}<br>
+ <a href="tel:+420731658167">+420 731 658 167</a> · <a href="mailto:doprava@smsm.cz">doprava@smsm.cz</a></details>`
+}
+
+function refresh() {
+  const wasOpen = $('special').querySelector('details')?.open
+  lodge();
+  $('special').querySelector('details').open = !!wasOpen
+  render()
+}
+
+function setup() {
+  api = planner(data)
+  setMode(false);
+  setTime()
+  $('chips').innerHTML = keys.map((id, i) => `<button type="button" data-target="${id}">${names[i]}</button>`).join('')
+  for (const field of ['from', 'to']) {
+    const box = $(field)
+    box.placeholder = tr('choose')
+    box.onfocus = () => {
+      box.select();
+      suggestions(field)
+    }
+    box.oninput = () => {
+      invalidate();
+      chosen[field] = ''
+      if (field === 'from') {
+        gps = null;
+        box.required = true;
+        $('nearby').replaceChildren()
+      }
+      suggestions(field, box.value)
+    }
+    box.onkeydown = e => {
+      if (e.key === 'Escape') $(field + 'List').replaceChildren()
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        $(field + 'List').firstElementChild?.focus()
+      }
+      if (e.key === 'Enter' && $(field + 'List').firstElementChild) {
+        e.preventDefault();
+        $(field + 'List').firstElementChild.click()
+      }
+    }
+    $(field + 'List').onclick = e => {
+      const id = e.target.dataset.choose
+      if (!id) return
+      if (field === 'from') {
+        gps = null;
+        $('nearby').replaceChildren()
+      }
+      select(field, id);
+      invalidate()
+      if (board || chosen.to && (chosen.from || gps)) {
+        start();
+        $('submit').scrollIntoView()
+      } else $(field === 'from' ? 'to' : 'from').focus()
+    }
+  }
+  document.addEventListener('click', e => {
+    for (const id of ['from', 'to'])
+      if (e.target !== $(id)) $(id + 'List').replaceChildren()
+    const b = e.target.closest('button')
+    if (!b) return
+    if (b.dataset.origin) {
+      select('from', b.dataset.origin);
+      gps = null;
+      start()
+    }
+    if (b.id === 'farther') {
+      nearCount += 4;
+      render()
+    }
+    if (b.id === 'more') {
+      limit += 5;
+      render()
+    }
+    if (b.id === 'down') {
+      setMode(true);
+      gps = null;
+      select('from', hut);
+      start();
+      $('submit').scrollIntoView()
+    }
+    if (b.id === 'up' || b.dataset.target) {
+      setMode(false)
+      const id = b.dataset.target || hut
+      if (chosen.from === id) select('from', '')
+      select('to', id)
+      if (chosen.from || gps) {
+        start();
+        $('submit').scrollIntoView()
+      } else $('from').focus()
+    }
+  })
+  $('swap').onclick = () => {
+    const {
+      from,
+      to
+    } = chosen;
+    gps = null
+    select('from', to);
+    select('to', from);
+    invalidate()
+    if (from && to) start()
+  }
+  $('quickToggle').onclick = () => $('chips').hidden = !$('chips').hidden
+  $('where').onclick = () => {
+    setMode(false);
+    $('chips').hidden = false
+  }
+  $('near').onclick = () => {
+    setMode(true);
+    if (gps) {
+      select('from', '');
+      start()
+    } else locate()
+  }
+  $('loc').onclick = locate
+  $('now').onclick = () => {
+    live = true;
+    setTime();
+    refresh()
+  }
+  $('tomorrow').onclick = () => {
+    live = false
+    setTime({
+      date: new Date(Date.parse(now().date) + 86400000).toISOString().slice(0, 10),
+      time: '00:00'
+    })
+    refresh()
+  }
+  for (const id of ['day', 'time']) $(id).onchange = () => {
+    live = false;
+    refresh()
+  }
+  document.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    start()
+  }
+  if (params.get('to') === hut) select('to', hut)
+  $('sources').innerHTML = `<details class="block"><summary>${tr('source')}</summary>
+ <p>${tr('verified')} · ${dayName(data.verified)}</p>
+ ${Object.values(data.lines).map(l=>`<div>${link(l.source===data.sources.jdf?'https://portal.radekpapez.cz/linka/'+l.number:l.source,type(l)+' '+l.number)}<br><small>${dayName(l.start)} – ${dayName(l.end)}</small></div>`).join('')}
+ <p>${link("https://pid.cz/o-systemu/opendata/","PID")} · ${link('https://data.jr.ggu.cz/','JDF → GTFS')} · ${link('https://portal.cisjr.cz/pub/JDF/','CIS JŘ')} · © ${link('https://www.openstreetmap.org/copyright','OpenStreetMap')}</p></details>
+ <p>${tr('limits')}</p>`
+  lodge()
+  setInterval(() => {
+    if (!document.hidden && !document.activeElement?.matches('input[type=date],input[type=time]')) refresh()
+  }, 30000)
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh()
+  })
+}
+try {
+  const response = await fetch('./bus/data.json', {
+    cache: 'no-cache'
+  })
+  if (!response.ok) throw Error(response.status)
+  data = await response.json()
+  setup()
+} catch (err) {
+  $('message').textContent = tr('offline');
+  console.error(err)
+}

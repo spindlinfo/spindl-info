@@ -75,6 +75,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
   <section class="content">
     <a class="button btn-main" id="btn-back" href="index.html?lang=cs">⬅ Zpět na hlavního průvodce</a>
     <h1 class="hero-title" id="txt-title">Trasy ze Špindlerovy boudy</h1>
+    <a class="button btn-main" id="bus-trip" href="doprava.html?to=21337">🚌 696001</a>
     <p class="hero-lead" id="txt-lead">Vyberte si trasu podle délky a náročnosti.</p>
     <div class="tap-hint" id="txt-tap-hint">Klepněte na trasu pro detail a odkaz do Mapy.com.</div>
 
@@ -188,6 +189,9 @@ function render() {
   const key = dataLang(lang);
   const t = T[lang] || T.en;
   document.documentElement.lang = lang;
+  const busTrip=document.getElementById('bus-trip');
+  busTrip.href='doprava.html?to=21337&lang='+lang;
+  busTrip.textContent='🚌 '+({cs:'Autobus na boudu a zpět',de:'Bus zur Spindlerbaude und zurück',pl:'Autobus do schroniska i z powrotem',en:'Bus to the lodge and back'})[lang];
   document.title = t.title + ' | Spindl.info';
   document.getElementById('txt-subtitle').textContent = t.subtitle;
   document.getElementById('txt-title').textContent = t.title;

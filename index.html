@@ -154,6 +154,7 @@ button.lang-btn {font-family:inherit;background:transparent;border:0;padding:0;}
 
         <div class="section-title" id="txt-sec-trans">Doprava a parkování</div>
         <div class="grid">
+            <a class="button btn-main" id="lnk-bus" style="grid-column:1/-1" href="doprava.html?lang=cs">🚌 Doprava a autobusy</a>
             <button class="button btn-transport" onclick="toggleMenu('transport')" id="lnk-trans">🅿️ Parkování & MHD</button>
             <a class="button btn-transport" href="#" target="_blank" id="lnk-idos">🔍 IDOS</a>
         </div>
@@ -180,6 +181,7 @@ button.lang-btn {font-family:inherit;background:transparent;border:0;padding:0;}
   <div id="transport-menu">
     <div class="top" style="padding: 20px;"><button class="button btn-main" onclick="toggleMenu('main')" style="margin-bottom: 0;">⬅ <span id="txt-back">Zpět</span></button></div>
     <section class="content">
+        <a class="button btn-main" id="lnk-bus2" href="doprava.html?lang=cs">🚌 Doprava a autobusy</a>
         <div class="section-title" id="txt-parking-title">Parkoviště / Parking</div>
 
         <div class="parking-winter-note" id="parking-winter-note">Zimní ceník: 1. 12. 2026 – 31. 3. 2027. Parkoviště P1–P3 jsou v provozu 7:00–22:00. V noci mimo provoz; poplatek 1 000 Kč.</div>
@@ -488,6 +490,10 @@ function setLang(lang) {
   updateEl('txt-zachranka', 'innerText', t.zachranka);
   updateEl('txt-sec-trans', 'innerText', t.secTrans);
   updateEl('lnk-trans', 'innerText', t.busLocal);
+  for(const id of ['lnk-bus','lnk-bus2']){
+    updateEl(id,'innerText','🚌 '+({cs:'Doprava a autobusy',de:'Busse und Verbindungen',pl:'Transport i autobusy',en:'Buses and transport'})[lang]);
+    updateEl(id,'href','doprava.html?lang='+lang);
+  }
   updateEl('lnk-idos', 'innerText', t.idos);
   updateEl('lnk-idos', 'href', t.urlIdos);
   updateEl('txt-back', 'innerText', t.back);
