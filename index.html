@@ -230,9 +230,14 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
                 <button onclick="togglePrice('price-central')" class="button btn-info" style="padding:10px; font-size:13px; margin-bottom:0;">💰 <span class="txt-price-btn">Ceník</span></button>
             </div>
             <table class="price-table" id="price-central">
-                <tr><td class="price-rate">Sazba</td><td class="price-80-hour">80 Kč / hod</td></tr>
-                <tr><td class="price-day">1 den (24h)</td><td class="price-320">320 Kč</td></tr>
+                <tr><th colspan="2" scope="colgroup" class="central-winter">V sezóně (1. 12. – 31. 3.)</th></tr>
+                <tr><td class="price-hour-1">1 hodina</td><td class="price-80">80 Kč</td></tr>
+                <tr><td class="central-duration">3–24 hodin</td><td class="central-winter-price">530 Kč</td></tr>
+                <tr><th colspan="2" scope="colgroup" class="central-offseason">Mimo sezónu (1. 4. – 30. 11.)</th></tr>
+                <tr><td class="price-hour-1">1 hodina</td><td class="central-offseason-hour">70 Kč</td></tr>
+                <tr><td class="central-duration">3–24 hodin</td><td class="price-320">320 Kč</td></tr>
                 <tr><td colspan="2" class="price-nonstop" style="font-size:10px; font-weight:normal; text-align:center;">Provozní doba: NONSTOP</td></tr>
+                <tr><td colspan="2"><a class="central-source" href="https://www.parkingspindl.cz/cenik/" target="_blank" rel="noopener noreferrer">Ceník provozovatele</a></td></tr>
             </table>
         </div>
 
@@ -363,6 +368,15 @@ function setAll(selector, text) {
   document.querySelectorAll(selector).forEach(el => el.innerText = text);
 }
 
+const centralLabels = {
+  cs: ["V sezóně (1. 12. – 31. 3.)", "Mimo sezónu (1. 4. – 30. 11.)", "3–24 hodin", "530 Kč", "70 Kč", "Ceník provozovatele"],
+  de: ["In der Saison (1.12. – 31.3.)", "Außerhalb der Saison (1.4. – 30.11.)", "3–24 Stunden", "530 CZK", "70 CZK", "Preisliste des Betreibers"],
+  pl: ["W sezonie (1.12–31.03)", "Poza sezonem (1.04–30.11)", "3–24 godziny", "530 CZK", "70 CZK", "Cennik operatora"],
+  en: ["In season (1 Dec – 31 Mar)", "Off-season (1 Apr – 30 Nov)", "3–24 hours", "530 CZK", "70 CZK", "Operator’s price list"]
+};
+
+const centralSourcePaths = {cs: '/cenik/', de: '/de/preisliste/', pl: '/pl/cennik/', en: '/en/price-list/'};
+
 function updateParkingLabels(lang) {
   const p = parkingLabels[lang] || parkingLabels.en;
   setAll('.price-hour-1', p.hour1);
@@ -382,7 +396,10 @@ function updateParkingLabels(lang) {
   setAll('.price-200', p.czk200);
   setAll('.price-250', p.czk250);
   setAll('.price-320', p.czk320);
-  setAll('.price-80-hour', p.czk80hour);
+  const central = centralLabels[lang] || centralLabels.en;
+  ['winter', 'offseason', 'duration', 'winter-price', 'offseason-hour', 'source']
+    .forEach((key, index) => setAll('.central-' + key, central[index]));
+  document.querySelector('.central-source').href = 'https://www.parkingspindl.cz' + (centralSourcePaths[lang] || centralSourcePaths.en);
 }
 
 let currentLang = 'cs';
