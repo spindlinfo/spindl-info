@@ -2,6 +2,32 @@
 (function(){
 "use strict";
 const variants={
+  "https://www.sankarska-draha.cz/cenik/": {
+    "cs": "https://www.sankarska-draha.cz/cenik/",
+    "de": "https://www.sankarska-draha.cz/cenik/?lang=de",
+    "pl": "https://www.sankarska-draha.cz/cenik/?lang=pl",
+    "en": "https://www.sankarska-draha.cz/cenik/?lang=en"
+  },
+  "https://www.bobovka.cz/cenikbobovadrahaspindleruvmlyn": {
+    "cs": "https://www.bobovka.cz/cenikbobovadrahaspindleruvmlyn",
+    "en": "https://www.bobovka.cz/en/cenikbobovadrahaspindleruvmlyn"
+  },
+  "https://www.bobovka.cz/cenikmonkeyparkspindl": {
+    "cs": "https://www.bobovka.cz/cenikmonkeyparkspindl",
+    "en": "https://www.bobovka.cz/en/cenikmonkeyparkspindl"
+  },
+  "https://www.yellow-point.cz/": {
+    "cs": "https://www.yellow-point.cz/",
+    "de": "https://www.yellow-point.cz/de/",
+    "en": "https://www.yellow-point.cz/en/",
+    "pl": "https://www.yellow-point.cz/pl/"
+},
+  "https://www.skischoolvip.cz/": {
+    "cs": "https://www.skischoolvip.cz/",
+    "de": "https://www.skischoolvip.cz/de/",
+    "en": "https://www.skischoolvip.cz/en/",
+    "pl": "https://www.skischoolvip.cz/pl/"
+},
   "https://www.skiareal.cz/resort/zima/strediska": {
     "cs": "https://www.skiareal.cz/resort/zima/strediska",
     "en": "https://www.skiareal.cz/en/ski-resort/winter/skiresort",
@@ -258,6 +284,16 @@ function update(a){
 }
 function refresh(){document.querySelectorAll("a[href]").forEach(update);}
 refresh();
-new MutationObserver(refresh).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href","lang"]});
+new MutationObserver(records=>{
+  for(const record of records){
+    if(record.attributeName==="lang"){refresh();return;}
+    if(record.attributeName==="href" && record.target.matches("a"))update(record.target);
+    for(const node of record.addedNodes){
+      if(node.nodeType!==1)continue;
+      if(node.matches("a[href]"))update(node);
+      node.querySelectorAll("a[href]").forEach(update);
+    }
+  }
+}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href","lang"]});
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(a)update(a)},true);
 })();

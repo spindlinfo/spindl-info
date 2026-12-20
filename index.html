@@ -26,7 +26,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
 .lang-btn { cursor: pointer; font-size: 13px; font-weight: 800; color: #ffffff; opacity: 0.4; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
 .lang-btn.active { opacity: 1; color: #12b800; }
 .top { background: #12b800; padding: 30px 20px; }
-.logo-box { width: 100%; max-width: 260px; margin: 0 auto 10px; } 
+.logo-box { width: 100%; max-width: 260px; margin: 0 auto 10px; }
 .logo-box img { width: 100%; height: auto; display: block; }
 .subtitle { color: #ffffff; font-size: 15px; font-weight: 600; opacity: 0.95; }
 .content { padding: 25px 20px; }
@@ -88,23 +88,24 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
 .parking-capacity[data-state="full"]{color:#b42318}
 .parking-capacity[data-state="low"] .parking-meter-fill{background:#ff9f00}
 .parking-capacity[data-state="full"] .parking-meter-fill{background:#e74c3c}
+button.lang-btn {font-family:inherit;background:transparent;border:0;padding:0;}
 </style>
 </head>
 <body>
 <main class="card">
   <div id="main-menu">
     <div class="lang-switcher">
-        <span class="lang-btn" onclick="setLang('cs')" id="btn-cs">CZ</span>
-        <span class="lang-btn" onclick="setLang('de')" id="btn-de">DE</span>
-        <span class="lang-btn" onclick="setLang('pl')" id="btn-pl">PL</span>
-        <span class="lang-btn" onclick="setLang('en')" id="btn-en">EN</span>
+        <button type="button" class="lang-btn" onclick="setLang('cs')" id="btn-cs">CZ</button>
+        <button type="button" class="lang-btn" onclick="setLang('de')" id="btn-de">DE</button>
+        <button type="button" class="lang-btn" onclick="setLang('pl')" id="btn-pl">PL</button>
+        <button type="button" class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
     </div>
     <section class="top">
         <div class="logo-box"><img src="hora.png" alt="Logo"></div>
         <div class="subtitle" id="txt-subtitle">Digitální průvodce Špindlerovým Mlýnem</div>
     </section>
     <section class="content">
-        
+
         <div class="section-title" id="txt-sec-tourism">Aktivity ve Špindlerově Mlýně</div>
         <button class="button btn-mlynar season-toggle" id="sec-winter" type="button" aria-expanded="false" aria-controls="winter-list" onclick="toggleSeason('winter')">❄️ ZIMA</button>
         <div class="season-list" id="winter-list" hidden>
@@ -170,7 +171,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
 
         <div class="more-info-box">
             <p id="txt-more-info">Pro více informací, tipy na výlety, aktuální akce a praktické informace navštivte náš web Spindl.info.</p>
-            <a class="button btn-main" id="lnk-more-info" href="https://spindl.info/" target="_blank" rel="noopener">🌐 Více informací na Spindl.info</a>
+            <a class="button btn-main" id="lnk-more-info" href="https://www.spindleruv-mlyn.com/cz/" target="_blank" rel="noopener">🌐 Více informací na Spindl.info</a>
         </div>
         <a class="button btn-outline review-bottom" href="https://g.page/r/Ca_VRigL1XZyEBM/review" id="txt-review" target="_blank">⭐ Ohodnoťte nás na Google</a>
     </section>
@@ -180,7 +181,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
     <div class="top" style="padding: 20px;"><button class="button btn-main" onclick="toggleMenu('main')" style="margin-bottom: 0;">⬅ <span id="txt-back">Zpět</span></button></div>
     <section class="content">
         <div class="section-title" id="txt-parking-title">Parkoviště / Parking</div>
-        
+
         <div class="parking-winter-note" id="parking-winter-note">Zimní ceník: 1. 12. 2026 – 31. 3. 2027. Parkoviště P1–P3 jsou v provozu 7:00–22:00. V noci mimo provoz; poplatek 1 000 Kč.</div>
         <div class="parking-card">
             <strong>P1 – Bedřichov / Terminál</strong>
@@ -224,10 +225,10 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
         <a href="https://www.sluzbyspindleruvmlyn.cz/parkoviste/" target="_blank" rel="noopener noreferrer" class="button btn-outline" id="parking-live-source" style="font-size:13px">🔄 Aktuální obsazenost a oficiální ceníky</a>
 
         <div class="parking-card">
-            <strong>Parkoviště CENTRAL</strong>
+            <strong id="parking-central">Parkoviště CENTRAL</strong>
             <div class="grid" style="margin-top:10px;">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;grid-column:1/-1"><a href="https://mapy.com/fnc/v1/search?query=Parkovi%C5%A1t%C4%9B%20CENTRAL%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-transport" style="padding:10px 6px;font-size:12px;margin:0">📍 Mapy.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Parkovi%C5%A1t%C4%9B%20CENTRAL%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn" target="_blank" rel="noopener noreferrer" class="button btn-main" style="padding:10px 6px;font-size:12px;margin:0">📍 Google Maps</a></div>
-                <button onclick="togglePrice('price-central')" class="button btn-info" style="padding:10px; font-size:13px; margin-bottom:0;">💰 <span class="txt-price-btn">Ceník</span></button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;grid-column:1/-1"><a href="https://mapy.com/fnc/v1/search?query=50.72524548%2C15.60727033" target="_blank" rel="noopener noreferrer" class="button btn-transport" style="padding:10px 6px;font-size:12px;margin:0">📍 Mapy.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=50.72524548%2C15.60727033" target="_blank" rel="noopener noreferrer" class="button btn-main" style="padding:10px 6px;font-size:12px;margin:0">📍 Google Maps</a></div>
+                <button aria-expanded="false" aria-controls="price-central" onclick="togglePrice(this)" class="button btn-info" style="padding:10px; font-size:13px; margin-bottom:0;">💰 <span class="txt-price-btn">Ceník</span></button>
             </div>
             <table class="price-table" id="price-central">
                 <tr><th colspan="2" scope="colgroup" class="central-winter">V sezóně (1. 12. – 31. 3.)</th></tr>
@@ -256,111 +257,103 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
 <script>
 const translations = {
   cs: {
-    subtitle: "Digitální průvodce Špindlerovým Mlýnem", review: "⭐ Ohodnoťte nás na Google", 
+    subtitle: "Digitální průvodce Špindlerovým Mlýnem", review: "⭐ Ohodnoťte nás na Google",
     secTourism: "Aktivity ve Špindlerově Mlýně", tourismBtn: "🥾 Turistika", cykloBtn: "🚴 Cykloturistika", skialpyBtn: "🎿 Skialpinismus", bezkyBtn: "❄️ Běžecké lyžování", atrakceBtn: "🎡 Atrakce", mlynarBtn: "🚶 Mlynářovy okruhy", infotrasyBtn: "🥾 Turistické trasy z infocentra", spindlerovkaBtn: "🏔️ Trasy ze Špindlerovy boudy", medvedinBtn: "🚡 Trasy z Medvědína", planBtn: "🚡 Trasy z Plání",
     secWeather: "Webkamery & Počasí", cams: "🎥 Webkamery Špindl", wBlueS: "☁️ Špindl", wBlueN: "🏔️ Sněžka", wMain: "☀️ Předpověď (Web)",
-    secSafe: "Bezpečnost", zachranka: "Aplikace ZÁCHRANKA", secTrans: "Doprava a parkování", 
+    secSafe: "Bezpečnost", zachranka: "Aplikace ZÁCHRANKA", secTrans: "Doprava a parkování",
     busLocal: "🅿️ Parkování & MHD", idos: "🔍 IDOS", back: "Zpět", spindlBus: "Bus Špindlerovka", priceBtn: "Ceník", parkingTitle: "Parkoviště",
     secShop: "Kontakty", wLoading: "Načítám...", wSpindl: "🌡️ Špindl: {temp}°C", wSnezka: "🏔️ Sněžka: {temp}°C",
     wInversion: "⚠️ <b>Inverze!</b> Nahoře je o {diff}°C tepleji.",
     wNormal: "📉 Nahoře je o <b>{diff}°C méně</b>.", wTip: "Oblečte se!",
-    p1Closed: "⛔ UZAVŘENO (rekonstrukce)", urlWeb: "https://www.spindleruv-mlyn.com/cz/",
+    urlWeb: "https://www.spindleruv-mlyn.com/cz/",
     urlCams: "https://www.spindleruv-mlyn.com/cz/webkamery/", urlWeather: "https://www.spindleruv-mlyn.com/cz/pocasi/",
-    urlBus: "https://www.spindleruv-mlyn.com/cz/doprava/", 
+    urlBus: "https://www.spindleruv-mlyn.com/cz/doprava/",
     urlIdos: "https://idos.idnes.cz/vlakyautobusymhdvse/spojeni/",
     blueSpindl: "https://www.meteoblue.com/cs/po%C4%8Das%C3%AD/t%C3%BDden/%C5%A0pindler%C5%AFv-ml%C3%BDn_%C4%8Cesko_3065522",
     blueSnezka: "https://www.meteoblue.com/cs/po%C4%8Das%C3%AD/t%C3%BDden/sn%C4%9B%C5%BEka_%C4%8Cesko_3085294",
     feedPh: "Co byste v aplikaci vylepšili?", feedBtn: "Odeslat",
     moreInfoText: "Pro více informací, tipy na výlety, aktuální akce a praktické informace navštivte náš web Spindl.info.",
-    moreInfoBtn: "🌐 Více informací na Spindl.info", spindlInfoUrl: "https://spindl.info/"
+    moreInfoBtn: "🌐 Více informací na Spindl.info",
   },
   de: {
-    subtitle: "Digitaler Reiseführer Spindlermühle", review: "⭐ Bewerten Sie uns auf Google", 
+    subtitle: "Digitaler Reiseführer Spindlermühle", review: "⭐ Bewerten Sie uns auf Google",
     secTourism: "Aktivitäten in Spindlermühle", tourismBtn: "🥾 Wandern", cykloBtn: "🚴 Radtourismus", skialpyBtn: "🎿 Skitouren", bezkyBtn: "❄️ Langlauf", atrakceBtn: "🎡 Attraktionen", mlynarBtn: "🚶 Müller-Lehrpfade", infotrasyBtn: "🥾 Wanderwege ab Infozentrum", spindlerovkaBtn: "🏔️ Touren ab Spindlerbaude", medvedinBtn: "🚡 Touren ab Medvědín", planBtn: "🚡 Touren ab Pláň",
     secWeather: "Webcams & Wetter", cams: "🎥 Webcams Spindl", wBlueS: "☁️ Spindl", wBlueN: "🏔️ Sněžka", wMain: "☀️ Wetter (Web)",
-    secSafe: "Sicherheit", zachranka: "Notfall-App ZÁCHRANKA", secTrans: "Verkehr & Parken", 
+    secSafe: "Sicherheit", zachranka: "Notfall-App ZÁCHRANKA", secTrans: "Verkehr & Parken",
     busLocal: "🅿️ Parken & Bus", idos: "🔍 Fahrpläne", back: "Zurück", spindlBus: "Bus Spindlerbaude", priceBtn: "Preisliste", parkingTitle: "Parkplätze",
     secShop: "Kontakte", wLoading: "Laden...", wSpindl: "🌡️ Špindl: {temp}°C", wSnezka: "🏔️ Schneekoppe: {temp}°C",
     wInversion: "⚠️ <b>Inversion!</b> Oben ist es {diff}°C wärmer.",
     wNormal: "📉 Oben ist es <b>{diff}°C kälter</b>.", wTip: "Zieh dich warm an!",
-    p1Closed: "⛔ GESCHLOSSEN (Umbau)", urlWeb: "https://www.spindleruv-mlyn.com/de/",
-    urlCams: "https://www.spindleruv-mlyn.com/de/webkameras/", urlWeather: "https://www.spindleruv-mlyn.com/de/wetter/",
-    urlBus: "https://www.spindleruv-mlyn.com/de/transport/", 
+    urlWeb: "https://www.spindleruv-mlyn.com/de/",
+    urlCams: "https://www.spindleruv-mlyn.com/de/webcam/", urlWeather: "https://www.spindleruv-mlyn.com/de/wetter/",
+    urlBus: "https://www.spindleruv-mlyn.com/de/transport/",
     urlIdos: "https://idos.idnes.cz/de/vlakyautobusymhdvse/spojeni/?L=DE",
     blueSpindl: "https://www.meteoblue.com/de/wetter/woche/%C5%A0pindler%C5%AFv-ml%C3%BDn_tschechische-republik_3065522",
     blueSnezka: "https://www.meteoblue.com/de/wetter/woche/schneekoppe_tschechische-republik_3085294",
     feedPh: "Was können wir verbessern?", feedBtn: "Absenden",
     moreInfoText: "Weitere Informationen, Ausflugstipps, aktuelle Veranstaltungen und praktische Hinweise finden Sie auf Spindl.info.",
-    moreInfoBtn: "🌐 Mehr Informationen auf Spindl.info", spindlInfoUrl: "https://spindl.info/"
+    moreInfoBtn: "🌐 Mehr Informationen auf Spindl.info",
   },
   pl: {
-    subtitle: "Cyfrowy przewodnik po Szpindlerowym Młynie", review: "⭐ Oceń nas w Google", 
+    subtitle: "Cyfrowy przewodnik po Szpindlerowym Młynie", review: "⭐ Oceń nas w Google",
     secTourism: "Aktywności w Szpindlerowym Młynie", tourismBtn: "🥾 Turystyka piesza", cykloBtn: "🚴 Turystyka rowerowa", skialpyBtn: "🎿 Skitury", bezkyBtn: "❄️ Narciarstwo biegowe", atrakceBtn: "🎡 Atrakcje", mlynarBtn: "🚶 Ścieżki Młynarza", infotrasyBtn: "🥾 Trasy z informacji turystycznej", spindlerovkaBtn: "🏔️ Trasy ze Špindlerovki", medvedinBtn: "🚡 Trasy z Medvědína", planBtn: "🚡 Trasy z Plání",
     secWeather: "Kamery i Pogoda", cams: "🎥 Kamery internetowe", wBlueS: "☁️ Szpindl", wBlueN: "🏔️ Śnieżka", wMain: "☀️ Pogoda (Web)",
-    secSafe: "Bezpieczeństwo", zachranka: "Aplikacja RATUNEK", secTrans: "Transport i parking", 
+    secSafe: "Bezpieczeństwo", zachranka: "Aplikacja RATUNEK", secTrans: "Transport i parking",
     busLocal: "🅿️ Parking i autobusy", idos: "🔍 Rozkłady jazdy", back: "Powrót", spindlBus: "Autobus Špindlerovka", priceBtn: "Cennik", parkingTitle: "Parkingi",
     secShop: "Kontakty", wLoading: "Ładowanie...", wSpindl: "🌡️ Szpindl: {temp}°C", wSnezka: "🏔️ Śnieżka: {temp}°C",
     wInversion: "⚠️ <b>Inwersja!</b> Na szczytach je o {diff}°C cieplej.",
     wNormal: "📉 Na szczytach je o <b>{diff}°C zimniej</b>.", wTip: "Ubierz się ciepło!",
-    p1Closed: "⛔ ZAMKNIĘTE (remont)", urlWeb: "https://www.spindleruv-mlyn.com/pl/",
+    urlWeb: "https://www.spindleruv-mlyn.com/pl/",
     urlCams: "https://www.spindleruv-mlyn.com/pl/kamery-internetowe/", urlWeather: "https://www.spindleruv-mlyn.com/pl/pogoda/",
-    urlBus: "https://www.spindleruv-mlyn.com/pl/transport/", 
+    urlBus: "https://www.spindleruv-mlyn.com/pl/transport/",
     urlIdos: "https://idos.idnes.cz/en/vlakyautobusymhdvse/spojeni/?L=en",
     blueSpindl: "https://www.meteoblue.com/pl/pogoda/tydzie%C5%84/szpindlerowy-m%C5%82yn_czechy_3065522",
     blueSnezka: "https://www.meteoblue.com/pl/pogoda/tydzie%C5%84/%C5%9Bnie%C5%BCka_czechy_3085294",
     feedPh: "Co możemy ulepszyć?", feedBtn: "Wyślij",
     moreInfoText: "Więcej informacji, pomysły na wycieczki, aktualne wydarzenia i praktyczne wskazówki znajdziesz na Spindl.info.",
-    moreInfoBtn: "🌐 Więcej informacji na Spindl.info", spindlInfoUrl: "https://spindl.info/"
+    moreInfoBtn: "🌐 Więcej informacji na Spindl.info",
   },
   en: {
-    subtitle: "Digital Guide to Spindleruv Mlyn", review: "⭐ Rate us on Google", 
+    subtitle: "Digital Guide to Spindleruv Mlyn", review: "⭐ Rate us on Google",
     secTourism: "Activities in Špindlerův Mlýn", tourismBtn: "🥾 Hiking", cykloBtn: "🚴 Cycling routes", skialpyBtn: "🎿 Ski touring", bezkyBtn: "❄️ Cross-country skiing", atrakceBtn: "🎡 Attractions", mlynarBtn: "🚶 Miller's Trails", infotrasyBtn: "🥾 Hiking routes from info centre", spindlerovkaBtn: "🏔️ Routes from Špindlerova Bouda", medvedinBtn: "🚡 Routes from Medvědín", planBtn: "🚡 Routes from Pláň",
     secWeather: "Webcams & Weather", cams: "🎥 Spindl Webcams", wBlueS: "☁️ Spindl", wBlueN: "🏔️ Snezka", wMain: "☀️ Forecast (Web)",
-    secSafe: "Safety", zachranka: "Emergency App", secTrans: "Transport & Parking", 
+    secSafe: "Safety", zachranka: "Emergency App", secTrans: "Transport & Parking",
     busLocal: "🅿️ Parking & Bus", idos: "🔍 Timetables", back: "Back", spindlBus: "Bus Spindlerovka", priceBtn: "Prices", parkingTitle: "Parking",
     secShop: "Contacts", wLoading: "Loading...", wSpindl: "🌡️ Spindl: {temp}°C", wSnezka: "🏔️ Snezka: {temp}°C",
     wInversion: "⚠️ <b>Inversion!</b> Ridges are {diff}°C warmer.",
     wNormal: "📉 Ridges are <b>{diff}°C colder</b>.", wTip: "Dress warmly!",
-    p1Closed: "⛔ CLOSED (renovation)", urlWeb: "https://www.spindleruv-mlyn.com/en/",
+    urlWeb: "https://www.spindleruv-mlyn.com/en/",
     urlCams: "https://www.spindleruv-mlyn.com/en/webcams/", urlWeather: "https://www.spindleruv-mlyn.com/en/weather/",
-    urlBus: "https://www.spindleruv-mlyn.com/en/transport/", 
+    urlBus: "https://www.spindleruv-mlyn.com/en/transport/",
     urlIdos: "https://idos.idnes.cz/en/vlakyautobusymhdvse/spojeni/?L=en",
     blueSpindl: "https://www.meteoblue.com/en/weather/week/%C5%A0pindler%C5%AFv-ml%C3%BDn_czech-republic_3065522",
     blueSnezka: "https://www.meteoblue.com/en/weather/week/snezka_czech-republic_3085294",
     feedPh: "How can we improve?", feedBtn: "Send",
     moreInfoText: "For more information, trip tips, current events and practical details, visit Spindl.info.",
-    moreInfoBtn: "🌐 More information on Spindl.info", spindlInfoUrl: "https://spindl.info/"
+    moreInfoBtn: "🌐 More information on Spindl.info",
   }
 };
 
 const parkingLabels = {
   cs: {
-    hour1: "1 hodina", hour2: "2 hodiny", hour3: "3 hodiny", hour4: "4 hodiny",
-    day: "1 den (24 h)", rate: "Sazba",
-    extraDay: "Každý další započatý den 200 Kč",
+    hour1: "1 hodina",
     nonstop: "Provozní doba: NONSTOP",
-    czk30: "30 Kč", czk50: "50 Kč", czk80: "80 Kč", czk100: "100 Kč", czk120: "120 Kč", czk150: "150 Kč", czk200: "200 Kč", czk250: "250 Kč", czk320: "320 Kč", czk80hour: "80 Kč / hod"
+    czk80: "80 Kč", czk320: "320 Kč"
   },
   de: {
-    hour1: "1 Stunde", hour2: "2 Stunden", hour3: "3 Stunden", hour4: "4 Stunden",
-    day: "1 Tag (24 Std.)", rate: "Tarif",
-    extraDay: "Jeder weitere angefangene Tag 200 CZK",
+    hour1: "1 Stunde",
     nonstop: "Betriebszeit: NONSTOP",
-    czk30: "30 CZK", czk50: "50 CZK", czk80: "80 CZK", czk100: "100 CZK", czk120: "120 CZK", czk150: "150 CZK", czk200: "200 CZK", czk250: "250 CZK", czk320: "320 CZK", czk80hour: "80 CZK / Std."
+    czk80: "80 CZK", czk320: "320 CZK"
   },
   pl: {
-    hour1: "1 godzina", hour2: "2 godziny", hour3: "3 godziny", hour4: "4 godziny",
-    day: "1 dzień (24 h)", rate: "Stawka",
-    extraDay: "Każdy kolejny rozpoczęty dzień 200 CZK",
+    hour1: "1 godzina",
     nonstop: "Godziny otwarcia: NONSTOP",
-    czk30: "30 CZK", czk50: "50 CZK", czk80: "80 CZK", czk100: "100 CZK", czk120: "120 CZK", czk150: "150 CZK", czk200: "200 CZK", czk250: "250 CZK", czk320: "320 CZK", czk80hour: "80 CZK / godz."
+    czk80: "80 CZK", czk320: "320 CZK"
   },
   en: {
-    hour1: "1 hour", hour2: "2 hours", hour3: "3 hours", hour4: "4 hours",
-    day: "1 day (24 h)", rate: "Rate",
-    extraDay: "Each additional started day 200 CZK",
+    hour1: "1 hour",
     nonstop: "Operating hours: NONSTOP",
-    czk30: "30 CZK", czk50: "50 CZK", czk80: "80 CZK", czk100: "100 CZK", czk120: "120 CZK", czk150: "150 CZK", czk200: "200 CZK", czk250: "250 CZK", czk320: "320 CZK", czk80hour: "80 CZK / hour"
+    czk80: "80 CZK", czk320: "320 CZK"
   }
 };
 
@@ -380,21 +373,8 @@ const centralSourcePaths = {cs: '/cenik/', de: '/de/preisliste/', pl: '/pl/cenni
 function updateParkingLabels(lang) {
   const p = parkingLabels[lang] || parkingLabels.en;
   setAll('.price-hour-1', p.hour1);
-  setAll('.price-hour-2', p.hour2);
-  setAll('.price-hour-3', p.hour3);
-  setAll('.price-hour-4', p.hour4);
-  setAll('.price-day', p.day);
-  setAll('.price-rate', p.rate);
-  setAll('.price-extra-day', p.extraDay);
   setAll('.price-nonstop', p.nonstop);
-  setAll('.price-30', p.czk30);
-  setAll('.price-50', p.czk50);
   setAll('.price-80', p.czk80);
-  setAll('.price-100', p.czk100);
-  setAll('.price-120', p.czk120);
-  setAll('.price-150', p.czk150);
-  setAll('.price-200', p.czk200);
-  setAll('.price-250', p.czk250);
   setAll('.price-320', p.czk320);
   const central = centralLabels[lang] || centralLabels.en;
   ['winter', 'offseason', 'duration', 'winter-price', 'offseason-hour', 'source']
@@ -432,9 +412,10 @@ function toggleTourism() {
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
-function togglePrice(id) {
-    const el = document.getElementById(id);
+function togglePrice(button) {
+    const el = document.getElementById(button.getAttribute('aria-controls'));
     el.style.display = el.style.display === 'table' ? 'none' : 'table';
+    button.setAttribute('aria-expanded', String(el.style.display === 'table'));
 }
 
 function updateEl(id, prop, value) {
@@ -448,11 +429,12 @@ function setLang(lang) {
   try { localStorage.setItem('spindlLang', lang); } catch (e) {}
   document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
   document.getElementById('btn-' + lang).classList.add('active');
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.setAttribute('aria-pressed',String(btn.id==='btn-'+lang)));
   const t = translations[lang] || translations['en'];
-  
+
   updateEl('txt-subtitle', 'innerText', t.subtitle);
   updateEl('txt-review', 'innerText', t.review);
-  
+
   document.documentElement.lang = lang;
   updateEl('txt-sec-tourism', 'innerText', t.secTourism);
   updateEl('btn-tourism', 'innerText', t.tourismBtn);
@@ -518,8 +500,9 @@ function setLang(lang) {
   updateEl('btn-feedback', 'innerText', t.feedBtn);
   updateEl('txt-more-info', 'innerText', t.moreInfoText);
   updateEl('lnk-more-info', 'innerText', t.moreInfoBtn);
-  updateEl('lnk-more-info', 'href', t.spindlInfoUrl);
+  updateEl('lnk-more-info', 'href', t.urlWeb);
   document.querySelectorAll('.txt-price-btn').forEach(el => el.innerText = t.priceBtn);
+  updateEl('parking-central', 'textContent', ({cs:'Parkoviště',de:'Parkplatz',pl:'Parking',en:'Parking'})[lang]+' CENTRAL');
   updateParkingLabels(lang);
   updateEl('lnk-web', 'href', t.urlWeb);
   updateWeatherUI();
@@ -531,14 +514,22 @@ async function fetchWeather() {
             fetch("https://api.open-meteo.com/v1/forecast?latitude=50.7252&longitude=15.6083&current=temperature_2m").then(r => r.json()),
             fetch("https://api.open-meteo.com/v1/forecast?latitude=50.7360&longitude=15.7400&current=temperature_2m").then(r => r.json())
         ]);
+        if (![r1.current.temperature_2m,r2.current.temperature_2m].every(Number.isFinite)) throw Error('Invalid temperature');
         weatherData = { spindl: r1.current.temperature_2m, snezka: r2.current.temperature_2m };
         updateWeatherUI();
-    } catch (e) { updateEl('weather-summary', 'innerText', "☀️ Weather data offline."); }
+    } catch (e) { weatherData = false; updateWeatherUI(); }
 }
 
 function updateWeatherUI() {
     const box = document.getElementById('weather-summary');
-    if (!box || !weatherData) return;
+    if (!box) return;
+    if (!weatherData) {
+        const messages = weatherData === false
+            ? {cs:'Počasí není dostupné.',de:'Wetterdaten nicht verfügbar.',pl:'Dane pogodowe są niedostępne.',en:'Weather data unavailable.'}
+            : {cs:'Načítám počasí…',de:'Wetterdaten werden geladen…',pl:'Pobieranie pogody…',en:'Loading weather…'};
+        box.textContent = messages[currentLang];
+        return;
+    }
     const t = translations[currentLang] || translations['en'];
     let html = `<b>${t.wSpindl.replace('{temp}', weatherData.spindl)}</b><br><b>${t.wSnezka.replace('{temp}', weatherData.snezka)}</b><hr style="border:0;border-top:1px solid #eee;margin:8px 0;">`;
     const diff = (weatherData.spindl - weatherData.snezka).toFixed(1);
@@ -554,7 +545,7 @@ function stahnoutAppku() {
     const ua = navigator.userAgent;
     if (/iPad|iPhone|iPod/.test(ua)) window.location.href = "https://apps.apple.com/cz/app/z%C3%A1chranka/id1071831457";
     else if (/android/i.test(ua)) window.location.href = "https://play.google.com/store/apps/details?id=com.medicalit.zachranka";
-    else window.location.href = "https://www.zachrankaapp.cz/cs/stazeni";
+    else window.location.href = "https://www.zachrankaapp.cz/" + currentLang;
 }
 
 function getInitialLang() {

@@ -43,14 +43,17 @@ def parse(html):
         lots[key] = {"free": free, "capacity": capacity}
     return lots
 
+def fetch():
+    req = urllib.request.Request(SOURCE, headers={"User-Agent": "Spindl.info parking availability (public visitor guide)", "Cache-Control": "no-cache"})
+    with urllib.request.urlopen(req, timeout=20) as response:
+        html = response.read().decode(response.headers.get_content_charset() or "utf-8")
+    lots = parse(html)
+    return {"retrievedAt": dt.datetime.now(dt.timezone.utc).isoformat(), "lots": lots}
+
 if __name__ == "__main__":
     if "--test" in sys.argv:
         sample = "".join(f"<h3>Parking Lot P{i} / Parkplatz P{i} / Parking P{i}</h3><div>{count}</div><span>volných míst</span><p>Kapacita: {cap} míst</p>" for i, count, cap in [(1, 52, 110), (2, 153, 250), (3, 231, 280)])
         assert parse(sample)["p2"] == {"free": 153, "capacity": 250}
         print("Parser test passed.")
     else:
-        req = urllib.request.Request(SOURCE, headers={"User-Agent": "Spindl.info parking availability (public visitor guide)", "Cache-Control": "no-cache"})
-        with urllib.request.urlopen(req, timeout=20) as response:
-            html = response.read().decode(response.headers.get_content_charset() or "utf-8")
-        lots = parse(html)
-        print(json.dumps({"retrievedAt": dt.datetime.now(dt.timezone.utc).isoformat(), "lots": lots}, ensure_ascii=False))
+        print(json.dumps(fetch()))

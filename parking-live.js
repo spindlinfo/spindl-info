@@ -2,7 +2,8 @@
 (function(){
 "use strict";
 const source="https://www.sluzbyspindleruvmlyn.cz/parkoviste/";
-const cache="https://raw.githubusercontent.com/spindlinfo/spindl-info/spindl-parking-live/parking.json";
+const local=["localhost","127.0.0.1"].includes(location.hostname);
+const cache=local?"parking.json":"https://raw.githubusercontent.com/spindlinfo/spindl-info/spindl-parking-live/parking.json";
 const caps={p1:110,p2:250,p3:280};
 const ttl=35*60*1000;
 const labels={
@@ -40,7 +41,7 @@ function render(){
  const note=document.getElementById("parking-winter-note");if(note)note.textContent=winter?l.winter:l.expired;
  const src=document.getElementById("parking-live-source");if(src)src.textContent=l.source;
  document.querySelectorAll("[data-parking-rate]").forEach(el=>{
-  const rate=Number(el.dataset.parkingRate);el.textContent=winter?(rate===0?l.freeRate:lang==="cs"?"150 Kč":"150 CZK")+" · 7:00–22:00":l.check;
+  const rate=Number(el.dataset.parkingRate);el.textContent=winter?(rate===0?l.freeRate:lang==="cs"?rate+" Kč":rate+" CZK")+" · 7:00–22:00":l.check;
  });
  const available=valid(data);
  document.querySelectorAll("[data-parking-id]").forEach(el=>{
@@ -59,6 +60,11 @@ async function refresh(){
  lastAttempt=Date.now();pending=true;render();
  try{
   try {
+   const candidate=JSON.parse(await request(local?cache:cache+"?t="+Math.floor(Date.now()/60000)));
+   if(!valid(candidate))throw Error("Stale or invalid cache");
+   data=candidate;
+  }catch(error){
+   if(local || valid(data))throw error;
    const html=await request(source);
    const doc=new DOMParser().parseFromString(html,"text/html");
    doc.querySelectorAll("script,style,noscript,template").forEach(n=>n.remove());
@@ -67,15 +73,15 @@ async function refresh(){
    const candidate={retrievedAt:new Date().toISOString(),lots:parse(nodes.join(" "))};
    if(!valid(candidate))throw Error("Invalid official data");
    data=candidate;
-  }catch(e){
-   const candidate=JSON.parse(await request(cache+"?t="+Math.floor(Date.now()/60000)));
-   if(!valid(candidate))throw Error("Stale or invalid cache");
-   data=candidate;
   }
  }catch(e){if(!valid(data))data=null;}
  finally{pending=false;render();}
 }
 window.SpindlParking={refresh,render,parse};
 render();
-setInterval(()=>{const el=document.getElementById("transport-menu");if(el&&el.style.display==="block"&&!document.hidden)refresh();},120000);
+function refreshVisible(){const el=document.getElementById("transport-menu");if(el&&el.style.display==="block"&&!document.hidden)refresh();}
+document.addEventListener("visibilitychange",refreshVisible);
+setInterval(refreshVisible,120000);
+// Do not leave an expired count visible between refreshes.
+setInterval(()=>{if(data&&!valid(data)){data=null;render();}},30000);
 })();

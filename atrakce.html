@@ -92,13 +92,12 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
 <script src="destination-maps.js"></script>
 <script>
 const attractions=[
-{"icon":"🛷","mapUrl":"https://mapy.com/cs/zakladni?x=15.6068953&y=50.7260364&z=18","webUrls":{"cs":"https://www.sankarska-draha.cz/"},"kind":{"cs":"Sáňkování","de":"Rodeln","pl":"Sanki","en":"Sledging"},"area":{"cs":"centrum – Dívčí lávky","de":"Zentrum – Dívčí lávky","pl":"centrum – Dívčí lávky","en":"centre – Dívčí lávky"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Sáňkařská dráha","de":"Rodelbahn","pl":"Trasa saneczkowa","en":"Sledge run"},"types":{"cs":"cca 3 km · denní i večerní jízdy","de":"ca. 3 km · Tag- und Abendfahrten","pl":"ok. 3 km · zjazdy dzienne i wieczorne","en":"approx. 3 km · day and evening rides"},"texts":{"cs":"Autobus na start odjíždí z náměstí u vánočního stromku. Sjezd končí na Dívčích lávkách. Na webu ověřte provoz, ceny, odjezdy a podmínky zapůjčení saní.","de":"Der Bus zum Start fährt am Marktplatz beim Weihnachtsbaum ab. Die Abfahrt endet an Dívčí lávky. Betrieb, Preise, Abfahrten und Rodelverleih auf der Website prüfen.","pl":"Autobus na start odjeżdża z rynku przy choince. Zjazd kończy się na Dívčích lávkách. Sprawdź godziny, ceny, odjazdy i zasady wypożyczenia sanek na stronie.","en":"The bus to the start departs from the square by the Christmas tree. The run ends at Dívčí lávky. Check operation, prices, departures and sledge rental conditions online."},"extraLinks":[{"url":"https://www.sankarska-draha.cz/o-nas/","label":{"cs":"🚌 Odjezdy a praktické informace","de":"🚌 Abfahrten und Infos","pl":"🚌 Odjazdy i informacje","en":"🚌 Departures and practical information"}}]},
-{"icon":"⛸️","mapUrl":"https://mapy.com/cs/zakladni?q=M%C4%9Bstsk%C3%A9%20kluzi%C5%A1t%C4%9B%20Bed%C5%99ichov%20Artex%20%C5%A0pindler%C5%AFv%20Ml%C3%BDn","webUrls":{"cs":"https://www.spindleruvmlyn.org/volny-cas-a-turistika/verejna-ledova-plocha/"},"kind":{"cs":"Bruslení","de":"Eislaufen","pl":"Łyżwiarstwo","en":"Ice skating"},"area":{"cs":"Bedřichov – u Artexu","de":"Bedřichov – bei Artex","pl":"Bedřichov – przy Artexie","en":"Bedřichov – by Artex"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Městské kluziště Špindlerův Mlýn","de":"Städtische Eisbahn Špindlerův Mlýn","pl":"Lodowisko miejskie w Szpindlu","en":"Municipal ice rink Špindlerův Mlýn"},"types":{"cs":"zdarma · vlastní brusle","de":"kostenlos · eigene Schlittschuhe","pl":"bezpłatnie · własne łyżwy","en":"free · bring your own skates"},"texts":{"cs":"Venkovní osvětlené kluziště. Vstup zdarma. Po–čt a ne 14–19 h, pá–so 14–21 h (sezóna 2026/27, dle počasí). Ve Špindlerově Mlýně není půjčovna bruslí; přivezte vlastní nebo navštivte zimní stadion ve Vrchlabí.","de":"Beleuchtete Freiluft-Eisbahn. Eintritt frei. Mo–Do und So 14–19 Uhr, Fr–Sa 14–21 Uhr (Saison 2026/27, wetterabhängig). Kein Schlittschuhverleih in Špindlerův Mlýn; eigene mitbringen oder die Eishalle in Vrchlabí besuchen.","pl":"Oświetlone lodowisko na świeżym powietrzu. Wstęp bezpłatny. Pon.–czw. i niedz. 14–19, pt.–sob. 14–21 (sezon 2026/27, zależnie od pogody). W Szpindlu nie ma wypożyczalni łyżew; zabierz własne lub odwiedź lodowisko we Vrchlabí.","en":"Floodlit outdoor rink. Free entry. Mon–Thu and Sun 14–19, Fri–Sat 14–21 (2026/27, weather permitting). No skate rental in Špindlerův Mlýn; bring your own or visit the ice arena in Vrchlabí."},"extraLinks":[{"url":"https://www.hcvrchlabi.cz/zobraz.asp?t=verejne-brusleni","label":{"cs":"⛸️ Alternativa: bruslení ve Vrchlabí","de":"⛸️ Alternative: Eislaufen in Vrchlabí","pl":"⛸️ Alternatywa: lodowisko we Vrchlabí","en":"⛸️ Alternative: skating in Vrchlabí"}}]},
-{"icon":"⛸️","mapUrl":"https://mapy.com/cs/zakladni?x=15.6110267&y=50.6236222&z=18","webUrls":{"cs":"https://www.hcvrchlabi.cz/zobraz.asp?t=verejne-brusleni"},"kind":{"cs":"Bruslení","de":"Eislaufen","pl":"Łyżwiarstwo","en":"Ice skating"},"area":{"cs":"Vrchlabí – Fügnerova 1288","de":"Vrchlabí – Fügnerova 1288","pl":"Vrchlabí – Fügnerova 1288","en":"Vrchlabí – Fügnerova 1288"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Zimní stadion Vrchlabí","de":"Eishalle Vrchlabí","pl":"Lodowisko kryte Vrchlabí","en":"Vrchlabí ice arena"},"types":{"cs":"krytá hala · půjčovna a broušení","de":"Eishalle · Verleih und Schleifen","pl":"hala kryta · wypożyczalnia i ostrzenie","en":"indoor rink · rental and sharpening"},"texts":{"cs":"Veřejné bruslení podle rozpisu ledu, zejména o víkendech a prázdninách. Půjčovna a broušení bruslí jsou k dispozici; dostupnost velikostí a ceny ověřte před návštěvou. Informace k rozpisu: +420 731 440 039.","de":"Öffentliches Eislaufen laut Eisbelegungsplan, vor allem an Wochenenden und in den Ferien. Schlittschuhverleih und Schleifservice verfügbar; Größen und Preise vorab prüfen. Auskunft: +420 731 440 039.","pl":"Ślizgawka według harmonogramu, zwłaszcza w weekendy i ferie. Dostępne wypożyczenie i ostrzenie łyżew; sprawdź rozmiary i ceny przed wizytą. Informacje: +420 731 440 039.","en":"Public skating according to the ice schedule, especially on weekends and holidays. Skate rental and sharpening available; check sizes and prices before visiting. Schedule enquiries: +420 731 440 039."},"extraLinks":[{"url":"https://www.hcvrchlabi.cz/rozpis_ledu.asp","label":{"cs":"📅 Aktuální rozpis ledu","de":"📅 Aktueller Eisbelegungsplan","pl":"📅 Aktualny harmonogram lodu","en":"📅 Current ice schedule"}},{"url":"https://www.mestovrchlabi.cz/zimni-kryty-stadion","label":{"cs":"ℹ️ Informace o stadionu","de":"ℹ️ Infos zur Eishalle","pl":"ℹ️ Informacje o lodowisku","en":"ℹ️ Arena information"}}]},
+{"icon":"🛷",destination:"50.7260364,15.6068953",priceUrl:"https://www.sankarska-draha.cz/cenik/","webUrls":{"cs":"https://www.sankarska-draha.cz/"},"kind":{"cs":"Sáňkování","de":"Rodeln","pl":"Sanki","en":"Sledging"},"area":{"cs":"centrum – Dívčí lávky","de":"Zentrum – Dívčí lávky","pl":"centrum – Dívčí lávky","en":"centre – Dívčí lávky"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Sáňkařská dráha","de":"Rodelbahn","pl":"Trasa saneczkowa","en":"Sledge run"},"types":{"cs":"cca 3 km · denní i večerní jízdy","de":"ca. 3 km · Tag- und Abendfahrten","pl":"ok. 3 km · zjazdy dzienne i wieczorne","en":"approx. 3 km · day and evening rides"},"texts":{"cs":"Autobus na start odjíždí z náměstí u vánočního stromku. Sjezd končí na Dívčích lávkách. Na webu ověřte provoz, ceny, odjezdy a podmínky zapůjčení saní.","de":"Der Bus zum Start fährt am Marktplatz beim Weihnachtsbaum ab. Die Abfahrt endet an Dívčí lávky. Betrieb, Preise, Abfahrten und Rodelverleih auf der Website prüfen.","pl":"Autobus na start odjeżdża z rynku przy choince. Zjazd kończy się na Dívčích lávkách. Sprawdź godziny, ceny, odjazdy i zasady wypożyczenia sanek na stronie.","en":"The bus to the start departs from the square by the Christmas tree. The run ends at Dívčí lávky. Check operation, prices, departures and sledge rental conditions online."},"extraLinks":[{"url":"https://www.sankarska-draha.cz/o-nas/","label":{"cs":"🚌 Odjezdy a praktické informace","de":"🚌 Abfahrten und Infos","pl":"🚌 Odjazdy i informacje","en":"🚌 Departures and practical information"}}]},
+{"icon":"⛸️",destination:"Městské kluziště Bedřichov Špindlerův Mlýn","webUrls":{"cs":"https://www.spindleruvmlyn.org/volny-cas-a-turistika/verejna-ledova-plocha/"},"kind":{"cs":"Bruslení","de":"Eislaufen","pl":"Łyżwiarstwo","en":"Ice skating"},"area":{"cs":"Bedřichov – u Artexu","de":"Bedřichov – bei Artex","pl":"Bedřichov – przy Artexie","en":"Bedřichov – by Artex"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Městské kluziště Špindlerův Mlýn","de":"Städtische Eisbahn Špindlerův Mlýn","pl":"Lodowisko miejskie w Szpindlu","en":"Municipal ice rink Špindlerův Mlýn"},"types":{"cs":"zdarma · vlastní brusle","de":"kostenlos · eigene Schlittschuhe","pl":"bezpłatnie · własne łyżwy","en":"free · bring your own skates"},"texts":{"cs":"Venkovní osvětlené kluziště. Vstup zdarma. Po–čt a ne 14–19 h, pá–so 14–21 h (sezóna 2026/27, dle počasí). Ve Špindlerově Mlýně není půjčovna bruslí; přivezte vlastní nebo navštivte zimní stadion ve Vrchlabí.","de":"Beleuchtete Freiluft-Eisbahn. Eintritt frei. Mo–Do und So 14–19 Uhr, Fr–Sa 14–21 Uhr (Saison 2026/27, wetterabhängig). Kein Schlittschuhverleih in Špindlerův Mlýn; eigene mitbringen oder die Eishalle in Vrchlabí besuchen.","pl":"Oświetlone lodowisko na świeżym powietrzu. Wstęp bezpłatny. Pon.–czw. i niedz. 14–19, pt.–sob. 14–21 (sezon 2026/27, zależnie od pogody). W Szpindlu nie ma wypożyczalni łyżew; zabierz własne lub odwiedź lodowisko we Vrchlabí.","en":"Floodlit outdoor rink. Free entry. Mon–Thu and Sun 14–19, Fri–Sat 14–21 (2026/27, weather permitting). No skate rental in Špindlerův Mlýn; bring your own or visit the ice arena in Vrchlabí."},"extraLinks":[{"url":"https://www.hcvrchlabi.cz/zobraz.asp?t=verejne-brusleni","label":{"cs":"⛸️ Alternativa: bruslení ve Vrchlabí","de":"⛸️ Alternative: Eislaufen in Vrchlabí","pl":"⛸️ Alternatywa: lodowisko we Vrchlabí","en":"⛸️ Alternative: skating in Vrchlabí"}}]},
+{"icon":"⛸️",destination:"50.6236222,15.6110267","webUrls":{"cs":"https://www.hcvrchlabi.cz/zobraz.asp?t=verejne-brusleni"},"kind":{"cs":"Bruslení","de":"Eislaufen","pl":"Łyżwiarstwo","en":"Ice skating"},"area":{"cs":"Vrchlabí – Fügnerova 1288","de":"Vrchlabí – Fügnerova 1288","pl":"Vrchlabí – Fügnerova 1288","en":"Vrchlabí – Fügnerova 1288"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Zimní stadion Vrchlabí","de":"Eishalle Vrchlabí","pl":"Lodowisko kryte Vrchlabí","en":"Vrchlabí ice arena"},"types":{"cs":"krytá hala · půjčovna a broušení","de":"Eishalle · Verleih und Schleifen","pl":"hala kryta · wypożyczalnia i ostrzenie","en":"indoor rink · rental and sharpening"},"texts":{"cs":"Veřejné bruslení podle rozpisu ledu, zejména o víkendech a prázdninách. Půjčovna a broušení bruslí jsou k dispozici; dostupnost velikostí a ceny ověřte před návštěvou. Informace k rozpisu: +420 731 440 039.","de":"Öffentliches Eislaufen laut Eisbelegungsplan, vor allem an Wochenenden und in den Ferien. Schlittschuhverleih und Schleifservice verfügbar; Größen und Preise vorab prüfen. Auskunft: +420 731 440 039.","pl":"Ślizgawka według harmonogramu, zwłaszcza w weekendy i ferie. Dostępne wypożyczenie i ostrzenie łyżew; sprawdź rozmiary i ceny przed wizytą. Informacje: +420 731 440 039.","en":"Public skating according to the ice schedule, especially on weekends and holidays. Skate rental and sharpening available; check sizes and prices before visiting. Schedule enquiries: +420 731 440 039."},"extraLinks":[{"url":"https://www.hcvrchlabi.cz/rozpis_ledu.asp","label":{"cs":"📅 Aktuální rozpis ledu","de":"📅 Aktueller Eisbelegungsplan","pl":"📅 Aktualny harmonogram lodu","en":"📅 Current ice schedule"}},{"url":"https://www.mestovrchlabi.cz/zimni-kryty-stadion","label":{"cs":"ℹ️ Informace o stadionu","de":"ℹ️ Infos zur Eishalle","pl":"ℹ️ Informacje o lodowisku","en":"ℹ️ Arena information"}}]},
   {
-    mapUrl:"https://mapy.com/s/husanemevo",
     webUrls:{cs:"https://snowtubingpark.cz",en:"https://snowtubingpark.cz/?lang=en",de:"https://snowtubingpark.cz/?lang=de"},
-    icon:"1",
+    icon:"1",destination:"Snowtubing Park Horská Špindlerův Mlýn",
     kind:{cs:"Tubing",de:"Tubing",pl:"Tubing",en:"Tubing"},
     area:{cs:"Bedřichov",de:"Bedřichov",pl:"Bedřichov",en:"Bedřichov"},
     season:{cs:"léto / zima",de:"Sommer / Winter",pl:"lato / zima",en:"summer / winter"},
@@ -113,9 +112,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/jezetabuva",
     webUrls:{cs:"https://www.yellow-point.cz/sportovni-aktivity/spindleruv-mlyn/adventure-park_35/",en:"https://www.yellow-point.cz/en/sportovni-aktivity/spindleruv-mlyn/adventure-park_35/",de:"https://www.yellow-point.cz/de/sportovni-aktivity/spindleruv-mlyn/adventure-park_35/",pl:"https://www.yellow-point.cz/pl/sportovni-aktivity/spindleruv-mlyn/adventure-park_35/"},
-    icon:"2",
+    icon:"2",destination:"50.7297133,15.6075486",
     kind:{cs:"Outdoor park",de:"Outdoor-Park",pl:"park outdoor",en:"outdoor park"},
     area:{cs:"u cesty na Medvědín",de:"Richtung Medvědín",pl:"w stronę Medvědína",en:"towards Medvědín"},
     season:{cs:"hlavně léto",de:"vor allem Sommer",pl:"głównie lato",en:"mainly summer"},
@@ -130,9 +128,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/dapabupeje",
     webUrls:{cs:"https://www.bobovka.cz/spindleruvmlyn",en:"https://www.bobovka.cz/en/spindleruvmlyn"},
-    icon:"3",
+    icon:"3",destination:"Bobová dráha Bedřichov 161 Špindlerův Mlýn",priceUrl:"https://www.bobovka.cz/cenikbobovadrahaspindleruvmlyn",
     kind:{cs:"Bobová dráha",de:"Sommerrodelbahn",pl:"tor saneczkowy",en:"bobsleigh track"},
     area:{cs:"Bedřichov",de:"Bedřichov",pl:"Bedřichov",en:"Bedřichov"},
     season:{cs:"sezónně",de:"saisonal",pl:"sezonowo",en:"seasonal"},
@@ -147,9 +144,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/gezopesoku",
     webUrls:{cs:"https://www.bobovka.cz/spindleruvmlyn",en:"https://www.bobovka.cz/en/spindleruvmlyn"},
-    icon:"4",
+    icon:"4",destination:"Monkey Park Bedřichov 161 Špindlerův Mlýn",priceUrl:"https://www.bobovka.cz/cenikmonkeyparkspindl",
     kind:{cs:"Lanový park",de:"Seilpark",pl:"park linowy",en:"rope park"},
     area:{cs:"u bobové dráhy",de:"bei der Rodelbahn",pl:"przy torze saneczkowym",en:"by the bobsleigh track"},
     season:{cs:"sezónně",de:"saisonal",pl:"sezonowo",en:"seasonal"},
@@ -164,9 +160,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/degolapuja",
     webUrls:{cs:"https://www.yellow-point.cz/sportovni-aktivity/spindleruv-mlyn/zip-line_3/",en:"https://www.yellow-point.cz/en/sportovni-aktivity/spindleruv-mlyn/zip-line_3/",de:"https://www.yellow-point.cz/de/sportovni-aktivity/spindleruv-mlyn/zip-line_3/",pl:"https://www.yellow-point.cz/pl/sportovni-aktivity/spindleruv-mlyn/zip-line_3/"},
-    icon:"5",
+    icon:"5",destination:"50.711659,15.5839237",
     kind:{cs:"Zip line",de:"Zip Line",pl:"zip line",en:"zip line"},
     area:{cs:"Labská přehrada",de:"Labská-Talsperre",pl:"zapora Labská",en:"Labská Dam"},
     season:{cs:"dle provozu",de:"je nach Betrieb",pl:"wg działania",en:"by operation"},
@@ -181,9 +176,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/cebetovaga",
     webUrls:{cs:"https://www.skiareal.cz/resort/lanove-drahy",en:"https://www.skiareal.cz/en/ski-resort/chairlifts",de:"https://www.skiareal.cz/de/ressort/seilbahnen",pl:"https://www.skiareal.cz/pl/osrodek-narciarski/kolejki-linowe"},
-    icon:"6",
+    icon:"6",destination:"Lanovka Svatý Petr Pláň dolní stanice Špindlerův Mlýn",
     kind:{cs:"Lanovka",de:"Seilbahn",pl:"kolejka linowa",en:"chairlift"},
     area:{cs:"Svatý Petr / Pláň",de:"Svatý Petr / Pláň",pl:"Svatý Petr / Pláň",en:"Svatý Petr / Pláň"},
     season:{cs:"léto / zima",de:"Sommer / Winter",pl:"lato / zima",en:"summer / winter"},
@@ -198,9 +192,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/henakucula",
     webUrls:{cs:"https://www.skiareal.cz/resort/lanove-drahy",en:"https://www.skiareal.cz/en/ski-resort/chairlifts",de:"https://www.skiareal.cz/de/ressort/seilbahnen",pl:"https://www.skiareal.cz/pl/osrodek-narciarski/kolejki-linowe"},
-    icon:"7",
+    icon:"7",destination:"Lanovka Medvědín dolní stanice Špindlerův Mlýn",
     kind:{cs:"Lanovka",de:"Seilbahn",pl:"kolejka linowa",en:"chairlift"},
     area:{cs:"Medvědín",de:"Medvědín",pl:"Medvědín",en:"Medvědín"},
     season:{cs:"léto / zima",de:"Sommer / Winter",pl:"lato / zima",en:"summer / winter"},
@@ -390,8 +383,9 @@ function render() {
           </div>
           <p class="route-desc">${esc(desc)}</p>
           <div class="button-row">
-             ${SpindlMaps.render(item.icon === "🛷" ? ["Sáňkařská dráha Špindlerův Mlýn odjezd autobus centrum"] : item.icon === "⛸️" ? [item.names.cs.includes("Vrchlabí") ? "Zimní stadion Vrchlabí Fügnerova 1288" : "Městské kluziště Bedřichov Artex Špindlerův Mlýn"] : ({"1":["Snowtubing Park Bedřichov Špindlerův Mlýn"],"2":["Adventure Park Yellow Point Špindlerův Mlýn"],"3":["Bobová dráha Špindlerův Mlýn"],"4":["Monkey Park Špindlerův Mlýn"],"5":["Zip line Yellow Point Labská přehrada Špindlerův Mlýn"],"6":["Lanovka Svatý Petr Pláň dolní stanice Špindlerův Mlýn"],"7":["Lanovka Medvědín dolní stanice Špindlerův Mlýn"]})[item.icon] || [item.names.cs+" Špindlerův Mlýn"])}
+             ${SpindlMaps.render([item.destination])}
             <a class="button btn-web" href="${esc(url)}" target="_blank" rel="noopener">${esc(t.openWeb)}</a>
+            ${item.priceUrl ? `<a class="button btn-web" href="${esc(item.priceUrl)}" target="_blank" rel="noopener">💰 ${({cs:"Ceník",de:"Preisliste",pl:"Cennik",en:"Prices"})[lang]}</a>` : ""}
             ${(item.extraLinks || []).map(link => `<a class="button btn-web" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label[lang] || link.label.cs)}</a>`).join("")}
           </div>
         </div>

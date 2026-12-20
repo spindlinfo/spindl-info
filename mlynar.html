@@ -118,7 +118,9 @@ const content = {
 };
 
 const urlParams = new URLSearchParams(window.location.search);
-const lang = urlParams.get('lang') || 'cs';
+const requested = (urlParams.get('lang') || navigator.language).slice(0,2).toLowerCase();
+const lang = ['cs','de','pl','en'].includes(requested) ? requested : 'en';
+document.documentElement.lang = lang;
 const t = content[lang] || content['en'];
 
 document.getElementById('main-title').innerText = t.title;
