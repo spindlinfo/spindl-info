@@ -109,6 +109,7 @@ button.lang-btn {font-family:inherit;background:transparent;border:0;padding:0;}
         <div class="section-title" id="txt-sec-tourism">Aktivity ve Špindlerově Mlýně</div>
         <button class="button btn-mlynar season-toggle" id="sec-winter" type="button" aria-expanded="false" aria-controls="winter-list" onclick="toggleSeason('winter')">❄️ ZIMA</button>
         <div class="season-list" id="winter-list" hidden>
+        <a class="button btn-mlynar" id="lnk-winter-bus" href="doprava.html?lang=cs">🚌 Skibusy a autobusy</a>
         <a class="button btn-mlynar" id="lnk-skipasy" href="skipasy.html?lang=cs">⛷️ Lyžování a skipasy</a>
         <a class="button btn-mlynar" id="lnk-skialpy" href="skialpy.html?lang=cs">🎿 Skialpinismus</a>
         <a class="button btn-mlynar" id="lnk-bezky" href="bezky.html?lang=cs">❄️ Běžecké lyžování</a>
@@ -470,6 +471,8 @@ function setLang(lang) {
   updateEl('lnk-events', 'href', 'akce.html?lang=' + lang);
   updateEl('sec-year-round', 'innerText', ({cs:'Celoročně',de:'Ganzjährig',pl:'Cały rok',en:'Year-round'})[lang]);
   updateEl('lnk-skipasy', 'innerText', ({"cs":"⛷️ Lyžování a skipasy","de":"⛷️ Skifahren und Skipässe","pl":"⛷️ Narty i skipassy","en":"⛷️ Skiing and ski passes"})[lang]);
+  updateEl('lnk-winter-bus', 'innerText', '🚌 ' + ({cs:'Skibusy a autobusy',de:'Skibusse und Linienbusse',pl:'Skibusy i autobusy',en:'Ski buses and regular buses'})[lang]);
+  updateEl('lnk-winter-bus', 'href', 'doprava.html?lang=' + lang);
   updateEl('lnk-skipasy', 'href', 'skipasy.html?lang=' + lang);
   updateEl('sec-summer', 'innerText', seasonNames[1]);
   updateEl('lnk-rentals', 'innerText', ({"cs":"🎿 Půjčovny vybavení","de":"🎿 Ausrüstungsverleih","pl":"🎿 Wypożyczalnie sprzętu","en":"🎿 Equipment rental"})[lang]);
