@@ -9,66 +9,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#12204a">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ8FH9BRE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PJQ8FH9BRE');
-</script>
-<style>
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #12204a; display: flex; align-items: flex-start; justify-content: center; padding: 15px; color: #333; }
-.card { width: 100%; max-width: 430px; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center; position: relative; }
-.top { background: #12b800; padding: 28px 20px 24px; }
-.logo-box { width: 100%; max-width: 260px; margin: 0 auto 10px; }
-.logo-box img { width: 100%; height: auto; display: block; }
-.subtitle { color: #ffffff; font-size: 15px; font-weight: 700; opacity: 0.96; }
-.content { padding: 22px 18px; }
-.button { display: block; width: 100%; color: #ffffff; text-decoration: none; padding: 15px; border-radius: 12px; font-size: 15px; font-weight: 800; margin-bottom: 12px; border: none; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); line-height: 1.2; text-align: center; }
-.button:active { transform: translateY(2px); box-shadow: none; }
-.btn-main { background: #12204a; color: white !important; }
-.btn-map { background: #12b800; color: #ffffff !important; }
-.btn-web { background: #12204a; color: #ffffff !important; }
-.button-row { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 2px; }
-.section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #a0a0a0; margin: 22px 0 12px; display: flex; align-items: center; justify-content: center; letter-spacing: 1px; }
-.section-title::before, .section-title::after { content: ""; flex: 1; height: 1px; background: #eee; margin: 0 10px; }
-.hero-title { color: #12204a; font-size: 25px; line-height: 1.05; margin: 0 0 10px; font-weight: 900; letter-spacing: -0.6px; }
-.hero-lead { color: #555; font-size: 14px; line-height: 1.5; margin: 0 0 12px; text-align: left; }
-.tap-hint { background: #f0f2f5; border-radius: 12px; color: #555; font-size: 12.5px; line-height: 1.45; padding: 10px 12px; margin: 0 0 12px; text-align: left; border-left: 5px solid #12b800; }
-.notice-hint { background: #fff8e8; border-left-color: #f2a900; color: #4a3a10; font-weight: 650; }
-.route-card { background: #f8f9fa; border-radius: 14px; margin-bottom: 11px; text-align: left; border-left: 5px solid #12b800; box-shadow: 0 4px 12px rgba(0,0,0,0.04); overflow: hidden; }
-.route-trigger { appearance: none; -webkit-appearance: none; width: 100%; background: transparent; border: 0; padding: 14px 13px; text-align: left; cursor: pointer; display: block; }
-.route-trigger:active { background: #eef2f4; }
-.route-head { display: flex; gap: 10px; align-items: flex-start; }
-.route-number { width: 32px; height: 32px; border-radius: 10px; background: #12204a; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: 0 0 32px; font-size: 14px; }
-.route-main { flex: 1; min-width: 0; }
-.route-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.route-title { margin: 0; color: #12204a; font-size: 17px; line-height: 1.15; font-weight: 900; }
-.route-type { margin-top: 3px; color: #666; font-size: 12px; font-weight: 700; line-height: 1.3; }
-.chevron { color: #12204a; font-size: 18px; font-weight: 900; line-height: 1; transition: transform .2s ease; margin-top: 1px; }
-.route-card.open .chevron { transform: rotate(180deg); }
-.quick-stats { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 6px; margin: 11px 0 0; }
-.quick-stat { background: #ffffff; border: 1px solid #eee; border-radius: 9px; padding: 7px 8px; min-width: 0; }
-.quick-label { display: block; color: #888; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
-.quick-value { display: block; color: #12204a; font-size: 12.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.route-details { display: none; padding: 0 13px 14px 13px; border-top: 1px solid #e8eaed; }
-.route-card.open .route-details { display: block; }
-.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 13px 0 12px; }
-.stat { background: #ffffff; border-radius: 10px; padding: 9px 10px; border: 1px solid #eee; }
-.stat-label { display: block; color: #888; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
-.stat-value { color: #12204a; font-weight: 900; font-size: 15px; }
-.route-desc { margin: 0 0 11px; color: #333; font-size: 13px; line-height: 1.5; }
-.footer { font-size: 12px; color: #999; margin-top: 20px; border-top: 1px solid #eee; padding: 18px 18px 22px; line-height: 1.45; }
-.footer a { color: #12b800; text-decoration: none; font-weight: 800; }
-.footer-note { margin: 8px 0 0; }
-@media (max-width: 360px) {
-  .stats-grid { grid-template-columns: 1fr; }
-  .quick-stats { grid-template-columns: 1fr 1fr; }
-  .hero-title { font-size: 23px; }
-}
-</style>
-</head>
+
+
+
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="guide.css?v=261221b">
+<script src="guide.js?v=261221b"></script>
+<script defer src="analytics.js?v=261221b"></script></head>
 <body>
 <main class="card">
   <section class="top">
@@ -89,17 +36,20 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
   <div class="footer"><a href="https://www.spindleruv-mlyn.com/" target="_blank" rel="noopener">WWW.SPINDLERUV-MLYN.COM</a><p class="footer-note" id="txt-footer"></p></div>
 </main>
 
+<script src="destination-maps.js"></script>
 <script>
 const attractions=[
+{"icon":"🛷",destination:"50.7260364,15.6068953",priceUrl:"https://www.sankarska-draha.cz/cenik/","webUrls":{"cs":"https://www.sankarska-draha.cz/"},"kind":{"cs":"Sáňkování","de":"Rodeln","pl":"Sanki","en":"Sledging"},"area":{"cs":"centrum – Dívčí lávky","de":"Zentrum – Dívčí lávky","pl":"centrum – Dívčí lávky","en":"centre – Dívčí lávky"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Sáňkařská dráha","de":"Rodelbahn","pl":"Trasa saneczkowa","en":"Sledge run"},"types":{"cs":"cca 3 km · denní i večerní jízdy","de":"ca. 3 km · Tag- und Abendfahrten","pl":"ok. 3 km · zjazdy dzienne i wieczorne","en":"approx. 3 km · day and evening rides"},"texts":{"cs":"Autobus na start odjíždí z náměstí u vánočního stromku. Sjezd končí na Dívčích lávkách. Na webu ověřte provoz, ceny, odjezdy a podmínky zapůjčení saní.","de":"Der Bus zum Start fährt am Marktplatz beim Weihnachtsbaum ab. Die Abfahrt endet an Dívčí lávky. Betrieb, Preise, Abfahrten und Rodelverleih auf der Website prüfen.","pl":"Autobus na start odjeżdża z rynku przy choince. Zjazd kończy się na Dívčích lávkách. Sprawdź godziny, ceny, odjazdy i zasady wypożyczenia sanek na stronie.","en":"The bus to the start departs from the square by the Christmas tree. The run ends at Dívčí lávky. Check operation, prices, departures and sledge rental conditions online."},"extraLinks":[{"url":"https://www.sankarska-draha.cz/o-nas/","label":{"cs":"🚌 Odjezdy a praktické informace","de":"🚌 Abfahrten und Infos","pl":"🚌 Odjazdy i informacje","en":"🚌 Departures and practical information"}}]},
+{"icon":"⛸️",destination:"Městské kluziště Bedřichov Špindlerův Mlýn","webUrls":{"cs":"https://www.spindleruvmlyn.org/volny-cas-a-turistika/verejna-ledova-plocha/"},"kind":{"cs":"Bruslení","de":"Eislaufen","pl":"Łyżwiarstwo","en":"Ice skating"},"area":{"cs":"Bedřichov – u Artexu","de":"Bedřichov – bei Artex","pl":"Bedřichov – przy Artexie","en":"Bedřichov – by Artex"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Městské kluziště Špindlerův Mlýn","de":"Städtische Eisbahn Špindlerův Mlýn","pl":"Lodowisko miejskie w Szpindlu","en":"Municipal ice rink Špindlerův Mlýn"},"types":{"cs":"zdarma · vlastní brusle","de":"kostenlos · eigene Schlittschuhe","pl":"bezpłatnie · własne łyżwy","en":"free · bring your own skates"},"texts":{"cs":"Venkovní osvětlené kluziště. Vstup zdarma. Po–čt a ne 14–19 h, pá–so 14–21 h (sezóna 2026/27, dle počasí). Ve Špindlerově Mlýně není půjčovna bruslí; přivezte vlastní nebo navštivte zimní stadion ve Vrchlabí.","de":"Beleuchtete Freiluft-Eisbahn. Eintritt frei. Mo–Do und So 14–19 Uhr, Fr–Sa 14–21 Uhr (Saison 2026/27, wetterabhängig). Kein Schlittschuhverleih in Špindlerův Mlýn; eigene mitbringen oder die Eishalle in Vrchlabí besuchen.","pl":"Oświetlone lodowisko na świeżym powietrzu. Wstęp bezpłatny. Pon.–czw. i niedz. 14–19, pt.–sob. 14–21 (sezon 2026/27, zależnie od pogody). W Szpindlu nie ma wypożyczalni łyżew; zabierz własne lub odwiedź lodowisko we Vrchlabí.","en":"Floodlit outdoor rink. Free entry. Mon–Thu and Sun 14–19, Fri–Sat 14–21 (2026/27, weather permitting). No skate rental in Špindlerův Mlýn; bring your own or visit the ice arena in Vrchlabí."},"extraLinks":[{"url":"https://www.hcvrchlabi.cz/zobraz.asp?t=verejne-brusleni","label":{"cs":"⛸️ Alternativa: bruslení ve Vrchlabí","de":"⛸️ Alternative: Eislaufen in Vrchlabí","pl":"⛸️ Alternatywa: lodowisko we Vrchlabí","en":"⛸️ Alternative: skating in Vrchlabí"}}]},
+{"icon":"⛸️",destination:"50.6236222,15.6110267","webUrls":{"cs":"https://www.hcvrchlabi.cz/zobraz.asp?t=verejne-brusleni"},"kind":{"cs":"Bruslení","de":"Eislaufen","pl":"Łyżwiarstwo","en":"Ice skating"},"area":{"cs":"Vrchlabí – Fügnerova 1288","de":"Vrchlabí – Fügnerova 1288","pl":"Vrchlabí – Fügnerova 1288","en":"Vrchlabí – Fügnerova 1288"},"season":{"cs":"zima","de":"Winter","pl":"zima","en":"winter"},"suitable":{"cs":"rodiny","de":"Familien","pl":"rodziny","en":"families"},"names":{"cs":"Zimní stadion Vrchlabí","de":"Eishalle Vrchlabí","pl":"Lodowisko kryte Vrchlabí","en":"Vrchlabí ice arena"},"types":{"cs":"krytá hala · půjčovna a broušení","de":"Eishalle · Verleih und Schleifen","pl":"hala kryta · wypożyczalnia i ostrzenie","en":"indoor rink · rental and sharpening"},"texts":{"cs":"Veřejné bruslení podle rozpisu ledu, zejména o víkendech a prázdninách. Půjčovna a broušení bruslí jsou k dispozici; dostupnost velikostí a ceny ověřte před návštěvou. Informace k rozpisu: +420 731 440 039.","de":"Öffentliches Eislaufen laut Eisbelegungsplan, vor allem an Wochenenden und in den Ferien. Schlittschuhverleih und Schleifservice verfügbar; Größen und Preise vorab prüfen. Auskunft: +420 731 440 039.","pl":"Ślizgawka według harmonogramu, zwłaszcza w weekendy i ferie. Dostępne wypożyczenie i ostrzenie łyżew; sprawdź rozmiary i ceny przed wizytą. Informacje: +420 731 440 039.","en":"Public skating according to the ice schedule, especially on weekends and holidays. Skate rental and sharpening available; check sizes and prices before visiting. Schedule enquiries: +420 731 440 039."},"extraLinks":[{"url":"https://www.hcvrchlabi.cz/rozpis_ledu.asp","label":{"cs":"📅 Aktuální rozpis ledu","de":"📅 Aktueller Eisbelegungsplan","pl":"📅 Aktualny harmonogram lodu","en":"📅 Current ice schedule"}},{"url":"https://www.mestovrchlabi.cz/zimni-kryty-stadion","label":{"cs":"ℹ️ Informace o stadionu","de":"ℹ️ Infos zur Eishalle","pl":"ℹ️ Informacje o lodowisku","en":"ℹ️ Arena information"}}]},
   {
-    mapUrl:"https://mapy.com/s/husanemevo",
     webUrls:{cs:"https://snowtubingpark.cz",en:"https://snowtubingpark.cz/?lang=en",de:"https://snowtubingpark.cz/?lang=de"},
-    icon:"1",
+    icon:"1",destination:"Snowtubing Park Horská Špindlerův Mlýn",
     kind:{cs:"Tubing",de:"Tubing",pl:"Tubing",en:"Tubing"},
     area:{cs:"Bedřichov",de:"Bedřichov",pl:"Bedřichov",en:"Bedřichov"},
     season:{cs:"léto / zima",de:"Sommer / Winter",pl:"lato / zima",en:"summer / winter"},
     suitable:{cs:"rodiny",de:"Familien",pl:"rodziny",en:"families"},
-    names:{cs:"Tubing Park",de:"Tubing Park",pl:"Tubing Park",en:"Tubing Park"},
+    names:{cs:"Snowtubing / Tubing Park",de:"Snowtubing / Tubing Park",pl:"Snowtubing / Tubing Park",en:"Snowtubing / Tubing Park"},
     types:{cs:"snowtubing, summertubing, malý areál",de:"Snowtubing, Summertubing, kleiner Park",pl:"snowtubing, summertubing, mały park",en:"snow tubing, summer tubing, small park"},
     texts:{
       cs:"Tubing Park v Bedřichově je kousek od centra. Hodí se pro rychlou zábavu s dětmi i jako nenáročná zastávka při procházce po Špindlu.",
@@ -109,9 +59,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/jezetabuva",
     webUrls:{cs:"https://www.yellow-point.cz/sportovni-aktivity/spindleruv-mlyn/adventure-park_35/",en:"https://www.yellow-point.cz/en/sportovni-aktivity/spindleruv-mlyn/adventure-park_35/",de:"https://www.yellow-point.cz/de/sportovni-aktivity/spindleruv-mlyn/adventure-park_35/",pl:"https://www.yellow-point.cz/pl/sportovni-aktivity/spindleruv-mlyn/adventure-park_35/"},
-    icon:"2",
+    icon:"2",destination:"50.7297133,15.6075486",
     kind:{cs:"Outdoor park",de:"Outdoor-Park",pl:"park outdoor",en:"outdoor park"},
     area:{cs:"u cesty na Medvědín",de:"Richtung Medvědín",pl:"w stronę Medvědína",en:"towards Medvědín"},
     season:{cs:"hlavně léto",de:"vor allem Sommer",pl:"głównie lato",en:"mainly summer"},
@@ -126,9 +75,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/dapabupeje",
     webUrls:{cs:"https://www.bobovka.cz/spindleruvmlyn",en:"https://www.bobovka.cz/en/spindleruvmlyn"},
-    icon:"3",
+    icon:"3",destination:"Bobová dráha Bedřichov 161 Špindlerův Mlýn",priceUrl:"https://www.bobovka.cz/cenikbobovadrahaspindleruvmlyn",
     kind:{cs:"Bobová dráha",de:"Sommerrodelbahn",pl:"tor saneczkowy",en:"bobsleigh track"},
     area:{cs:"Bedřichov",de:"Bedřichov",pl:"Bedřichov",en:"Bedřichov"},
     season:{cs:"sezónně",de:"saisonal",pl:"sezonowo",en:"seasonal"},
@@ -143,9 +91,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/gezopesoku",
     webUrls:{cs:"https://www.bobovka.cz/spindleruvmlyn",en:"https://www.bobovka.cz/en/spindleruvmlyn"},
-    icon:"4",
+    icon:"4",destination:"Monkey Park Bedřichov 161 Špindlerův Mlýn",priceUrl:"https://www.bobovka.cz/cenikmonkeyparkspindl",
     kind:{cs:"Lanový park",de:"Seilpark",pl:"park linowy",en:"rope park"},
     area:{cs:"u bobové dráhy",de:"bei der Rodelbahn",pl:"przy torze saneczkowym",en:"by the bobsleigh track"},
     season:{cs:"sezónně",de:"saisonal",pl:"sezonowo",en:"seasonal"},
@@ -160,9 +107,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/degolapuja",
     webUrls:{cs:"https://www.yellow-point.cz/sportovni-aktivity/spindleruv-mlyn/zip-line_3/",en:"https://www.yellow-point.cz/en/sportovni-aktivity/spindleruv-mlyn/zip-line_3/",de:"https://www.yellow-point.cz/de/sportovni-aktivity/spindleruv-mlyn/zip-line_3/",pl:"https://www.yellow-point.cz/pl/sportovni-aktivity/spindleruv-mlyn/zip-line_3/"},
-    icon:"5",
+    icon:"5",destination:"50.711659,15.5839237",
     kind:{cs:"Zip line",de:"Zip Line",pl:"zip line",en:"zip line"},
     area:{cs:"Labská přehrada",de:"Labská-Talsperre",pl:"zapora Labská",en:"Labská Dam"},
     season:{cs:"dle provozu",de:"je nach Betrieb",pl:"wg działania",en:"by operation"},
@@ -177,9 +123,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/cebetovaga",
     webUrls:{cs:"https://www.skiareal.cz/resort/lanove-drahy",en:"https://www.skiareal.cz/en/ski-resort/chairlifts",de:"https://www.skiareal.cz/de/ressort/seilbahnen",pl:"https://www.skiareal.cz/pl/osrodek-narciarski/kolejki-linowe"},
-    icon:"6",
+    icon:"6",destination:"Lanovka Svatý Petr Pláň dolní stanice Špindlerův Mlýn",
     kind:{cs:"Lanovka",de:"Seilbahn",pl:"kolejka linowa",en:"chairlift"},
     area:{cs:"Svatý Petr / Pláň",de:"Svatý Petr / Pláň",pl:"Svatý Petr / Pláň",en:"Svatý Petr / Pláň"},
     season:{cs:"léto / zima",de:"Sommer / Winter",pl:"lato / zima",en:"summer / winter"},
@@ -194,9 +139,8 @@ const attractions=[
     }
   },
   {
-    mapUrl:"https://mapy.com/s/henakucula",
     webUrls:{cs:"https://www.skiareal.cz/resort/lanove-drahy",en:"https://www.skiareal.cz/en/ski-resort/chairlifts",de:"https://www.skiareal.cz/de/ressort/seilbahnen",pl:"https://www.skiareal.cz/pl/osrodek-narciarski/kolejki-linowe"},
-    icon:"7",
+    icon:"7",destination:"Lanovka Medvědín dolní stanice Špindlerův Mlýn",
     kind:{cs:"Lanovka",de:"Seilbahn",pl:"kolejka linowa",en:"chairlift"},
     area:{cs:"Medvědín",de:"Medvědín",pl:"Medvědín",en:"Medvědín"},
     season:{cs:"léto / zima",de:"Sommer / Winter",pl:"lato / zima",en:"summer / winter"},
@@ -302,21 +246,6 @@ function webUrl(item, lang) {
   const urls = item.webUrls || {};
   return urls[lang] || urls.en || urls.cs || Object.values(urls)[0] || '#';
 }
-function toggleRoute(routeId) {
-  const target = document.getElementById('route-' + routeId);
-  if (!target) return;
-  const shouldOpen = !target.classList.contains('open');
-  document.querySelectorAll('.route-card.open').forEach(card => {
-    card.classList.remove('open');
-    const btn = card.querySelector('.route-trigger');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  });
-  if (shouldOpen) {
-    target.classList.add('open');
-    const btn = target.querySelector('.route-trigger');
-    if (btn) btn.setAttribute('aria-expanded', 'true');
-  }
-}
 function render() {
   const lang = getLang();
   const t = T[lang] || T.en;
@@ -335,7 +264,18 @@ function render() {
   document.getElementById('txt-footer').textContent = t.footer;
 
   const wrap = document.getElementById('routes');
-  wrap.innerHTML = attractions.map((item, i) => {
+  const mode = new URLSearchParams(location.search).get('season');
+  const winterIds = new Set(["🛷","⛸️","1","3","6","7"]);
+  const summerIds = new Set(["1","2","3","4","5","6","7"]);
+  const selected = attractions.filter(item => mode === 'winter' ? winterIds.has(item.icon) : mode === 'summer' ? summerIds.has(item.icon) : true);
+  const titleBySeason = {"winter":{"cs":"Zimní atrakce","de":"Winterattraktionen","pl":"Atrakcje zimowe","en":"Winter attractions"},"summer":{"cs":"Letní atrakce","de":"Sommerattraktionen","pl":"Atrakcje letnie","en":"Summer attractions"}};
+  if (titleBySeason[mode]) {
+    const title = titleBySeason[mode][lang];
+    document.getElementById('txt-title').textContent = title;
+    document.getElementById('txt-subtitle').textContent = title;
+    document.title = title + ' | SPINDL info';
+  }
+  wrap.innerHTML = selected.map((item, i) => {
     const id = 'atrakce-' + i;
     const title = local(item, 'names', lang);
     const desc = local(item, 'texts', lang);
@@ -346,17 +286,17 @@ function render() {
     const type = local(item, 'types', lang);
     const url = webUrl(item, lang);
     return `
-      <article class="route-card" id="route-${id}">
-        <button class="route-trigger" type="button" onclick="toggleRoute('${id}')" aria-expanded="false" aria-controls="detail-${id}">
+      <details name="guide" class="route-card" id="route-${id}">
+        <summary class="route-trigger">
           <div class="route-head">
-            <div class="route-number">${esc(item.icon || (i + 1))}</div>
+            <div class="route-number">${esc(i + 1)}</div>
             <div class="route-main">
               <div class="route-topline">
                 <div>
                   <h2 class="route-title">${esc(title)}</h2>
                   <div class="route-type">${esc(type)}</div>
                 </div>
-                <div class="chevron">⌄</div>
+                <span aria-hidden="true" class="chevron">⌄</span>
               </div>
               <div class="quick-stats">
                 <div class="quick-stat"><span class="quick-label">${esc(t.category)}</span><span class="quick-value">${esc(kind)}</span></div>
@@ -365,25 +305,25 @@ function render() {
               </div>
             </div>
           </div>
-        </button>
+        </summary>
         <div class="route-details" id="detail-${id}">
           <div class="stats-grid">
-            <div class="stat"><span class="stat-label">${esc(t.category)}</span><span class="stat-value">${esc(kind)}</span></div>
-            <div class="stat"><span class="stat-label">${esc(t.location)}</span><span class="stat-value">${esc(area)}</span></div>
-            <div class="stat"><span class="stat-label">${esc(t.season)}</span><span class="stat-value">${esc(season)}</span></div>
             <div class="stat"><span class="stat-label">${esc(t.suitable)}</span><span class="stat-value">${esc(suitable)}</span></div>
           </div>
           <p class="route-desc">${esc(desc)}</p>
           <div class="button-row">
-            <a class="button btn-map" href="${esc(item.mapUrl)}" target="_blank" rel="noopener">${esc(t.openMap)}</a>
+             ${SpindlMaps.render([item.destination])}${item.destination.includes('Lanovka Medvědín') ? '<p class="route-desc">'+({cs:'Bod označuje rozcestník u dolní stanice.',de:'Der Punkt markiert den Wegweiser an der Talstation.',pl:'Punkt wskazuje drogowskaz przy dolnej stacji.',en:'The pin marks the signpost by the lower station.'})[lang]+'</p>' : ''}
             <a class="button btn-web" href="${esc(url)}" target="_blank" rel="noopener">${esc(t.openWeb)}</a>
+            ${item.priceUrl ? `<a class="button btn-web" href="${esc(item.priceUrl)}" target="_blank" rel="noopener">💰 ${({cs:"Ceník",de:"Preisliste",pl:"Cennik",en:"Prices"})[lang]}</a>` : ""}
+            ${(item.extraLinks || []).map(link => `<a class="button btn-web" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label[lang] || link.label.cs)}</a>`).join("")}
           </div>
         </div>
-      </article>
+      </details>
     `;
   }).join('');
 }
 render();
 </script>
+<script src="localized-links.js"></script>
 </body>
 </html>

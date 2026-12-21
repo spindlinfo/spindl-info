@@ -2,49 +2,26 @@
 <html lang="cs">
 <head>
     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ8FH9BRE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-PJQ8FH9BRE');
-</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mlynářovy okruhy - SPINDL.info</title>
-<style>
-    body { margin: 0; font-family: 'Segoe UI', Roboto, sans-serif; background: #12204a; color: #333; display: flex; justify-content: center; padding: 15px; }
-    .card { width: 100%; max-width: 430px; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
-    .header { background: #12b800; color: white; padding: 25px 20px; text-align: center; }
-    .content { padding: 20px; }
-    .btn-back { display: inline-block; background: rgba(0,0,0,0.2); color: white; text-decoration: none; padding: 8px 15px; border-radius: 8px; font-size: 14px; margin-bottom: 15px; }
-    h1 { margin: 10px 0; font-size: 22px; }
-    .trail-card { border-radius: 15px; padding: 15px; margin-bottom: 20px; border-left: 8px solid; background: #f8f9fa; }
-    .green { border-left-color: #28a745; }
-    .red { border-left-color: #dc3545; }
-    .blue { border-left-color: #007bff; }
-    .trail-title { font-weight: 800; font-size: 18px; margin-bottom: 5px; display: flex; align-items: center; gap: 10px; }
-    .info-row { font-size: 14px; margin: 5px 0; display: flex; justify-content: space-between; border-bottom: 1px dotted #ddd; padding-bottom: 2px; }
-    .desc { font-size: 14px; color: #555; font-style: italic; margin: 10px 0; }
-    .btn-map { display: block; background: #12204a; color: white !important; text-decoration: none; text-align: center; padding: 12px; border-radius: 10px; font-weight: bold; margin-top: 10px; transition: 0.2s; }
-    .btn-map:active { transform: translateY(2px); }
-    .reward-box { background: #fff3cd; border: 1px solid #ffeeba; padding: 15px; border-radius: 12px; font-size: 14px; margin-top: 20px; }
-    .reward-title { font-weight: bold; color: #856404; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 16px; }
-    .opening-hours { background: rgba(255,255,255,0.5); padding: 8px; border-radius: 8px; margin: 10px 0; border: 1px dashed #e6ae00; font-weight: bold; text-align: center; }
-    .info-link { color: #12204a; font-weight: bold; text-decoration: underline; display: block; margin-top: 10px; }
-</style>
-</head>
-<body>
-<div class="card">
-    <div class="header">
-        <a href="index.html" class="btn-back" id="back-btn">⬅ Zpět</a>
-        <h1 id="main-title">Mlynářovy okruhy</h1>
-    </div>
-    <div class="content" id="trails-container">
-        </div>
-</div>
 
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="guide.css?v=261221b">
+<script src="guide.js?v=261221b"></script>
+<script defer src="analytics.js?v=261221b"></script></head>
+<body>
+<main class="card">
+  <section class="top"><div class="logo-box"><img src="hora.png" alt="SPINDL info"></div></section>
+  <section class="content">
+    <a class="button btn-main" id="back-btn" href="index.html"></a>
+    <h1 class="hero-title" id="main-title"></h1>
+    <p class="hero-lead" id="intro"></p>
+    <div id="trails-container"></div>
+  </section>
+</main>
 <script>
 const content = {
     cs: {
@@ -59,9 +36,9 @@ const content = {
         openingHours: "9:00 – 11:30 | 12:30 – 17:00",
         rewardNav: "📍 Navigovat k Infocentru (150m)",
         trails: [
-            { class: "green", name: "Zelený okruh (1,1 km)", desc: "Historie cestovního ruchu a vznik města. Obsahuje schody.", time: "45 min", stroller: "❌ NE", link: "https://mapy.cz/s/fozavukuga" },
-            { class: "red", name: "Červený okruh (2,8 km)", desc: "To nejzajímavější z centra a historie osidlování.", time: "1,5 hod", stroller: "✅ ANO", link: "https://mapy.cz/s/gofesogevu" },
-            { class: "blue", name: "Modrý okruh (3,1 km)", desc: "Přírodní trasa podél Labe s výhledy. Lesní pěšiny.", time: "2 hod", stroller: "❌ NE", link: "https://mapy.cz/s/celodelema" }
+            { class: "green", name: "Zelený okruh (1,1 km)", stroller: "❌ NE", link: "https://mapy.cz/s/fozavukuga" },
+            { class: "red", name: "Červený okruh (2,8 km)", stroller: "✅ ANO", link: "https://mapy.cz/s/gofesogevu" },
+            { class: "blue", name: "Modrý okruh (3,1 km)", stroller: "Raději bez kočárku", link: "https://mapy.cz/s/celodelema" }
         ]
     },
     de: {
@@ -76,9 +53,9 @@ const content = {
         openingHours: "9:00 – 11:30 | 12:30 – 17:00",
         rewardNav: "📍 Weg zum Infozentrum (150m)",
         trails: [
-            { class: "green", name: "Grüner Rundgang (1,1 km)", desc: "Stadtgeschichte. Beinhaltet Treppen.", time: "45 Min", stroller: "❌ NEIN", link: "https://mapy.cz/s/fozavukuga" },
-            { class: "red", name: "Roter Rundgang (2,8 km)", desc: "Das Beste aus dem Zentrum.", time: "1,5 Std", stroller: "✅ JA", link: "https://mapy.cz/s/gofesogevu" },
-            { class: "blue", name: "Blauer Rundgang (3,1 km)", desc: "Naturpfad entlang der Elbe. Waldwege.", time: "2 Std", stroller: "❌ NEIN", link: "https://mapy.cz/s/celodelema" }
+            { class: "green", name: "Grüner Rundgang (1,1 km)", stroller: "❌ NEIN", link: "https://mapy.cz/s/fozavukuga" },
+            { class: "red", name: "Roter Rundgang (2,8 km)", stroller: "✅ JA", link: "https://mapy.cz/s/gofesogevu" },
+            { class: "blue", name: "Blauer Rundgang (3,1 km)", stroller: "Besser ohne Kinderwagen", link: "https://mapy.cz/s/celodelema" }
         ]
     },
     en: {
@@ -93,9 +70,9 @@ const content = {
         openingHours: "9:00 – 11:30 | 12:30 – 17:00",
         rewardNav: "📍 Route to Info Center (150m)",
         trails: [
-            { class: "green", name: "Green Loop (1.1 km)", desc: "Tourism history. Includes stairs.", time: "45 min", stroller: "❌ NO", link: "https://mapy.cz/s/fozavukuga" },
-            { class: "red", name: "Red Loop (2.8 km)", desc: "Highlights of the center.", time: "1.5 hours", stroller: "✅ YES", link: "https://mapy.cz/s/gofesogevu" },
-            { class: "blue", name: "Blue Loop (3.1 km)", desc: "Nature trail along the Elbe. Forest paths.", time: "2 hours", stroller: "❌ NO", link: "https://mapy.cz/s/celodelema" }
+            { class: "green", name: "Green Loop (1.1 km)", stroller: "❌ NO", link: "https://mapy.cz/s/fozavukuga" },
+            { class: "red", name: "Red Loop (2.8 km)", stroller: "✅ YES", link: "https://mapy.cz/s/gofesogevu" },
+            { class: "blue", name: "Blue Loop (3.1 km)", stroller: "Best without a stroller", link: "https://mapy.cz/s/celodelema" }
         ]
     },
     pl: {
@@ -110,47 +87,72 @@ const content = {
         openingHours: "9:00 – 11:30 | 12:30 – 17:00",
         rewardNav: "📍 Nawiguj do Centrum Info (150m)",
         trails: [
-            { class: "green", name: "Zielona pętla (1,1 km)", desc: "Historia miasta. Zawiera schody.", time: "45 min", stroller: "❌ NIE", link: "https://mapy.cz/s/fozavukuga" },
-            { class: "red", name: "Czerwona pętla (2,8 km)", desc: "Najciekawsze miejsca w centrum.", time: "1,5 godz", stroller: "✅ TAK", link: "https://mapy.cz/s/gofesogevu" },
-            { class: "blue", name: "Niebieska pętla (3,1 km)", desc: "Ścieżka wzdłuż Łaby. Leśne ścieżki.", time: "2 godz", stroller: "❌ NIE", link: "https://mapy.cz/s/celodelema" }
+            { class: "green", name: "Zielona pętla (1,1 km)", stroller: "❌ NIE", link: "https://mapy.cz/s/fozavukuga" },
+            { class: "red", name: "Czerwona pętla (2,8 km)", stroller: "✅ TAK", link: "https://mapy.cz/s/gofesogevu" },
+            { class: "blue", name: "Niebieska pętla (3,1 km)", stroller: "Lepiej bez wózka", link: "https://mapy.cz/s/celodelema" }
         ]
     }
 };
 
 const urlParams = new URLSearchParams(window.location.search);
-const lang = urlParams.get('lang') || 'cs';
+const requested = (urlParams.get('lang') || navigator.language).slice(0,2).toLowerCase();
+const lang = ['cs','de','pl','en'].includes(requested) ? requested : 'en';
+document.documentElement.lang = lang;
 const t = content[lang] || content['en'];
 
 document.getElementById('main-title').innerText = t.title;
 document.getElementById('back-btn').innerText = "⬅ " + t.back;
 document.getElementById('back-btn').href = 'index.html?lang=' + lang;
 
-let html = "";
-t.trails.forEach(trail => {
+document.title = t.title + ' | SPINDL info';
+document.getElementById('intro').textContent = ({
+ cs:'Tři letní okruhy od sochy Mlynáře u hotelu Savoy. V zimě se části cest neudržují.',
+ de:'Drei Sommerrundwege ab der Müllerstatue am Hotel Savoy. Im Winter werden Teile der Wege nicht geräumt.',
+ pl:'Trzy letnie pętle od pomnika Młynarza przy hotelu Savoy. Zimą część dróg nie jest utrzymywana.',
+ en:'Three summer loops from the miller statue by Hotel Savoy. Parts of the paths are not maintained in winter.'
+})[lang];
+const routeLinks = ["https://mapy.com/fnc/v1/route?mapset=outdoor&routeType=foot_hiking&start=15.605910,50.726622&end=15.605920,50.726622&waypoints=15.606495,50.727708;15.607141,50.728100;15.607599,50.727839;15.607312,50.727486;15.607833,50.727276;15.608004,50.727861;15.608183,50.727503;15.609252,50.727270;15.609342,50.726821;15.609495,50.726110;15.608228,50.724956;15.607375,50.725246;15.606916,50.725468;15.606512,50.725394;15.605704,50.725337","https://mapy.com/fnc/v1/route?mapset=outdoor&routeType=foot_hiking&start=15.605910,50.726622&end=15.605920,50.726622&waypoints=15.605704,50.725337;15.606916,50.725468;15.609172,50.724358;15.611067,50.720986;15.612288,50.720753;15.612235,50.721515;15.612271,50.725024;15.612621,50.725956;15.612208,50.726520;15.614732,50.727196;15.610933,50.728077;15.609988,50.728015;15.608228,50.724956;15.605704,50.725337","https://mapy.com/fnc/v1/route?mapset=outdoor&routeType=foot_hiking&start=15.605973,50.726616&end=15.605946,50.726616&waypoints=15.607778,50.728527;15.605111,50.727520;15.607941,50.728731;15.606845,50.731421;15.607069,50.732860;15.606988,50.733775;15.606495,50.735406;15.606009,50.737169;15.605327,50.733667;15.605344,50.731796;15.605776,50.731262;15.605847,50.730131;15.606207,50.729164;15.604302,50.727134;15.607778,50.728527"];
+const cityLinks = ["https://www.mestospindleruvmlyn.cz/mlynarova-naucna-stezka","https://www.mestospindleruvmlyn.cz/mlynarovo-kolecko","https://www.mestospindleruvmlyn.cz/naucna-stezka-mlynar-modry"];
+const ui = {"cs":["Značená délka podle města. Plánovač ji počítá podle cest v mapě.","Popis a GPX od města","Mapa všech okruhů (PDF)","Původní varianta z průvodce","Start u sochy Mlynáře","Na mapě je navíc krátká odbočka. Sledujte červené značení."],"de":["Markierte Länge laut Stadt. Die Planung folgt den Wegen auf der Karte.","Beschreibung und GPX der Stadt","Karte aller Rundwege (PDF)","Ursprüngliche Variante","Start an der Müllerstatue","Die Karte enthält einen kurzen Abstecher. Der roten Markierung folgen."],"pl":["Długość według miasta. Planer oblicza ją na podstawie dróg na mapie.","Opis i GPX miasta","Mapa wszystkich pętli (PDF)","Pierwotny wariant","Start przy pomniku Młynarza","Mapa zawiera krótkie odejście. Trzymaj się czerwonych znaków."],"en":["The town lists the marked distance. The planner measures the paths on the map.","Town guide and GPX","Map of all loops (PDF)","Original guide route","Start at the miller statue","The map includes a short detour. Follow the red markings."]}[lang];
+const topics = [{"cs":"Historie města, vyhlídka Na Skále a Sluneční kameny. Trasa má schody.","de":"Stadtgeschichte, Aussichtspunkt Na Skále und Sluneční kameny. Mit Treppen.","pl":"Historia miasta, punkt widokowy Na Skále i Sluneční kameny. Na trasie są schody.","en":"Town history, Na Skále viewpoint and Sluneční kameny. Includes steps."},{"cs":"Fauna a flóra Krkonoš. Cestou minete Dolský potok a kostel sv. Petra.","de":"Flora und Fauna des Riesengebirges. Vorbei am Dolský potok und der Kirche sv. Petra.","pl":"Fauna i flora Karkonoszy. Po drodze Dolský potok i kościół św. Piotra.","en":"Local wildlife and plants. Pass Dolský potok and St Peter’s Church."},{"cs":"Geologie Krkonoš. Podél Labe k Medvědínu, zpět přes dvě sjezdovky.","de":"Geologie des Riesengebirges. An der Elbe zum Medvědín, zurück über zwei Skipisten.","pl":"Geologia Karkonoszy. Wzdłuż Łaby do Medvědína, z powrotem przez dwie trasy narciarskie.","en":"Geology of the Krkonoše. Follow the Elbe to Medvědín and return across two ski slopes."}];
+let html = `<p class="tap-hint">${ui[0]}</p><a class="button btn-transport" target="_blank" rel="noopener" href="https://mapy.com/fnc/v1/showmap?mapset=outdoor&center=15.6059686,50.7265847&zoom=18&marker=true">${ui[4]}</a>`;
+t.trails.forEach((trail,i) => {
     html += `
-        <div class="trail-card ${trail.class}">
-            <div class="trail-title">${trail.name}</div>
-            <div class="desc">${trail.desc}</div>
-            <div class="info-row"><span>${t.timeLabel}</span> <b>${trail.time}</b></div>
+        <details name="guide" class="route-card ${trail.class}">
+          <summary class="route-trigger">
+            <div class="route-head"><span class="route-number">${i+1}</span>
+              <div class="route-main"><div class="route-topline">
+                <h2 class="route-title">${trail.name}</h2><span class="chevron" aria-hidden="true">⌄</span>
+              </div><div class="route-type">${t.timeLabel} ${i===2?'2 h':'1 h'}</div></div>
+            </div>
+            ${i===1 ? '<span class="guide-warning">'+ui[5]+'</span>' : ''}
+          </summary>
+          <div class="item-body">
+            <div class="route-desc">${topics[i][lang]}</div>
+            <p class="guide-stops">Mapy.com · ${[1.2,3.1,3.5][i].toLocaleString(lang)} km · ${['24 min','1:03 h','1:00 h'][i]} · ↑ ${[33,105,54][i]} m · ↓ ${[33,105,54][i]} m</p>
             <div class="info-row"><span>${t.strollerLabel}</span> <b>${trail.stroller}</b></div>
-            <a href="${trail.link}" class="btn-map" target="_blank">${t.mapBtn}</a>
-        </div>
+            <a href="${routeLinks[i]}" class="button btn-transport" target="_blank" rel="noopener noreferrer">Mapy.com · ${t.mapBtn}</a>
+            <a class="button btn-main" target="_blank" rel="noopener" href="${cityLinks[i]}">${ui[1]}</a>
+            <a class="alt-route" target="_blank" rel="noopener" href="${trail.link}">${ui[3]}</a>
+          </div>
+        </details>
     `;
 });
 
 html += `
-    <div class="reward-box">
+    <a class="button btn-main" target="_blank" rel="noopener" href="https://www.mestospindleruvmlyn.cz/MAPA_%C5%A0M%202025_mlyn%C3%A1%C5%99ovy%20okruhy.pdf">${ui[2]}</a>\n    <div class="reward-box">
         <div class="reward-title">${t.rewardTitle}</div>
         <div>${t.rewardText}</div>
         <div class="opening-hours">
             <span style="font-size:12px; display:block; opacity:0.8; font-weight:normal;">${t.openingLabel}</span>
             ${t.openingHours}
         </div>
-        <a href="https://mapy.cz/s/guhazezaba" target="_blank" class="info-link">${t.rewardNav}</a>
+        <a href="https://mapy.cz/s/guhazezaba" target="_blank" class="button btn-main" rel="noopener noreferrer">${t.rewardNav}</a>
     </div>
 `;
 
 document.getElementById('trails-container').innerHTML = html;
 </script>
+<script src="localized-links.js"></script>
 </body>
 </html>

@@ -1,0 +1,103 @@
+/* Shared controls and mobile layout */
+:root { --ink:#12204a; --green:#12b800; --surface:#f6f8fb; }
+body { margin:0; color:var(--ink); background:var(--ink); font-family:"Segoe UI",Roboto,Arial,sans-serif; }
+button, input { font-family:inherit; }
+a,button,summary { touch-action:manipulation; }
+:focus-visible { outline:3px solid #ec9900; outline-offset:2px; }
+.card { min-width:0; overflow-wrap:anywhere; }
+.card .lang-switcher { display:flex; background:#0d1836; justify-content:center; gap:8px; padding:5px 10px; }
+.card .lang-switcher .lang-btn,#langs a {
+  display:inline-flex; justify-content:center; align-items:center; min-width:44px; min-height:44px;
+  font-size:14px; letter-spacing:.04em; font-weight:800; border:0; border-radius:10px;
+  text-decoration:none; opacity:1; color:#fff; background:transparent;
+}
+.card .lang-switcher :is(.active,[aria-current]),#langs a[aria-current] { color:#fff; background:#233960; box-shadow:inset 0 -3px var(--green); }
+.card .button { border-radius:12px; min-height:44px; font-size:15px; line-height:1.35; }
+.card .button.btn-transport,.card .button.btn-map { color:#102344 !important; background:#56db49; }
+.card .guide-back { text-align:center; margin-bottom:18px; padding:12px; }
+main.card > .top { padding:16px 18px; }
+main.card > .top .logo-box { max-width:192px; margin-bottom:0; }
+main.card > .top .subtitle { display:none; }
+main.card > .content { padding:16px; }
+.hero-title { font-size:24px; line-height:1.18; }
+.hero-lead,.route-desc,.item-body,.route-type,.footer-note { font-size:14px; line-height:1.5; }
+.route-card { background:var(--surface); margin-bottom:12px; }
+summary.route-trigger { list-style:none; scroll-margin-top:8px; }
+summary.route-trigger:focus-visible { outline-offset:-3px; }
+summary.route-trigger::-webkit-details-marker { display:none; }
+summary > .chevron { float:right; margin-left:6px; }
+.route-card[open] .chevron { transform:rotate(180deg); }
+.route-title { line-height:1.25; }
+.quick-value,.stat-value { white-space:normal; overflow-wrap:anywhere; font-size:14px; line-height:1.3; }
+.quick-label,.stat-label { font-size:11px; color:#515e72; letter-spacing:.02em; }
+.quick-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.quick-stat:last-child:nth-child(odd) { grid-column:1/-1; }
+.stats-grid:empty { display:none; }
+.route-details,.item-body { padding:12px 13px 4px; }
+.guide-warning { display:block; font-size:14px; font-weight:600; background:#fff1cf; color:#704200; padding:10px; border-radius:9px; margin-top:10px; }
+.route-card.red { border-color:#c73642; }
+.route-card.blue { border-color:#1975c9; }
+.route-card.red .route-number { background:#b32334; }
+.route-card.blue .route-number { background:#1763ae; }
+.route-card.green .route-number { background:#15723b; }
+.footer a { color:#137333; }
+@media(max-width:480px) {
+  body:has(.card) { padding:0; }
+  main.card { border-radius:0; max-width:100%; min-height:100vh; }
+  main.card > .content { padding:14px; }
+}
+@media(prefers-reduced-motion:reduce) { .chevron,.lang-btn { transition:none; } }
+.guide-stops { font-size:14px; line-height:1.55; font-weight:650; margin:4px 0 10px; }
+.stats-grid > :only-child { grid-column:1/-1; }
+.card .filter { min-height:44px; font-size:14px; }
+.card .feedback-input { font:inherit; width:100%; border:1px solid #bbc3d2; border-radius:12px; padding:12px; resize:vertical; }
+.card .feedback-submit { background:var(--ink); color:white; padding:12px; min-height:44px; border:0; border-radius:12px; width:100%; font-size:15px; font-weight:700; margin-top:8px; }
+.card .section-title { color:#53617b; }
+.card .chevron { display:inline-block; flex:none; width:10px; height:10px; font-size:0; border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); margin:4px; }
+.card details[open] .chevron { transform:rotate(225deg); margin-top:8px; }
+@media (min-width:380px) {
+  .quick-stats { grid-template-columns:1fr 1fr 1.35fr; }
+  .quick-stat:last-child:nth-child(odd) { grid-column:auto; }
+}
+@media (max-width:480px) {
+  body:has(#langs) { padding:0; }
+  main:has(#langs) { max-width:100%; border-radius:0; min-height:100vh; }
+}
+.destination-maps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:6px 0 10px; }
+.destination-maps .button { padding:12px 4px; font-size:14px; margin:0; }
+.card .button.btn-map { color:#102344 !important; }
+.card .route-type:empty { display:none; }
+
+/* Full-width touch targets and consistent detail spacing, including filtered lists. */
+.card .route-trigger { padding:14px 12px; color:var(--ink); }
+.card .route-title { font-size:17px; line-height:1.28; }
+.card .route-type { color:#43536a; font-size:14px; font-weight:600; }
+.card .item-body,.card .rental-detail,.card .route-details { padding:12px; border-top:1px solid #dfe5ed; }
+.card :is(.item-body,.rental-detail,.route-details) .button { margin-bottom:9px; font-size:15px; padding:12px 8px; }
+.card .destination-maps .button { font-size:14px; margin:0; padding:12px 3px; }
+.card .route-trigger .chevron { margin:5px 5px 0; }
+.card .route-trigger .tags { margin-left:42px; }
+.card .tag { font-size:12px; }
+.card .info-row { gap:8px; margin-bottom:12px; }
+.card .alt-route { color:var(--ink); display:flex; min-height:44px; align-items:center; justify-content:center; font-weight:600; font-size:14px; }
+.card .route-trigger .route-warning { margin-top:10px; }
+.card .guide-stops { overflow-wrap:anywhere; }
+.card .quick-stats { gap:6px; }
+.card .quick-stat { display:flex; flex-direction:column; justify-content:center; min-height:54px; }
+.card .route-trigger .quick-label { font-size:10px; }
+.card .route-trigger .quick-value { font-size:14px; }
+@media (max-width:379px) {
+  .card .route-trigger .quick-stat:last-child:nth-child(odd) { flex-direction:row; min-height:40px; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap; }
+}
+
+.card .route-trigger .chevron { transition:none; }
+.card details[open] > summary .chevron { transform:rotate(225deg); margin-top:9px; }
+.card .item-body > :last-child,.card .rental-detail > :last-child,.card .route-details > :last-child { margin-bottom:0; }
+
+
+.beta-note {box-sizing:border-box;width:100%;max-width:520px;margin:18px auto 28px;padding:14px 16px;background:#f2f6fa;color:#43546a;border-radius:14px;font:400 14px/1.5 system-ui,sans-serif;text-align:left;}
+.beta-note strong {display:block;margin-bottom:5px;color:#213b59}
+.beta-note a {color:#075994;text-decoration:underline}
+
+body {flex-direction:column}
+body:has(#main-menu) .beta-note {max-width:430px}

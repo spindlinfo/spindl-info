@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12204a">
+<title>SPINDL info • Bus</title>
+<link rel="stylesheet" href="bus/style.css">
+<script type="module" src="bus/app.mjs"></script>
+<link rel="stylesheet" href="guide.css?v=261221b">
+<script src="guide.js?v=261221b"></script>
+<script defer src="analytics.js?v=261221b"></script></head><body>
+<main>
+<header><nav><a id="home" href="index.html">‹ SPINDL info</a><div id="langs"></div></nav>
+<h1 id="title"></h1></header>
+<section>
+<div class="pair tabs"><button id="near" data-t="near"></button><button id="where" data-t="where"></button></div>
+<form autocomplete="off">
+<div class="route">
+<div><label for="from" data-t="from"></label><input id="from" type="search" required><div class="options" id="fromList"></div></div>
+<button type="button" id="swap">⇅</button>
+<div id="dest"><label for="to" data-t="to"></label><input id="to" type="search" required><div class="options" id="toList"></div></div>
+</div>
+<div class="pair"><button type="button" id="loc">◎ <span data-t="auto"></span></button><button type="button" id="quickToggle" data-t="quick"></button></div>
+<div id="chips" hidden></div>
+<div id="message" role="status"></div>
+<div class="pair when"><input id="day" type="date" required><input id="time" type="time" required></div>
+<div class="pair"><button id="now" type="button" data-t="now"></button><button id="tomorrow" type="button" data-t="tomorrow"></button></div>
+<button class="submit" id="submit"></button>
+</form>
+<div id="nearby"></div>
+<div id="results"></div>
+<div id="special"></div>
+<p class="notice" data-t="planned"></p><p data-t="weather"></p><p data-t="walkNote"></p><p data-t="nearHint"></p>
+<div id="sources"></div>
+<footer><a href="https://idos.cz/vlakyautobusymhdvse/spojeni/" target="_blank" rel="noopener">IDOS ↗</a> · <a href="https://www.skiareal.cz/resort/zima/strediska/terminal-p1" data-t="lift"></a></footer>
+</section>
+</main></body></html>

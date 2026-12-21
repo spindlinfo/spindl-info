@@ -9,62 +9,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#12204a">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ8FH9BRE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PJQ8FH9BRE');
-</script>
-<style>
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #12204a; display: flex; align-items: flex-start; justify-content: center; padding: 15px; color: #333; }
-.card { width: 100%; max-width: 430px; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center; position: relative; }
-.top { background: #12b800; padding: 28px 20px 24px; }
-.logo-box { width: 100%; max-width: 260px; margin: 0 auto 10px; }
-.logo-box img { width: 100%; height: auto; display: block; }
-.subtitle { color: #ffffff; font-size: 15px; font-weight: 700; opacity: 0.96; }
-.content { padding: 22px 18px; }
-.button { display: block; width: 100%; color: #ffffff; text-decoration: none; padding: 15px; border-radius: 12px; font-size: 15px; font-weight: 800; margin-bottom: 12px; border: none; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); line-height: 1.2; text-align: center; }
-.button:active { transform: translateY(2px); box-shadow: none; }
-.btn-main { background: #12204a; color: white !important; }
-.btn-transport { background: #12b800; color: #ffffff !important; }
-.section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #a0a0a0; margin: 22px 0 12px; display: flex; align-items: center; justify-content: center; letter-spacing: 1px; }
-.section-title::before, .section-title::after { content: ""; flex: 1; height: 1px; background: #eee; margin: 0 10px; }
-.hero-title { color: #12204a; font-size: 25px; line-height: 1.05; margin: 0 0 10px; font-weight: 900; letter-spacing: -0.6px; }
-.hero-lead { color: #555; font-size: 14px; line-height: 1.5; margin: 0 0 12px; text-align: left; }
-.tap-hint { background: #f0f2f5; border-radius: 12px; color: #555; font-size: 12.5px; line-height: 1.45; padding: 10px 12px; margin: 0 0 12px; text-align: left; border-left: 5px solid #12b800; }
-.route-card { background: #f8f9fa; border-radius: 14px; margin-bottom: 11px; text-align: left; border-left: 5px solid #12b800; box-shadow: 0 4px 12px rgba(0,0,0,0.04); overflow: hidden; }
-.route-trigger { appearance: none; -webkit-appearance: none; width: 100%; background: transparent; border: 0; padding: 14px 13px; text-align: left; cursor: pointer; display: block; }
-.route-trigger:active { background: #eef2f4; }
-.route-head { display: flex; gap: 10px; align-items: flex-start; }
-.route-number { width: 32px; height: 32px; border-radius: 10px; background: #12204a; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: 0 0 32px; font-size: 14px; }
-.route-main { flex: 1; min-width: 0; }
-.route-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.route-title { margin: 0; color: #12204a; font-size: 17px; line-height: 1.15; font-weight: 900; }
-.route-type { margin-top: 3px; color: #666; font-size: 12px; font-weight: 700; line-height: 1.3; }
-.chevron { color: #12204a; font-size: 18px; font-weight: 900; line-height: 1; transition: transform .2s ease; margin-top: 1px; }
-.route-card.open .chevron { transform: rotate(180deg); }
-.quick-stats { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 6px; margin: 11px 0 0; }
-.quick-stat { background: #ffffff; border: 1px solid #eee; border-radius: 9px; padding: 7px 8px; min-width: 0; }
-.quick-label { display: block; color: #888; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
-.quick-value { display: block; color: #12204a; font-size: 12.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.route-details { display: none; padding: 0 13px 14px 13px; border-top: 1px solid #e8eaed; }
-.route-card.open .route-details { display: block; }
-.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 13px 0 12px; }
-.stat { background: #ffffff; border-radius: 10px; padding: 9px 10px; border: 1px solid #eee; }
-.stat-label { display: block; color: #888; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
-.stat-value { color: #12204a; font-weight: 900; font-size: 15px; }
-.route-desc { margin: 0 0 11px; color: #333; font-size: 13px; line-height: 1.5; }
-.footer { font-size: 12px; color: #999; margin-top: 20px; border-top: 1px solid #eee; padding: 18px 18px 22px; line-height: 1.45; }
-.footer a { color: #12b800; text-decoration: none; font-weight: 800; }
-@media (max-width: 360px) {
-  .stats-grid { grid-template-columns: 1fr; }
-  .quick-stats { grid-template-columns: 1fr 1fr; }
-  .hero-title { font-size: 23px; }
-}
-</style>
-</head>
+
+
+
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="guide.css?v=261221b">
+<script src="guide.js?v=261221b"></script>
+<script defer src="analytics.js?v=261221b"></script></head>
 <body>
 <main class="card">
   <section class="top">
@@ -85,7 +36,7 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
 </main>
 
 <script>
-const routes=[{"url":"https://mapy.com/s/muropetevo", "km": 5.2, "up": 13, "down": 527, "time": "1:20 h", "difficulty": "easy", "names": {"cz": "Horní Mísečky a sestup do Špindlu", "de": "Horní Mísečky und Abstieg nach Špindl", "pl": "Horní Mísečky i zejście do Szpindla", "en": "Horní Mísečky and descent to Špindl"}, "texts": {"cz": "Nejkratší a nejpohodovější varianta z Medvědína dolů. Hodí se pro rodiny, když chcete po lanovce už jen lehký sestup zpět do města.", "de": "Die kürzeste und entspannteste Variante vom Medvědín hinunter. Gut für Familien, wenn man nach der Seilbahn nur noch locker zurück in den Ort gehen möchte.", "pl": "Najkrótszy i najspokojniejszy wariant zejścia z Medvědína. Dobry dla rodzin, gdy po kolejce chcecie już tylko lekko zejść do miasta.", "en": "The shortest and easiest option from Medvědín down to town. Good for families when you want only a gentle walk after the cable car."}, "diffLabels": {"cz": "lehká", "de": "leicht", "pl": "łatwa", "en": "easy"}}, {"url":"https://mapy.com/s/bugahujahe", "km": 5.8, "up": 35, "down": 570, "time": "1:30 h", "difficulty": "easy", "names": {"cz": "Harrachova skála a Labská", "de": "Harrachfelsen und Labská", "pl": "Harrachova skála i Labská", "en": "Harrachova Rock and Labská"}, "texts": {"cz": "Krátká výhledová trasa z Medvědína přes Harrachovu skálu směrem na Labskou. Dobrá volba, když chcete výhledy bez dlouhého výletu.", "de": "Kurze aussichtsreiche Route vom Medvědín über den Harrachfelsen nach Labská. Eine gute Wahl für schöne Ausblicke ohne lange Tour.", "pl": "Krótka widokowa trasa z Medvědína przez Harrachovą skałę w stronę Labské. Dobry wybór na widoki bez długiej wycieczki.", "en": "A short scenic route from Medvědín via Harrachova Rock towards Labská. Good when you want views without a long hike."}, "diffLabels": {"cz": "lehká", "de": "leicht", "pl": "łatwa", "en": "easy"}}, {"url":"https://mapy.com/s/dugapahoso", "km": 6.5, "up": 50, "down": 564, "time": "1:40 h", "difficulty": "easy", "names": {"cz": "Harrachova skála a zpět do Špindlu", "de": "Harrachfelsen und zurück nach Špindl", "pl": "Harrachova skála i powrót do Szpindla", "en": "Harrachova Rock and back to Špindl"}, "texts": {"cz": "Pěkný sestup přes Harrachovu skálu s návratem přímo do Špindlerova Mlýna. Vhodné jako kratší výlet po výjezdu lanovkou.", "de": "Schöner Abstieg über den Harrachfelsen direkt zurück nach Špindlerův Mlýn. Geeignet als kürzere Tour nach der Seilbahnfahrt.", "pl": "Ładne zejście przez Harrachovą skałę z powrotem prosto do Szpindlerowego Młyna. Dobre jako krótsza trasa po wjeździe kolejką.", "en": "A nice descent via Harrachova Rock back to Špindlerův Mlýn. A good shorter trip after taking the cable car up."}, "diffLabels": {"cz": "lehká", "de": "leicht", "pl": "łatwa", "en": "easy"}}, {"url":"https://mapy.com/s/boranemese", "km": 8.4, "up": 108, "down": 594, "time": "2:15 h", "difficulty": "medium", "names": {"cz": "Medvědí stezka do Špindlu", "de": "Bärenweg nach Špindl", "pl": "Niedźwiedzia ścieżka do Szpindla", "en": "Bear Trail to Špindl"}, "texts": {"cz": "Lesní sestupová trasa z Medvědína po Medvědí stezce. Příjemná volba pro děti i dospělé, kteří chtějí dolů pěšky.", "de": "Waldreicher Abstieg vom Medvědín auf dem Bärenweg. Angenehm für Kinder und Erwachsene, die zu Fuß hinunter möchten.", "pl": "Leśne zejście z Medvědína Niedźwiedzią ścieżką. Przyjemna opcja dla dzieci i dorosłych, którzy chcą zejść pieszo.", "en": "A forest descent from Medvědín along the Bear Trail. A pleasant choice for children and adults who want to walk down."}, "diffLabels": {"cz": "střední", "de": "mittel", "pl": "średnia", "en": "moderate"}}, {"url":"https://mapy.com/s/mopatajusa", "km": 9.0, "up": 110, "down": 596, "time": "2:25 h", "difficulty": "medium", "names": {"cz": "Špindlmanova mise", "de": "Špindlmans Mission", "pl": "Misja Špindlmana", "en": "Špindlman Mission"}, "texts": {"cz": "Zábavnější sestupová varianta z Medvědína s tématem Špindlmana. Hodí se, když chcete trasu, která není jen obyčejný návrat dolů.", "de": "Eine spielerischere Abstiegsvariante vom Medvědín mit Špindlman-Thema. Gut, wenn der Rückweg etwas unterhaltsamer sein soll.", "pl": "Bardziej zabawny wariant zejścia z Medvědína z motywem Špindlmana. Dobry, gdy zejście ma być czymś więcej niż zwykłym powrotem.", "en": "A more playful descent from Medvědín with the Špindlman theme. Good when you want the way down to feel less ordinary."}, "diffLabels": {"cz": "střední", "de": "mittel", "pl": "średnia", "en": "moderate"}}, {"url":"https://mapy.com/s/fujehugozo", "km": 13.1, "up": 452, "down": 452, "time": "3:55 h", "difficulty": "hard", "names": {"cz": "Vodopády, Pramen Labe a zpět", "de": "Wasserfälle, Elbquelle und zurück", "pl": "Wodospady, Źródło Łaby i powrót", "en": "Waterfalls, Elbe Spring and back"}, "texts": {"cz": "Okružní trasa z Medvědína k vodopádům a Prameni Labe s návratem zpět na Medvědín. Ideální, když chcete jet lanovkou i dolů.", "de": "Rundtour vom Medvědín zu den Wasserfällen und zur Elbquelle mit Rückkehr zum Medvědín. Ideal, wenn man auch hinunter die Seilbahn nutzen möchte.", "pl": "Pętla z Medvědína do wodospadów i Źródła Łaby z powrotem na Medvědín. Idealna, gdy chcecie zjechać kolejką także w dół.", "en": "A loop from Medvědín to the waterfalls and the Elbe Spring, returning to Medvědín. Ideal if you want to take the cable car down too."}, "diffLabels": {"cz": "těžší", "de": "schwerer", "pl": "trudniejsza", "en": "hard"}}, {"url":"https://mapy.com/s/bavuzenumu", "km": 15.1, "up": 372, "down": 886, "time": "4:20 h", "difficulty": "hard", "names": {"cz": "Harrachovy kameny, Dvoračky a Mísečky", "de": "Harrachsteine, Dvoračky und Mísečky", "pl": "Harrachovy kameny, Dvoračky i Mísečky", "en": "Harrach Rocks, Dvoračky and Mísečky"}, "texts": {"cz": "Delší hřebenová varianta přes Harrachovy kameny a Dvoračky, potom přes Mísečky dolů do Špindlu. Krásné výhledy, ale už celodennější výlet.", "de": "Längere Kammvariante über Harrachsteine und Dvoračky, dann über Mísečky hinunter nach Špindl. Schöne Ausblicke, aber eher eine Tagestour.", "pl": "Dłuższy wariant grzbietowy przez Harrachovy kameny i Dvoračky, potem przez Mísečky w dół do Szpindla. Piękne widoki, ale to już większa wycieczka.", "en": "A longer ridge option via Harrach Rocks and Dvoračky, then through Mísečky down to Špindl. Beautiful views, but more of a full-day trip."}, "diffLabels": {"cz": "těžší", "de": "schwerer", "pl": "trudniejsza", "en": "hard"}}, {"url":"https://mapy.com/s/luzebunezu", "km": 15.7, "up": 567, "down": 598, "time": "4:45 h", "difficulty": "veryhard", "names": {"cz": "Vodopády, Pramen Labe a Špindlerovka", "de": "Wasserfälle, Elbquelle und Spindlerbaude", "pl": "Wodospady, Źródło Łaby i Špindlerovka", "en": "Waterfalls, Elbe Spring and Špindlerovka"}, "texts": {"cz": "Výrazná horská trasa z Medvědína přes vodopády a Pramen Labe až na Špindlerovu boudu. Praktické, když chcete skončit nahoře a sjet autobusem.", "de": "Markante Bergtour vom Medvědín über Wasserfälle und Elbquelle bis zur Spindlerbaude. Praktisch, wenn man oben enden und mit dem Bus hinunterfahren möchte.", "pl": "Wyraźnie górska trasa z Medvědína przez wodospady i Źródło Łaby aż na Špindlerovkę. Praktyczna, gdy chcecie skończyć u góry i zjechać autobusem.", "en": "A proper mountain route from Medvědín via waterfalls and the Elbe Spring to Špindlerova Bouda. Practical if you want to finish high and take the bus down."}, "diffLabels": {"cz": "velmi těžká", "de": "sehr schwer", "pl": "bardzo trudna", "en": "very hard"}}, {"url":"https://mapy.com/s/getukazopo", "km": 16.0, "up": 568, "down": 568, "time": "4:50 h", "difficulty": "veryhard", "names": {"cz": "Pramen Labe a Sněžné jámy zpět na Medvědín", "de": "Elbquelle und Schneegruben zurück zum Medvědín", "pl": "Źródło Łaby i Śnieżne Kotły z powrotem na Medvědín", "en": "Elbe Spring and Snow Pits back to Medvědín"}, "texts": {"cz": "Delší okruh přes Pramen Labe a Sněžné jámy zpět na Medvědín. Výhledová trasa pro zdatnější turisty a stabilní počasí.", "de": "Längere Runde über die Elbquelle und Schneegruben zurück zum Medvědín. Aussichtsreiche Tour für konditionsstärkere Wanderer und stabiles Wetter.", "pl": "Dłuższa pętla przez Źródło Łaby i Śnieżne Kotły z powrotem na Medvědín. Widokowa trasa dla sprawniejszych turystów i przy stabilnej pogodzie.", "en": "A longer loop via the Elbe Spring and Snow Pits back to Medvědín. A scenic route for fitter hikers and stable weather."}, "diffLabels": {"cz": "velmi těžká", "de": "sehr schwer", "pl": "bardzo trudna", "en": "very hard"}}, {"url":"https://mapy.com/s/ludanubufo", "km": 16.5, "up": 293, "down": 807, "time": "4:30 h", "difficulty": "veryhard", "names": {"cz": "Pramen Labe a Labským dolem do Špindlu", "de": "Elbquelle und Elbgrund nach Špindl", "pl": "Źródło Łaby i doliną Łaby do Szpindla", "en": "Elbe Spring and Elbe Valley to Špindl"}, "texts": {"cz": "Velká klasika z Medvědína: vodopády, Pramen Labe a dlouhý sestup Labským dolem až do Špindlu. Nádherné, ale počítejte s delší trasou.", "de": "Der große Klassiker vom Medvědín: Wasserfälle, Elbquelle und langer Abstieg durch den Elbgrund bis nach Špindl. Wunderschön, aber lang.", "pl": "Duża klasyka z Medvědína: wodospady, Źródło Łaby i długie zejście doliną Łaby aż do Szpindla. Piękne, ale trzeba liczyć się z długością.", "en": "The big classic from Medvědín: waterfalls, the Elbe Spring and a long descent through the Elbe Valley to Špindl. Beautiful, but expect a longer route."}, "diffLabels": {"cz": "velmi těžká", "de": "sehr schwer", "pl": "bardzo trudna", "en": "very hard"}}];
+const routes=[{"url":"https://mapy.com/s/muropetevo","km":5.2,"up":52,"down":470,"time":"1:38 h","difficulty":"easy","names":{"cz":"Horní Mísečky a sestup do Špindlu","de":"Horní Mísečky und Abstieg nach Špindl","pl":"Horní Mísečky i zejście do Szpindla","en":"Horní Mísečky and descent to Špindl"},"texts":{"cz":"Nejkratší a nejpohodovější varianta z Medvědína dolů. Hodí se pro rodiny, když chcete po lanovce už jen lehký sestup zpět do města.","de":"Die kürzeste und entspannteste Variante vom Medvědín hinunter. Gut für Familien, wenn man nach der Seilbahn nur noch locker zurück in den Ort gehen möchte.","pl":"Najkrótszy i najspokojniejszy wariant zejścia z Medvědína. Dobry dla rodzin, gdy po kolejce chcecie już tylko lekko zejść do miasta.","en":"The shortest and easiest option from Medvědín down to town. Good for families when you want only a gentle walk after the cable car."},"diffLabels":{"cz":"lehká","de":"leicht","pl":"łatwa","en":"easy"},"kind":"one","stops":"Medvědín - lan. → Horní Mísečky - bus → Infocentrum SPINDL.INFO"},{"url":"https://mapy.com/s/bugahujahe","km":5.9,"up":79,"down":528,"time":"1:55 h","difficulty":"easy","names":{"cz":"Harrachova skála a Labská","de":"Harrachfelsen und Labská","pl":"Harrachova skála i Labská","en":"Harrachova Rock and Labská"},"texts":{"cz":"Krátká výhledová trasa z Medvědína přes Harrachovu skálu směrem na Labskou. Dobrá volba, když chcete výhledy bez dlouhého výletu.","de":"Kurze aussichtsreiche Route vom Medvědín über den Harrachfelsen nach Labská. Eine gute Wahl für schöne Ausblicke ohne lange Tour.","pl":"Krótka widokowa trasa z Medvědína przez Harrachovą skałę w stronę Labské. Dobry wybór na widoki bez długiej wycieczki.","en":"A short scenic route from Medvědín via Harrachova Rock towards Labská. Good when you want views without a long hike."},"diffLabels":{"cz":"lehká","de":"leicht","pl":"łatwa","en":"easy"},"kind":"one","stops":"Medvědín - lan. → Vyhlídkové místo Harrachova skála → Labská - bus"},{"url":"https://mapy.com/s/dugapahoso","km":6.5,"up":61,"down":479,"time":"2:03 h","difficulty":"easy","names":{"cz":"Harrachova skála a zpět do Špindlu","de":"Harrachfelsen und zurück nach Špindl","pl":"Harrachova skála i powrót do Szpindla","en":"Harrachova Rock and back to Špindl"},"texts":{"cz":"Pěkný sestup přes Harrachovu skálu s návratem přímo do Špindlerova Mlýna. Vhodné jako kratší výlet po výjezdu lanovkou.","de":"Schöner Abstieg über den Harrachfelsen direkt zurück nach Špindlerův Mlýn. Geeignet als kürzere Tour nach der Seilbahnfahrt.","pl":"Ładne zejście przez Harrachovą skałę z powrotem prosto do Szpindlerowego Młyna. Dobre jako krótsza trasa po wjeździe kolejką.","en":"A nice descent via Harrachova Rock back to Špindlerův Mlýn. A good shorter trip after taking the cable car up."},"diffLabels":{"cz":"lehká","de":"leicht","pl":"łatwa","en":"easy"},"kind":"one","stops":"Medvědín - lan. → Harrachova skála (1035 m) → Infocentrum SPINDL.INFO"},{"url":"https://mapy.com/s/boranemese","km":8.5,"up":150,"down":547,"time":"2:38 h","difficulty":"medium","names":{"cz":"Medvědí stezka do Špindlu","de":"Bärenweg nach Špindl","pl":"Niedźwiedzia ścieżka do Szpindla","en":"Bear Trail to Špindl"},"texts":{"cz":"Lesní sestupová trasa z Medvědína po Medvědí stezce. Příjemná volba pro děti i dospělé, kteří chtějí dolů pěšky.","de":"Waldreicher Abstieg vom Medvědín auf dem Bärenweg. Angenehm für Kinder und Erwachsene, die zu Fuß hinunter möchten.","pl":"Leśne zejście z Medvědína Niedźwiedzią ścieżką. Przyjemna opcja dla dzieci i dorosłych, którzy chcą zejść pieszo.","en":"A forest descent from Medvědín along the Bear Trail. A pleasant choice for children and adults who want to walk down."},"diffLabels":{"cz":"střední","de":"mittel","pl":"średnia","en":"moderate"},"kind":"one","stops":"Medvědín - lan. → Horní Mísečky - bus → Vyhlídkové místo Harrachova skála → Špindl. Mlýn - lanovka na Medvědín"},{"url":"https://mapy.com/s/mopatajusa","km":9.1,"up":148,"down":545,"time":"2:45 h","difficulty":"medium","names":{"cz":"Špindlmanova mise","de":"Špindlmans Mission","pl":"Misja Špindlmana","en":"Špindlman Mission"},"texts":{"cz":"Zábavnější sestupová varianta z Medvědína s tématem Špindlmana. Hodí se, když chcete trasu, která není jen obyčejný návrat dolů.","de":"Eine spielerischere Abstiegsvariante vom Medvědín mit Špindlman-Thema. Gut, wenn der Rückweg etwas unterhaltsamer sein soll.","pl":"Bardziej zabawny wariant zejścia z Medvědína z motywem Špindlmana. Dobry, gdy zejście ma być czymś więcej niż zwykłym powrotem.","en":"A more playful descent from Medvědín with the Špindlman theme. Good when you want the way down to feel less ordinary."},"diffLabels":{"cz":"střední","de":"mittel","pl":"średnia","en":"moderate"},"kind":"one","stops":"Medvědín - lan. → Nad Jilemnickou boudou → Špindl. Mlýn - lanovka na Medvědín"},{"url":"https://mapy.com/s/fujehugozo","km":13.1,"up":479,"down":479,"time":"4:24 h","difficulty":"hard","names":{"cz":"Vodopády, Pramen Labe a zpět","de":"Wasserfälle, Elbquelle und zurück","pl":"Wodospady, Źródło Łaby i powrót","en":"Waterfalls, Elbe Spring and back"},"texts":{"cz":"Okružní trasa z Medvědína k vodopádům a Prameni Labe s návratem zpět na Medvědín. Ideální, když chcete jet lanovkou i dolů.","de":"Rundtour vom Medvědín zu den Wasserfällen und zur Elbquelle mit Rückkehr zum Medvědín. Ideal, wenn man auch hinunter die Seilbahn nutzen möchte.","pl":"Pętla z Medvědína do wodospadów i Źródła Łaby z powrotem na Medvědín. Idealna, gdy chcecie zjechać kolejką także w dół.","en":"A loop from Medvědín to the waterfalls and the Elbe Spring, returning to Medvědín. Ideal if you want to take the cable car down too."},"diffLabels":{"cz":"těžší","de":"schwerer","pl":"trudniejsza","en":"hard"},"kind":"loop","stops":"Medvědín - lan. → Pančavský vodopád → Turistický pramen Labe → Medvědín - lan."},{"url":"https://mapy.com/s/bavuzenumu","km":15.1,"up":367,"down":795,"time":"4:56 h","difficulty":"hard","names":{"cz":"Harrachovy kameny, Dvoračky a Mísečky","de":"Harrachsteine, Dvoračky und Mísečky","pl":"Harrachovy kameny, Dvoračky i Mísečky","en":"Harrach Rocks, Dvoračky and Mísečky"},"texts":{"cz":"Delší hřebenová varianta přes Harrachovy kameny a Dvoračky, potom přes Mísečky dolů do Špindlu. Krásné výhledy, ale už celodennější výlet.","de":"Längere Kammvariante über Harrachsteine und Dvoračky, dann über Mísečky hinunter nach Špindl. Schöne Ausblicke, aber eher eine Tagestour.","pl":"Dłuższy wariant grzbietowy przez Harrachovy kameny i Dvoračky, potem przez Mísečky w dół do Szpindla. Piękne widoki, ale to już większa wycieczka.","en":"A longer ridge option via Harrach Rocks and Dvoračky, then through Mísečky down to Špindl. Beautiful views, but more of a full-day trip."},"diffLabels":{"cz":"těžší","de":"schwerer","pl":"trudniejsza","en":"hard"},"kind":"one","stops":"Medvědín - lan. → Harrachovy kameny → Dvoračky → Horní Mísečky - bus → Infocentrum SPINDL.INFO"},{"url":"https://mapy.com/s/luzebunezu","km":15.7,"up":576,"down":521,"time":"5:14 h","difficulty":"veryhard","names":{"cz":"Vodopády, Pramen Labe a Špindlerovka","de":"Wasserfälle, Elbquelle und Spindlerbaude","pl":"Wodospady, Źródło Łaby i Špindlerovka","en":"Waterfalls, Elbe Spring and Špindlerovka"},"texts":{"cz":"Výrazná horská trasa z Medvědína přes vodopády a Pramen Labe až na Špindlerovu boudu. Praktické, když chcete skončit nahoře a sjet autobusem.","de":"Markante Bergtour vom Medvědín über Wasserfälle und Elbquelle bis zur Spindlerbaude. Praktisch, wenn man oben enden und mit dem Bus hinunterfahren möchte.","pl":"Wyraźnie górska trasa z Medvědína przez wodospady i Źródło Łaby aż na Špindlerovkę. Praktyczna, gdy chcecie skończyć u góry i zjechać autobusem.","en":"A proper mountain route from Medvědín via waterfalls and the Elbe Spring to Špindlerova Bouda. Practical if you want to finish high and take the bus down."},"diffLabels":{"cz":"velmi těžká","de":"sehr schwer","pl":"bardzo trudna","en":"very hard"},"kind":"one","stops":"Medvědín - lan. → Pančavský vodopád → Labský vodopád → Turistický pramen Labe → Sněžné Jámy - CZ/PL → Špindlerovka - CZ/PL, bus"},{"url":"https://mapy.com/s/getukazopo","km":16.0,"up":573,"down":573,"time":"5:20 h","difficulty":"veryhard","names":{"cz":"Pramen Labe a Sněžné jámy zpět na Medvědín","de":"Elbquelle und Schneegruben zurück zum Medvědín","pl":"Źródło Łaby i Śnieżne Kotły z powrotem na Medvědín","en":"Elbe Spring and Snow Pits back to Medvědín"},"texts":{"cz":"Delší okruh přes Pramen Labe a Sněžné jámy zpět na Medvědín. Výhledová trasa pro zdatnější turisty a stabilní počasí.","de":"Längere Runde über die Elbquelle und Schneegruben zurück zum Medvědín. Aussichtsreiche Tour für konditionsstärkere Wanderer und stabiles Wetter.","pl":"Dłuższa pętla przez Źródło Łaby i Śnieżne Kotły z powrotem na Medvědín. Widokowa trasa dla sprawniejszych turystów i przy stabilnej pogodzie.","en":"A longer loop via the Elbe Spring and Snow Pits back to Medvědín. A scenic route for fitter hikers and stable weather."},"diffLabels":{"cz":"velmi těžká","de":"sehr schwer","pl":"bardzo trudna","en":"very hard"},"kind":"loop","stops":"Medvědín - lan. → Pančavský vodopád → Labský vodopád → Sněžné Jámy - CZ/PL → Česká budka → Turistický pramen Labe → Medvědín - lan."},{"url":"https://mapy.com/s/ludanubufo","km":16.6,"up":311,"down":735,"time":"5:01 h","difficulty":"veryhard","names":{"cz":"Pramen Labe a Labským dolem do Špindlu","de":"Elbquelle und Elbgrund nach Špindl","pl":"Źródło Łaby i doliną Łaby do Szpindla","en":"Elbe Spring and Elbe Valley to Špindl"},"texts":{"cz":"Velká klasika z Medvědína: vodopády, Pramen Labe a dlouhý sestup Labským dolem až do Špindlu. Nádherné, ale počítejte s delší trasou.","de":"Der große Klassiker vom Medvědín: Wasserfälle, Elbquelle und langer Abstieg durch den Elbgrund bis nach Špindl. Wunderschön, aber lang.","pl":"Duża klasyka z Medvědína: wodospady, Źródło Łaby i długie zejście doliną Łaby aż do Szpindla. Piękne, ale trzeba liczyć się z długością.","en":"The big classic from Medvědín: waterfalls, the Elbe Spring and a long descent through the Elbe Valley to Špindl. Beautiful, but expect a longer route."},"diffLabels":{"cz":"velmi těžká","de":"sehr schwer","pl":"bardzo trudna","en":"very hard"},"kind":"one","stops":"Medvědín - lan. → Pančavský vodopád → Turistický pramen Labe → Infocentrum SPINDL.INFO"}];
 const T = {
   cs: {
     subtitle: "Trasy z Medvědína",
@@ -162,27 +113,6 @@ function formatKm(km, lang) {
   const loc = lang === 'en' ? 'en-US' : (lang === 'de' ? 'de-DE' : (lang === 'pl' ? 'pl-PL' : 'cs-CZ'));
   return Number(km).toLocaleString(loc, { maximumFractionDigits: 1 });
 }
-function toggleRoute(routeId) {
-  const target = document.getElementById('route-' + routeId);
-  if (!target) return;
-  const shouldOpen = !target.classList.contains('open');
-  document.querySelectorAll('.route-card.open').forEach(card => {
-    card.classList.remove('open');
-    const btn = card.querySelector('.route-trigger');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  });
-  if (shouldOpen) {
-    target.classList.add('open');
-    const btn = target.querySelector('.route-trigger');
-    if (btn) btn.setAttribute('aria-expanded', 'true');
-  }
-}
-function routeKind(r, lang) {
-  const key = dataLang(lang);
-  const diff = (r.diffLabels && (r.diffLabels[key] || r.diffLabels.en)) || '';
-  const km = formatKm(r.km, lang);
-  return `${km} km • ${r.time} • ${diff}`;
-}
 function render() {
   const lang = getLang();
   const key = dataLang(lang);
@@ -205,17 +135,17 @@ function render() {
     const diff = (r.diffLabels && (r.diffLabels[key] || r.diffLabels.en)) || '';
     const km = formatKm(r.km, lang);
     return `
-      <article class="route-card" id="route-${id}">
-        <button class="route-trigger" type="button" onclick="toggleRoute('${id}')" aria-expanded="false" aria-controls="detail-${id}">
+      <details name="guide" class="route-card" data-kind="${r.kind}" data-detour="${r.detour || ''}" id="route-${id}">
+        <summary class="route-trigger">
           <div class="route-head">
             <div class="route-number">${i + 1}</div>
             <div class="route-main">
               <div class="route-topline">
                 <div>
                   <h2 class="route-title">${esc(title)}</h2>
-                  <div class="route-type">${esc(routeKind(r, lang))}</div>
+                  <div class="route-type"></div>
                 </div>
-                <div class="chevron">⌄</div>
+                <span aria-hidden="true" class="chevron">⌄</span>
               </div>
               <div class="quick-stats">
                 <div class="quick-stat"><span class="quick-label">${esc(t.dist)}</span><span class="quick-value">${km} km</span></div>
@@ -224,22 +154,21 @@ function render() {
               </div>
             </div>
           </div>
-        </button>
+        </summary>
         <div class="route-details" id="detail-${id}">
           <div class="stats-grid">
-            <div class="stat"><span class="stat-label">${esc(t.dist)}</span><span class="stat-value">${km} km</span></div>
-            <div class="stat"><span class="stat-label">${esc(t.time)}</span><span class="stat-value">${esc(r.time)}</span></div>
             <div class="stat"><span class="stat-label">${esc(t.elev)}</span><span class="stat-value">+${r.up} / −${r.down} m</span></div>
-            <div class="stat"><span class="stat-label">${esc(t.diff)}</span><span class="stat-value">${esc(diff)}</span></div>
           </div>
+          <p class="guide-stops">${esc(r.stops)}</p>
           <p class="route-desc">${esc(desc)}</p>
           <a class="button btn-transport" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(t.open)}</a>
         </div>
-      </article>
+      </details>
     `;
   }).join('');
 }
 render();
 </script>
+<script src="localized-links.js"></script>
 </body>
 </html>
