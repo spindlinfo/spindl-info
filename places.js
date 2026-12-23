@@ -1503,14 +1503,24 @@ const Directory = {
           "Partner information desk in the post office building"
         ],
         "hours": [
-          "Denně 09:00–12:00 / 12:30–18:00",
-          "Täglich 09:00–12:00 / 12:30–18:00",
-          "Codziennie 09:00–12:00 / 12:30–18:00",
-          "Daily 09:00–12:00 / 12:30–18:00"
+          "Denně 09:00–12:00 / 12:30–20:00",
+          "Täglich 09:00–12:00 / 12:30–20:00",
+          "Codziennie 09:00–12:00 / 12:30–20:00",
+          "Daily 09:00–12:00 / 12:30–20:00"
         ],
         "stop": 23377,
         "point": "50.725334,15.606734",
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "specialHours": {
+          "until": "2026-12-25T00:00:00+01:00",
+          "label": [
+            "Štědrý den 24. 12. 2026",
+            "Heiligabend 24.12.2026",
+            "Wigilia 24.12.2026",
+            "Christmas Eve 24 Dec 2026"
+          ],
+          "time": "09:00–12:00 / 12:30–17:00"
+        }
       }
     ]
   },

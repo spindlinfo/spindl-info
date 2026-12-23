@@ -56,6 +56,21 @@
   credit.textContent='© OpenStreetMap contributors'
   credit.style.fontSize='12px'
   root.append(credit)
+  // Midnight in Europe/Prague falls in CET (+01:00) on 25 December 2026.
+  const special = rows.find(row=>row.specialHours)?.specialHours
+  let expiryTimer
+  function updateHours(){
+    if(!special) return
+    const left = Date.parse(special.until) - Date.now()
+    const notice = cards.querySelector('[data-special-hours]')
+    if(notice) notice.hidden = !(left>0)
+    clearTimeout(expiryTimer)
+    if(left>0) expiryTimer=setTimeout(updateHours,Math.min(left,2147483647))
+  }
+  if(special){
+    window.addEventListener('pageshow',updateHours)
+    document.addEventListener('visibilitychange',updateHours)
+  }
   function render(distances) {
     const ordered = rows.slice()
     if(distances) ordered.sort((a,b)=>(distances.get(a)??Infinity)-(distances.get(b)??Infinity))
@@ -64,12 +79,13 @@
       const distance = distances?.get(r)
       const id = String(rows.indexOf(r))
       const address = r.address && (r.address.includes('Vrchlabí') || r.address.includes('Špindlerův Mlýn') ? r.address : r.address+', Špindlerův Mlýn')
+      const exception = r.specialHours ? '<div data-special-hours hidden><strong>'+escape(t(r.specialHours.label))+'</strong><br>'+escape(r.specialHours.time)+'</div>' : ''
       const sub = [distance!=null?'≈ '+distance+' m':null,r.type?t(Directory.types[r.type]):null,r.building,r.address,r.verifiedInPerson?t(['✓ Osobně ověřeno','✓ Vor Ort bestätigt','✓ Potwierdzono na miejscu','✓ Verified in person']):r.pending?verify:null,r.hours&&r.type==='cash'?t(['Infocentrum','Infostelle','Informacja','Info desk'])+' '+t(r.hours):t(r.hours)].filter(Boolean).join(' · ')
       const query = r.web==='dol'?'Pekařství U Dolského potoka Špindlerův Mlýn':r.point || (r.web==='fuel'?'ORLEN ':'')+address
       return '<details name="guide" class="route-card" data-id="'+id+'"'+(id===open?' open':'')+'>'+
         '<summary class="route-trigger"><div class="route-head"><span class="route-number">'+(i+1)+'</span>'+
         '<div class="route-main"><div class="route-topline"><h2 class="route-title">'+escape(t(r.name))+
-        '</h2><span class="chevron" aria-hidden="true">⌄</span></div><div class="route-type">'+escape(sub)+'</div></div></div></summary>'+
+        '</h2><span class="chevron" aria-hidden="true">⌄</span></div><div class="route-type">'+exception+escape(sub)+'</div></div></div></summary>'+
         '<div class="item-body"><p class="route-desc">'+escape(t(r.description)+(r.contactless?' '+tap:''))+'</p>'+
         (r.phone?button('tel:+420'+r.phone.replaceAll(' ',''),'📞 +420 '+r.phone):'')+
         external(r.web,r.label || (r.web==='vzh'?['Provozní doba','Öffnungszeiten','Godziny otwarcia','Opening hours']:r.second?['Aquapark · ceník','Aquapark · Preise','Aquapark · ceny','Water park · prices']:
@@ -78,6 +94,7 @@
         (address?SpindlMaps.pair(query):'')+
         (r.stop?button('doprava.html?lang='+lang+'&to='+r.stop,'🚌 '+stops[r.stop]):'')+'</div></details>'
     }).join('')
+    updateHours()
   }
   render()
   if(rows.filter(r=>r.point).length<2) return
