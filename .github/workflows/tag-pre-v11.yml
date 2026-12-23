@@ -1,0 +1,17 @@
+name: Tag pre-v11 production backup
+on:
+  push:
+    branches: ['release/tag-pre-v11-fccd427']
+    paths: ['.github/workflows/tag-pre-v11.yml']
+permissions:
+  contents: write
+jobs:
+  tag:
+    if: github.repository == 'spindlinfo/spindl-info'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Create immutable rollback reference without overwriting existing tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/spindlinfo/spindl-info/git/refs -f ref=refs/tags/rollback-pre-v11-20261223-fccd427 -f sha=fccd427292b01cd1f35aa9c97805130c2e5cee47 --jq .ref
