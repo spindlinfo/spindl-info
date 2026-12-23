@@ -229,6 +229,23 @@ function input() {
   }
 }
 
+// Only explicit searches, never background refreshes, pagination or GPS fixes.
+let firstTrip
+function measureSearch(){
+  const place=selected(), boarding=chosen.from||firstTrip?.legs[0]?.a[0]
+  const end=firstTrip?.legs.at(-1)
+  const name=id=>data.stops[id]?.[0]
+  const detail={
+    search_method:gps&&!chosen.from?'gps':'manual',
+    search_kind:departuresOnly()?'departures':'route',
+    search_result:departuresOnly()&&!chosen.from?'nearby':firstTrip?'found':chosen.from&&chosen.from===chosen.to?'same_stop':'empty',
+    ...(boarding?{from_stop:name(boarding)}:{}),
+    ...(chosen.to?{to_stop:name(chosen.to)}:{}),
+    ...(end&&!departuresOnly()?{arrival_stop:name(end.t.calls[end.j][0])}:{}),
+    ...(place?{destination_id:placeId,destination_name:place.name.slice(0,100)}:{})
+  }
+  document.dispatchEvent(new CustomEvent('guide:search',{detail}))
+}
 function start() {
   invalidate()
   if ((!chosen.from && !gps) || (!chosen.to && (!nearMode || $('to').value.trim())) || $('day').value < now().date) {
@@ -237,7 +254,9 @@ function start() {
   }
   $('message').textContent = ''
   running = true;
+  firstTrip=undefined
   refresh()
+  measureSearch()
 }
 
 function locate() {
@@ -399,6 +418,7 @@ function render() {
       seen.add(k);
       return true
     })
+  firstTrip=shown[0]
   const day = shown[0]?.date
   $('results').innerHTML = day ? `<h2>${day===q.date?'':tr('next')+' · '}${dayName(day)}</h2>` +
     shown.slice(0, limit).map(p => card(p) + (p.endWalk ? `<div class="change">${walking(p.endWalk)} → ${label(center)} · ≈ ${clock(p.legs.at(-1).arr+walk(p.endWalk))}</div>` : '')).join('') +
