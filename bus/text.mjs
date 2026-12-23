@@ -11,6 +11,7 @@ export const dictionary = {
   from: ['Odkud', 'Von', 'Skąd', 'From'],
   to: ['Kam', 'Nach', 'Dokąd', 'To'],
   choose: ['Vyhledejte zastávku', 'Haltestelle suchen', 'Wyszukaj przystanek', 'Search stops'],
+  optional: ['volitelné', 'optional', 'opcjonalnie', 'optional'],
   auto: ['Moje poloha', 'Mein Standort', 'Moja lokalizacja', 'My location'],
   swap: ['Obrátit směr', 'Richtung wechseln', 'Zamień kierunek', 'Reverse route'],
   search: ['Najít spojení', 'Verbindung suchen', 'Szukaj połączeń', 'Find connections'],

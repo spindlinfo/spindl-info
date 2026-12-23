@@ -35,7 +35,7 @@ $('home').href = 'index.html?lang=' + lang
 document.querySelectorAll('[data-t]').forEach(x => x.textContent = tr(x.dataset.t))
 for (const id of ['day', 'time', 'swap']) $(id).setAttribute('aria-label', tr(id))
 $('langs').innerHTML = langs.map(l => `<a href="?lang=${l}${params.get('to')==='21337'?'&amp;to=21337':''}" lang="${l}" ${l===lang?'aria-current="page"':''}>${l==='cs'?'CZ':l.toUpperCase()}</a>`).join('')
-let data, api, gps, board = false,
+let data, api, gps, nearMode = false, locationRequest = 0,
   running = false,
   limit = 5,
   nearCount = 3,
@@ -64,7 +64,9 @@ function maps(id, nav = false, point = data.stops[id]) {
 const walking = m => `${tr('walk')} ${walk(m)} min · ${m} m`
 
 function select(field, id) {
+  if (field === 'from') locationRequest++
   chosen[field] = id
+  updateSubmit()
   $(field).value = id ? label(id) : field === 'from' && gps ? tr('auto') : ''
   $(field + 'List').replaceChildren()
   $('message').textContent = ''
@@ -88,15 +90,29 @@ function suggestions(field, query = '') {
   list.scrollTop = 0
 }
 
+function departuresOnly() {
+  return nearMode && !chosen.to
+}
+
+function updateSubmit() {
+  $('submit').textContent = tr(departuresOnly() ? 'depart' : 'search')
+}
+
 function setMode(b) {
-  board = b;
+  locationRequest++
+  if (b && !nearMode) select('to', '')
+  nearMode = b
   invalidate()
   $('near').setAttribute('aria-pressed', String(b));
   $('where').setAttribute('aria-pressed', String(!b))
-  $('dest').hidden = $('swap').hidden = $('quickToggle').hidden = b
+  $('swap').hidden = $('quickToggle').hidden = b
+  const actions = $('quickToggle').parentElement
+  if (b) $('dest').before(actions)
+  else $('dest').parentElement.after(actions)
+  $('dest').querySelector('label').textContent = tr('to') + (b ? ' (' + tr('optional') + ')' : '')
   $('to').required = !b;
   $('from').required = !gps
-  $('submit').textContent = tr(b ? 'depart' : 'search')
+  updateSubmit()
   $('chips').hidden = true
   $('nearby').replaceChildren()
 }
@@ -119,14 +135,14 @@ function input() {
     min: Math.max(minutes($('time').value || '00:00'), date === n.date ? n.min : 0),
     gps,
     from: chosen.from,
-    to: board ? '' : chosen.to,
-    board
+    to: chosen.to,
+    board: departuresOnly()
   }
 }
 
 function start() {
   invalidate()
-  if ((!chosen.from && !gps) || (!board && !chosen.to) || $('day').value < now().date) {
+  if ((!chosen.from && !gps) || (!chosen.to && (!nearMode || $('to').value.trim())) || $('day').value < now().date) {
     $('message').textContent = tr('manual');
     return
   }
@@ -136,9 +152,11 @@ function start() {
 }
 
 function locate() {
+  const request = ++locationRequest
   invalidate();
   $('message').textContent = tr('locating')
   const failed = () => {
+    if (request !== locationRequest) return
     gps = null;
     $('message').textContent = tr('geoFail');
     $('from').required = true;
@@ -153,11 +171,12 @@ function locate() {
   navigator.geolocation.getCurrentPosition(({
     coords
   }) => {
+    if (request !== locationRequest) return
     gps = ['', coords.latitude, coords.longitude]
     select('from', '');
     $('from').required = false;
     nearCount = 3
-    if (board || chosen.to) {
+    if (nearMode || chosen.to) {
       start();
       $('submit').scrollIntoView()
     } else $('to').focus()
@@ -213,7 +232,7 @@ function card(p) {
 }
 
 function around(q) {
-  if (!gps || chosen.from || !board) return ''
+  if (!gps || chosen.from || !q.board) return ''
   const nearby = api.nearby(gps).slice(0,nearCount)
   const cards = nearby.map(({id,m})=>{
     const list = api.search({...q,from:id,board:true,to:''}).slice(0,3)
@@ -239,6 +258,7 @@ function render() {
   if (!running) return
   const q = input(),
     open = new Set([...$('results').querySelectorAll('details[open]')].map(e => e.dataset.trip))
+  const {board} = q
   $('nearby').innerHTML = around(q)
   if (board && !q.from) {
     $('results').innerHTML = '';
@@ -334,10 +354,15 @@ function setup() {
       box.select();
       suggestions(field)
     }
+    box.onclick = () => {
+      if (!box.value && !$(field + 'List').childElementCount) suggestions(field)
+    }
     box.oninput = () => {
       invalidate();
       chosen[field] = ''
+      updateSubmit()
       if (field === 'from') {
+        locationRequest++
         gps = null;
         box.required = true;
         $('nearby').replaceChildren()
@@ -349,6 +374,10 @@ function setup() {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         $(field + 'List').firstElementChild?.focus()
+      }
+      if (e.key === 'Enter' && nearMode && field === 'to' && !box.value) {
+        $('toList').replaceChildren()
+        return
       }
       if (e.key === 'Enter' && $(field + 'List').firstElementChild) {
         e.preventDefault();
@@ -364,15 +393,18 @@ function setup() {
       }
       select(field, id);
       invalidate()
-      if (board || chosen.to && (chosen.from || gps)) {
+      if ((nearMode || chosen.to) && (chosen.from || gps)) {
         start();
         $('submit').scrollIntoView()
       } else $(field === 'from' ? 'to' : 'from').focus()
     }
   }
+  // Close the previous list before a selection can focus the next field.
   document.addEventListener('click', e => {
     for (const id of ['from', 'to'])
-      if (e.target !== $(id)) $(id + 'List').replaceChildren()
+      if (e.target !== $(id) && !$(id + 'List').contains(e.target)) $(id + 'List').replaceChildren()
+  }, true)
+  document.addEventListener('click', e => {
     const b = e.target.closest('button')
     if (!b) return
     if (b.dataset.origin) {
@@ -391,6 +423,7 @@ function setup() {
     if (b.id === 'down') {
       setMode(true);
       gps = null;
+      select('to', '')
       select('from', hut);
       start();
       $('submit').scrollIntoView()
