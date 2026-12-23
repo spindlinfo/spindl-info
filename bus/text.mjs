@@ -28,6 +28,8 @@ export const dictionary = {
   station: ['Autobusové nádraží', 'Busbahnhof', 'Dworzec autobusowy', 'Bus station'],
   lift: ['P1 • lanovka na Hromovku', 'P1 • Lift zur Hromovka', 'P1 • wyciąg na Hromovkę', 'P1 • Hromovka lift'],
   horal: ['Horal přes Zvon • dále pěšky', 'Horal über Zvon • weiter zu Fuß', 'Horal przez Zvon • dalej pieszo', 'Horal via Zvon • then walk'],
+  geoAccuracy: ['Poloha je příliš nepřesná. Vyberte zastávku ručně.', 'Standort zu ungenau. Bitte Haltestelle manuell auswählen.', 'Lokalizacja jest zbyt niedokładna. Wybierz przystanek ręcznie.', 'Location is too imprecise. Choose a stop manually.'],
+  geoRange: ['Do 1,5 km není v průvodci žádná zastávka. Vyberte výchozí zastávku ručně.', 'Im Umkreis von 1,5 km ist keine Haltestelle im Reiseführer erfasst. Bitte Start manuell wählen.', 'W przewodniku nie ma przystanku w promieniu 1,5 km. Wybierz przystanek początkowy ręcznie.', 'No stop in this guide is within 1.5 km. Choose a starting stop manually.'],
   geoFail: ['Polohu nelze zjistit. Vyberte výchozí zastávku ručně.', 'Standort nicht verfügbar. Bitte Start auswählen.', 'Brak lokalizacji. Wybierz przystanek ręcznie.', 'Location unavailable. Choose a stop manually.'],
   locating: ['Zjišťuji polohu…', 'Standort wird ermittelt…', 'Ustalam lokalizację…', 'Finding your location…'],
   manual: ['Vyberte zastávku ze seznamu nebo použijte polohu.', 'Haltestelle wählen oder Standort nutzen.', 'Wybierz przystanek lub użyj lokalizacji.', 'Choose a stop or use your location.'],

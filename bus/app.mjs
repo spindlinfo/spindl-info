@@ -13,7 +13,7 @@ import {
 import {
   langs,
   dictionary
-} from './text.mjs'
+} from './text.mjs?v=11p1'
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
 let lang = params.get('lang')
@@ -34,7 +34,7 @@ $('title').textContent = tr('title')
 $('home').href = 'index.html?lang=' + lang
 document.querySelectorAll('[data-t]').forEach(x => x.textContent = tr(x.dataset.t))
 for (const id of ['day', 'time', 'swap']) $(id).setAttribute('aria-label', tr(id))
-$('langs').innerHTML = langs.map(l => `<a href="?lang=${l}${params.get('to')==='21337'?'&amp;to=21337':''}" lang="${l}" ${l===lang?'aria-current="page"':''}>${l==='cs'?'CZ':l.toUpperCase()}</a>`).join('')
+$('langs').innerHTML = langs.map(l => `<a href="?lang=${l}${/^\d+$/.test(params.get('to'))?'&amp;to='+params.get('to'):''}" lang="${l}" ${l===lang?'aria-current="page"':''}>${l==='cs'?'CZ':l.toUpperCase()}</a>`).join('')
 let data, api, gps, nearMode = false, locationRequest = 0,
   running = false,
   limit = 5,
@@ -155,10 +155,10 @@ function locate() {
   const request = ++locationRequest
   invalidate();
   $('message').textContent = tr('locating')
-  const failed = () => {
+  const failed = (message = 'geoFail') => {
     if (request !== locationRequest) return
     gps = null;
-    $('message').textContent = tr('geoFail');
+    $('message').textContent = tr(message);
     $('from').required = true;
     if (!chosen.from) selectManual()
   }
@@ -172,7 +172,13 @@ function locate() {
     coords
   }) => {
     if (request !== locationRequest) return
-    gps = ['', coords.latitude, coords.longitude]
+    // Do not turn uncertain or distant fixes into precise walking advice.
+    const {latitude, longitude, accuracy} = coords
+    if (![latitude, longitude, accuracy].every(Number.isFinite) || accuracy < 0 || accuracy > 100)
+      return failed('geoAccuracy')
+    const point = ['', latitude, longitude]
+    if (api.nearby(point)[0].m > 1500) return failed('geoRange')
+    gps = point
     select('from', '');
     $('from').required = false;
     nearCount = 3
@@ -180,7 +186,7 @@ function locate() {
       start();
       $('submit').scrollIntoView()
     } else $('to').focus()
-  }, failed, {
+  }, () => failed(), {
     timeout: 10000,
     maximumAge: 30000,
     enableHighAccuracy: true
@@ -233,7 +239,8 @@ function card(p) {
 
 function around(q) {
   if (!gps || chosen.from || !q.board) return ''
-  const nearby = api.nearby(gps).slice(0,nearCount)
+  const inRange = api.nearby(gps).filter(s=>s.m<=1500)
+  const nearby = inRange.slice(0,nearCount)
   const cards = nearby.map(({id,m})=>{
     const list = api.search({...q,from:id,board:true,to:''}).slice(0,3)
     const departures = list.map(({date,legs:[l]})=>{
@@ -251,7 +258,7 @@ function around(q) {
       ${departures||tr('empty')+' '+maps(id,true)}
       <button data-origin="${id}">${tr('select')}</button></article>`
   }).join('')
-  return cards+(nearCount<Object.keys(data.stops).length?'<button id="farther">'+tr('more')+'</button>':'')
+  return cards+(nearCount<inRange.length?'<button id="farther">'+tr('more')+'</button>':'')
 }
 
 function render() {
@@ -304,6 +311,11 @@ function render() {
   $('results').innerHTML = day ? `<h2>${day===q.date?'':tr('next')+' · '}${dayName(day)}</h2>` +
     shown.slice(0, limit).map(p => card(p) + (p.endWalk ? `<div class="change">${walking(p.endWalk)} → ${label(center)} · ≈ ${clock(p.legs.at(-1).arr+walk(p.endWalk))}</div>` : '')).join('') +
     (shown.length > limit ? `<button id="more">${tr('more')}</button>` : '') : `<p role="status">${tr('empty')} <a href="https://idos.cz/">IDOS ↗</a></p>`
+  if (q.date==='2026-12-31'||shown.slice(0,limit).some(p=>p.date==='2026-12-31')) {
+    const specific=shown.slice(0,limit).some(p=>p.legs.some(l=>l.t.id==='CIST-690405-1-4006'&&p.date==='2026-12-31'))
+    const info=specific?['Silvestr · Platí výjimky. Spoj 4006 z Vrchlabí v 09:35 uvádí krajský jízdní řád (cg). Před cestou spoj ověřte.','Silvester · Sonderfahrplan. Fahrt 4006 ab Vrchlabí um 09:35 laut Regionalfahrplan (cg). Vor der Fahrt prüfen.','Sylwester · Zmiany w rozkładzie. Kurs 4006 z Vrchlabí o 09:35 według rozkładu regionalnego (cg). Sprawdź przed podróżą.','New Year’s Eve · Special timetable. The regional timetable lists service 4006 from Vrchlabí at 09:35 (cg). Check before travel.'][langs.indexOf(lang)]:['Na Silvestra se jízdní řády mohou lišit. Před cestou ověřte provoz.','An Silvester gilt ein Sonderfahrplan. Bitte vor der Fahrt prüfen.','W sylwestra rozkład może się zmienić. Sprawdź kurs przed podróżą.','New Year’s Eve services may vary. Check before travel.'][langs.indexOf(lang)]
+    $('results').insertAdjacentHTML('afterbegin','<p class="change" id="holiday">'+info+' '+(specific?link('https://www.dopravakhk.cz/filedownloads-5887-183e202ab4b9#page=4','405 · PDF')+' · ':'')+link('https://idos.cz/','IDOS')+'</p>')
+  }
   $('results').querySelectorAll('details').forEach(el => el.open = open.has(el.dataset.trip))
 }
 
@@ -484,7 +496,8 @@ function setup() {
     e.preventDefault();
     start()
   }
-  if (params.get('to') === hut) select('to', hut)
+  const preset = params.get('to')
+  if (/^\d+$/.test(preset) && Object.hasOwn(data.stops, preset)) select('to', preset)
   $('sources').innerHTML = `<details class="block"><summary>${tr('source')}</summary>
  <p>${tr('verified')} · ${dayName(data.verified)}</p>
  ${Object.values(data.lines).map(l=>`<div>${link(l.source===data.sources.jdf?'https://portal.radekpapez.cz/linka/'+l.number:l.source,type(l)+' '+l.number)}<br><small>${dayName(l.start)} – ${dayName(l.end)}</small></div>`).join('')}
@@ -499,13 +512,13 @@ function setup() {
   })
 }
 try {
-  const response = await fetch('./bus/data.json', {
+  const response = await fetch('./bus/data.json?v=11p1', {
     cache: 'no-cache'
   })
   if (!response.ok) throw Error(response.status)
   data = await response.json()
   setup()
 } catch (err) {
-  $('message').textContent = tr('offline');
+  $('message').innerHTML = esc(tr('offline'))+' '+link('https://idos.cz/','IDOS');
   console.error(err)
 }

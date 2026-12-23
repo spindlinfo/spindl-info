@@ -59,7 +59,8 @@ body { margin: 0; min-height: 100vh; font-family: 'Segoe UI', Roboto, Helvetica,
 .season-toggle[aria-expanded="true"]::after { transform:translateY(-44%) rotate(180deg); }
 .season-list { margin:-4px 0 12px; padding-left:10px; border-left:3px solid #12b800; }
 .season-list[hidden] { display:none !important; }
-.season-list > .button { font-size:14px; padding:13px 14px; margin-bottom:8px; text-align:left; }
+.shared { display:contents }
+.shared > .button, .season-list > .button { font-size:14px; padding:13px 14px; margin-bottom:8px; text-align:left; }
 .review-bottom { margin:18px 0 0; }
 #main-menu > .content { padding-top:16px; }
 #txt-sec-tourism { margin-top:0; }
@@ -86,7 +87,8 @@ button.lang-btn {font-family:inherit;background:transparent;border:0;padding:0;}
 </style>
 <link rel="stylesheet" href="guide.css?v=261221b">
 <script src="guide.js?v=261221b"></script>
-<script defer src="analytics.js?v=261221b"></script></head>
+<script defer src="analytics.js?v=261221b"></script><script src="places.js?v=11p1"></script><script src="year.js?v=11p1"></script>
+</head>
 <body>
 <main class="card">
   <div id="main-menu">
@@ -113,6 +115,7 @@ button.lang-btn {font-family:inherit;background:transparent;border:0;padding:0;}
         <a class="button btn-mlynar" id="lnk-schools" href="skoly.html?lang=cs">🎿 Lyžařské školy</a>
         <a class="button btn-mlynar" id="lnk-walks" href="zimnipesi.html?lang=cs">🥾 Zimní pěší výlety</a>
         <a class="button btn-mlynar" id="lnk-winter-attractions" href="atrakce.html?lang=cs&amp;season=winter">🛷 Zimní atrakce</a>
+        <div class="shared" data-year="wellness fun health"></div>
         </div>
         <button class="button btn-mlynar season-toggle" id="sec-summer" type="button" aria-expanded="false" aria-controls="summer-list" onclick="toggleSeason('summer')">☀️ LÉTO</button>
         <div class="season-list" id="summer-list" hidden>
@@ -126,11 +129,14 @@ button.lang-btn {font-family:inherit;background:transparent;border:0;padding:0;}
         </div>
         <a class="button btn-mlynar" id="lnk-cyklo" href="cyklo.html?lang=cs">🚴 Cykloturistika</a>
         <a class="button btn-mlynar" id="lnk-atrakce" href="atrakce.html?lang=cs&amp;season=summer">🎡 Letní atrakce</a>
+        <div class="shared" data-year="wellness fun health"></div>
 
         </div>
-        <div class="section-title" id="sec-year-round">Celoročně</div>
-        <a class="button btn-mlynar" id="lnk-wellness" href="wellness.html?lang=cs">🏊 Bazény, wellness a sauny</a>
+        <button class="button btn-mlynar season-toggle" id="sec-year-round" type="button" aria-expanded="false" aria-controls="year-round-list" onclick="toggleSeason('year-round')">📆 CELÝ ROK</button>
+        <div class="season-list" id="year-round-list" hidden>
+          <div class="shared" data-year="all"></div>
         <a class="button btn-mlynar" id="lnk-events" href="akce.html?lang=cs">📅 Kalendář akcí</a>
+        </div>
 
         <div class="section-title" id="txt-sec-weather">Webkamery & Počasí</div>
         <a class="button btn-news" id="lnk-cams" href="#" target="_blank">🎥 Webkamery Špindl</a>
@@ -145,8 +151,8 @@ button.lang-btn {font-family:inherit;background:transparent;border:0;padding:0;}
 
         <div class="section-title" id="txt-sec-shop">Kontakty / Contacts</div>
         <div class="grid">
-            <a class="button btn-taxi" href="tel:+420774800006">🚕 GOTAXI</a>
-            <a class="button btn-taxi" href="tel:+420733642167">📞 Infocentrum</a>
+            <a class="button btn-taxi" id="call-taxi">🚕 GOTAXI</a>
+            <a class="button btn-taxi" id="call-info">📞 Infocentrum</a>
         </div>
 
         <div class="section-title" id="txt-sec-trans">Doprava a parkování</div>
@@ -157,6 +163,7 @@ button.lang-btn {font-family:inherit;background:transparent;border:0;padding:0;}
         </div>
 
         <div class="section-title" id="txt-sec-safe">Bezpečnost / Safety</div>
+        <div data-year="health"></div>
         <button class="button btn-emergency" onclick="stahnoutAppku()">🆘 <span id="txt-zachranka">Aplikace ZÁCHRANKA</span></button>
 
         <div class="section-title" id="feedback-heading">Feedback</div>
@@ -300,8 +307,8 @@ const translations = {
     secSafe: "Bezpieczeństwo", zachranka: "Aplikacja RATUNEK", secTrans: "Transport i parking",
     busLocal: "🅿️ Parking i autobusy", idos: "🔍 Rozkłady jazdy", back: "Powrót", spindlBus: "Autobus Špindlerovka", priceBtn: "Cennik", parkingTitle: "Parkingi",
     secShop: "Kontakty", wLoading: "Ładowanie...", wSpindl: "🌡️ Szpindl: {temp}°C", wSnezka: "🏔️ Śnieżka: {temp}°C",
-    wInversion: "⚠️ <b>Inwersja!</b> Na szczytach je o {diff}°C cieplej.",
-    wNormal: "📉 Na szczytach je o <b>{diff}°C zimniej</b>.", wTip: "Ubierz się ciepło!",
+    wInversion: "⚠️ <b>Inwersja!</b> Na Śnieżce jest o {diff}°C cieplej.",
+    wNormal: "📉 Na Śnieżce jest o <b>{diff}°C zimniej</b>.", wTip: "Ubierz się ciepło!",
     urlWeb: "https://www.spindleruv-mlyn.com/pl/",
     urlCams: "https://www.spindleruv-mlyn.com/pl/kamery-internetowe/", urlWeather: "https://www.spindleruv-mlyn.com/pl/pogoda/",
     urlBus: "https://www.spindleruv-mlyn.com/pl/transport/",
@@ -384,7 +391,15 @@ function updateParkingLabels(lang) {
 let currentLang = 'cs';
 let weatherData = null;
 
+function rememberPanel(panel) {
+    const url = new URL(location.href)
+    if (panel) url.searchParams.set('panel',panel)
+    else url.searchParams.delete('panel')
+    history.replaceState(history.state,'',url)
+}
 function toggleMenu(menu) {
+    const open = document.querySelector('.season-toggle[aria-expanded="true"]')
+    rememberPanel(menu==='transport' ? 'transport' : open?.id.slice(4))
     document.getElementById('main-menu').style.display = menu === 'transport' ? 'none' : 'block';
     document.getElementById('transport-menu').style.display = menu === 'transport' ? 'block' : 'none';
     window.scrollTo(0,0);
@@ -392,10 +407,11 @@ function toggleMenu(menu) {
 }
 
 function toggleSeason(season) {
-    if (!['winter','summer'].includes(season)) return;
+    if (!['winter','summer','year-round'].includes(season)) return;
     const target = document.getElementById(season + '-list');
     const open = target.hidden;
-    for (const name of ['winter','summer']) {
+    rememberPanel(open ? season : null);
+    for (const name of ['winter','summer','year-round']) {
         const show = name === season && open;
         document.getElementById(name + '-list').hidden = !show;
         document.getElementById('sec-' + name).setAttribute('aria-expanded', String(show));
@@ -464,11 +480,10 @@ function setLang(lang) {
   updateEl('lnk-schools', 'href', 'skoly.html?lang=' + lang);
   updateEl('lnk-walks', 'innerText', ({"cs":"🥾 Zimní pěší výlety","de":"🥾 Winterwanderungen","pl":"🥾 Zimowe wycieczki piesze","en":"🥾 Winter walks"})[lang]);
   updateEl('lnk-walks', 'href', 'zimnipesi.html?lang=' + lang);
-  updateEl('lnk-wellness', 'innerText', ({"cs":"🏊 Bazény, wellness a sauny","de":"🏊 Schwimmbäder, Wellness und Saunen","pl":"🏊 Baseny, wellness i sauny","en":"🏊 Pools, wellness and saunas"})[lang]);
-  updateEl('lnk-wellness', 'href', 'wellness.html?lang=' + lang);
   updateEl('lnk-events', 'innerText', ({"cs":"📅 Kalendář akcí","de":"📅 Veranstaltungskalender","pl":"📅 Kalendarz wydarzeń","en":"📅 Events calendar"})[lang]);
   updateEl('lnk-events', 'href', 'akce.html?lang=' + lang);
-  updateEl('sec-year-round', 'innerText', ({cs:'Celoročně',de:'Ganzjährig',pl:'Cały rok',en:'Year-round'})[lang]);
+  Year.menu(lang);
+  updateEl('call-info','innerText','📞 '+({cs:'Infocentrum',en:'Visitor centre',de:'Infostelle',pl:'Informacja turystyczna'})[lang]);
   updateEl('lnk-skipasy', 'innerText', ({"cs":"⛷️ Lyžování a skipasy","de":"⛷️ Skifahren und Skipässe","pl":"⛷️ Narty i skipassy","en":"⛷️ Skiing and ski passes"})[lang]);
   updateEl('lnk-winter-bus', 'innerText', '🚌 ' + ({cs:'Skibusy a autobusy',de:'Skibusse und Linienbusse',pl:'Skibusy i autobusy',en:'Ski buses and regular buses'})[lang]);
   updateEl('lnk-winter-bus', 'href', 'doprava.html?lang=' + lang);
@@ -518,15 +533,23 @@ function setLang(lang) {
 }
 
 async function fetchWeather() {
+    const controller = new AbortController()
+    const timer = setTimeout(()=>controller.abort(), 6500)
+    async function readTemperature(url) {
+        const response = await fetch(url,{signal:controller.signal})
+        if (!response.ok) throw Error('Weather HTTP '+response.status)
+        return response.json()
+    }
     try {
         const [r1, r2] = await Promise.all([
-            fetch("https://api.open-meteo.com/v1/forecast?latitude=50.7252&longitude=15.6083&current=temperature_2m").then(r => r.json()),
-            fetch("https://api.open-meteo.com/v1/forecast?latitude=50.7360&longitude=15.7400&current=temperature_2m").then(r => r.json())
+            readTemperature("https://api.open-meteo.com/v1/forecast?latitude=50.7252&longitude=15.6083&current=temperature_2m"),
+            readTemperature("https://api.open-meteo.com/v1/forecast?latitude=50.7360&longitude=15.7400&current=temperature_2m")
         ]);
         if (![r1.current.temperature_2m,r2.current.temperature_2m].every(Number.isFinite)) throw Error('Invalid temperature');
         weatherData = { spindl: r1.current.temperature_2m, snezka: r2.current.temperature_2m };
         updateWeatherUI();
     } catch (e) { weatherData = false; updateWeatherUI(); }
+    finally { clearTimeout(timer) }
 }
 
 function updateWeatherUI() {
@@ -542,6 +565,10 @@ function updateWeatherUI() {
     const t = translations[currentLang] || translations['en'];
     let html = `<b>${t.wSpindl.replace('{temp}', weatherData.spindl)}</b><br><b>${t.wSnezka.replace('{temp}', weatherData.snezka)}</b><hr style="border:0;border-top:1px solid #eee;margin:8px 0;">`;
     const diff = (weatherData.spindl - weatherData.snezka).toFixed(1);
+    if (Number(diff) === 0) {
+        box.innerHTML = html.split('<hr')[0]
+        return
+    }
     if (weatherData.snezka > weatherData.spindl) {
         html += t.wInversion.replace('{diff}', (weatherData.snezka - weatherData.spindl).toFixed(1));
     } else {
@@ -572,10 +599,21 @@ function getInitialLang() {
     return 'en';
 }
 
+const feedback = document.getElementById('txt-feedback-ph')
+feedback.addEventListener('input',()=>feedback.setCustomValidity(''))
+feedback.form.addEventListener('submit',event=>{
+    if (feedback.value.trim()) return
+    event.preventDefault()
+    feedback.setCustomValidity(feedback.placeholder)
+    feedback.reportValidity()
+})
 setLang(getInitialLang());
+const panel = new URLSearchParams(location.search).get('panel');
+if(['winter','summer','year-round'].includes(panel)) toggleSeason(panel);
+if(panel==='transport') toggleMenu(panel);
 fetchWeather();
 </script>
 <script src="localized-links.js"></script>
-<script src="parking-live.js?v=261221b"></script>
+<script src="parking-live.js?v=11p1"></script>
 </body>
 </html>
