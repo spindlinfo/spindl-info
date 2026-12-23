@@ -53,3 +53,5 @@ details>summary{min-height:40px}
 .point time{font-weight:bold;margin-right:6px}.change{font-size:14px}
 #special button{margin:3px 0}article p{margin:5px 0}.block a{display:inline-block;padding:7px 0}
 @media(max-width:375px){body{padding:6px}section{padding:11px}.tabs button{font-size:13px}nav{padding:5px 8px}}
+
+#tripGoal,.last-walk,.walking-choice{border-radius:11px;background:#e8f6ea;padding:12px;overflow-wrap:anywhere}#tripGoal{margin:9px 0;border-left:4px solid #129730}#tripGoal p{font-size:14px;margin:6px 0 0}.last-walk{margin-top:10px;font-size:14px}.last-walk .foot a,.walking-choice .foot a{padding:10px 0;display:inline-block}article,.place{overflow-wrap:anywhere}

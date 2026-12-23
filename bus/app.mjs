@@ -9,7 +9,7 @@ import {
   epoch,
   minutes,
   distance
-} from './engine.mjs'
+} from './engine.mjs?v=12'
 import {
   langs,
   dictionary
@@ -34,7 +34,7 @@ $('title').textContent = tr('title')
 $('home').href = 'index.html?lang=' + lang
 document.querySelectorAll('[data-t]').forEach(x => x.textContent = tr(x.dataset.t))
 for (const id of ['day', 'time', 'swap']) $(id).setAttribute('aria-label', tr(id))
-$('langs').innerHTML = langs.map(l => `<a href="?lang=${l}${/^\d+$/.test(params.get('to'))?'&amp;to='+params.get('to'):''}" lang="${l}" ${l===lang?'aria-current="page"':''}>${l==='cs'?'CZ':l.toUpperCase()}</a>`).join('')
+$('langs').innerHTML = langs.map(l => `<a href="?lang=${l}${params.get("place")?"&amp;place="+encodeURIComponent(params.get("place")):""}${/^\d+$/.test(params.get('to'))?'&amp;to='+params.get('to'):''}" lang="${l}" ${l===lang?'aria-current="page"':''}>${l==='cs'?'CZ':l.toUpperCase()}</a>`).join('')
 let data, api, gps, nearMode = false, locationRequest = 0,
   running = false,
   limit = 5,
@@ -61,11 +61,99 @@ function maps(id, nav = false, point = data.stops[id]) {
   const google = 'https://www.google.com/maps/' + (nav ? 'dir/?api=1&travelmode=walking&destination=' : 'search/?api=1&query=') + lat + ',' + lon
   return link(map, 'Mapy.com') + ' ' + link(google, 'Google Maps')
 }
+// The existing planner supplies legal legs for each practical access point.
+const placeId=params.get('place')
+const target=typeof Travel==='undefined'?null:Travel.get(placeId,lang)
+const selected=()=>target&&String(target.stop)===chosen.to&&!nearMode?target:null
+const local=values=>values[langs.indexOf(lang)]
+const destination=local(['Cíl','Ziel','Cel','Destination'])
+const finalWalk=local(['Pěšky od zastávky','Fußweg ab Haltestelle','Pieszo z przystanku','Walk from stop'])
+const toStop=local(['Pěšky na zastávku','Fußweg zur Haltestelle','Pieszo na przystanek','Walk to stop'])
+const estimates=local(['Odhad chůze bez aktuálních uzavírek. Ověřte průchodnost.','Gehzeit geschätzt, aktuelle Sperrungen nicht erfasst. Weg prüfen.','Szacowany czas marszu bez bieżących zamknięć. Sprawdź trasę.','Walking estimates exclude current closures. Check the route.'])
+const onFoot=local(['Dojít pěšky','Zu Fuß gehen','Idź pieszo','Walk there'])
+const faster=local(['Pěšky to nejspíš bude rychlejší.','Zu Fuß geht es voraussichtlich schneller.','Pieszo będzie prawdopodobnie szybciej.','Walking is likely faster.'])
+const alternate=local(['Jiná výstupní zastávka s docházkou','Alternative Haltestelle mit Fußweg','Inny przystanek z dojściem pieszo','Alternative stop with a walk'])
+const fallback=local(['Hrubý odhad podle vzdušné vzdálenosti','Grobe Schätzung nach Luftlinie','Przybliżenie na podstawie odległości w linii prostej','Rough estimate based on straight-line distance'])
+const goal=target?['',...target.point.split(',').map(Number)]:null
+let routeLength=()=>null
+const foot=(a,b)=>{
+ const direct=distance(a,b)
+ if(direct<12)return direct
+ const measured=routeLength(a,b)
+ return measured===null?Math.ceil(direct*1.55):Math.max(direct,measured)
+}
+const estimate=m=>'≈ '+(m>25?Math.ceil(m/10)*10:m)+' m · '+walk(m)+' min'
+function endMaps(start){
+ const [,lat,lon]=goal,xy=lon+','+lat
+ return link('https://mapy.com/fnc/v1/route?routeType=foot_fast&end='+xy+(start?'&start='+start[2]+','+start[1]:''),'Mapy.com')+' '+link('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+lat+','+lon+(start?'&origin='+start[1]+','+start[2]:''),'Google Maps')
+}
+function showTarget(){
+ const v=selected()
+ $('tripGoal').hidden=!v
+ const walkNote=document.querySelector('[data-t="walkNote"]')
+ if(walkNote)walkNote.hidden=!!v
+ $('tripGoal').innerHTML=v?'<b>'+destination+' · '+esc(v.name)+'</b>'+(v.hint?'<p>'+esc(v.hint)+'</p>':''):''
+}
+function endOfTrip(p){
+ const last=p.legs.at(-1),at=last.t.points[last.j],id=last.t.calls[last.j][0]
+ return '<div class="last-walk">'+(id!==chosen.to?'<small>'+alternate+'</small><br>':'')+
+ '<strong>'+finalWalk+' · '+esc(label(id))+'</strong><br>'+estimate(p.lastMeters)+' → '+esc(target.name)+
+ (routeLength(at,goal)==null?'<br><small>'+fallback+'</small>':'')+
+ '<div class="foot">'+endMaps(at)+'</div></div>'
+}
+function localOptions(q){
+ const ends=[q.to]
+ // Only consider a different exit on a connected walking path in the same valley.
+ for(const {id,m} of api.nearby(goal)){
+   if(m>850||ends.length>=5)break
+   if(id===q.to||id===q.from)continue
+   const meters=routeLength(data.stops[id],goal)
+   if(meters!=null&&meters<=Math.min(1000,foot(data.stops[q.to],goal)+680))ends.push(id)
+ }
+ const plans=[]
+ for(const to of ends){
+   const paths=api.search({...q,to,access:foot,buffer:q.buffer??2,withinDay:true})
+   for(const p of paths){
+     const last=p.legs.at(-1)
+     const m=foot(last.t.points[last.j],goal)
+     if(to!==q.to&&m>1050)continue
+     const arrival=last.arr+walk(m)
+     const origin=p.legs[0].m
+     const wait=Math.max(0,p.legs[0].dep-q.min-walk(origin))
+     // Arrival includes waiting and all legs. Prefer less walking and fewer changes for comparable trips.
+     p.score=arrival+2*(p.legs.length-1)+.15*walk(origin+m)+.02*wait
+     p.lastMeters=m
+     p.arrival=arrival
+     plans.push(p)
+   }
+ }
+ plans.sort((a,b)=>a.score-b.score||a.arrival-b.arrival)
+ return plans
+}
+function placeTrips(q){
+ let plans=localOptions(q)
+ const tomorrow=new Date(Date.parse(q.date)+86400000).toISOString().slice(0,10)
+ if(!plans.length)plans=localOptions({...q,date:tomorrow,min:0,buffer:Math.max(0,q.min+2-1440)})
+ const walkOnly=gps&&!q.from?foot(gps,goal):Infinity
+ let html=''
+ if(walkOnly<=1800){
+   const best=Math.min(...plans.map(p=>p.arrival+(p.date===q.date?0:1440)))
+   const quick=Number.isFinite(best)&&q.min+walk(walkOnly)<best&&routeLength(gps,goal)!=null
+   html='<article class="walking-choice"><b>'+onFoot+' · '+estimate(walkOnly)+'</b>'+
+     (quick?'<p>'+faster+'</p>':'')+(routeLength(gps,goal)==null?'<p>'+fallback+'</p>':'')+
+     '<div class="foot">'+endMaps()+'</div></article>'
+ }
+ $('nearby').innerHTML=html+'<p class="minor">'+estimates+' · '+link('https://www.openstreetmap.org/copyright','© OpenStreetMap')+'</p>'
+ return plans
+}
+
+
 const walking = m => `${tr('walk')} ${walk(m)} min · ${m} m`
 
 function select(field, id) {
   if (field === 'from') locationRequest++
   chosen[field] = id
+  showTarget()
   updateSubmit()
   $(field).value = id ? label(id) : field === 'from' && gps ? tr('auto') : ''
   $(field + 'List').replaceChildren()
@@ -102,6 +190,7 @@ function setMode(b) {
   locationRequest++
   if (b && !nearMode) select('to', '')
   nearMode = b
+  showTarget()
   invalidate()
   $('near').setAttribute('aria-pressed', String(b));
   $('where').setAttribute('aria-pressed', String(!b))
@@ -188,7 +277,7 @@ function locate() {
     } else $('to').focus()
   }, () => failed(), {
     timeout: 10000,
-    maximumAge: 30000,
+    maximumAge: selected()?0:30000,
     enableHighAccuracy: true
   })
 }
@@ -228,13 +317,13 @@ function leg(l, d) {
  <p>${tr('dir')} ${esc(t.end.replaceAll(',',', '))}${via&&free?' · '+tr('via')+' '+esc(short(via[0])):''}</p>
  <div class="place">◆ ${esc(label(b))}</div>
  ${t.line.kind==='city'?'<p>'+tr('conflict')+'</p>':''}
- ${m?`<p>${walking(m)}${l.late?' · <strong class="late">'+tr('late')+'</strong>':''}</p>`:''}
+ ${selected()&&(m||gps)?`<p>${toStop} · ${estimate(m)}</p>`:m?`<p>${walking(m)}${l.late?' · <strong class="late">'+tr('late')+'</strong>':''}</p>`:''}
  <div class="foot">${maps(a,true,t.points[i])}</div>
  <details data-trip="${esc(t.id)}-${d}-${i}-${j}"><summary>${tr('detail')}</summary>${timeline(l,d)}</details>`
 }
 
 function card(p) {
-  return `<article><div class="minor">${p.legs.length===1?tr('direct'):tr('transfer')} · ${p.legs.at(-1).arr-p.legs[0].dep} min</div>${p.legs.map((l,i)=>i?`<div class="change">${tr('transfer')} · ${l.dep-p.legs[i-1].arr} min </div>`+leg(l,p.date):leg(l,p.date)).join('')}</article>`
+  return `<article><div class="minor">${p.legs.length===1?tr('direct'):tr('transfer')} · ${p.legs.at(-1).arr-p.legs[0].dep} min</div>${p.legs.map((l,i)=>i?`<div class="change">${tr('transfer')} · ${l.dep-p.legs[i-1].arr} min </div>`+leg(l,p.date):leg(l,p.date)).join('')}${p.lastMeters!=null?endOfTrip(p):''}</article>`
 }
 
 function around(q) {
@@ -263,6 +352,7 @@ function around(q) {
 
 function render() {
   if (!running) return
+  showTarget()
   const q = input(),
     open = new Set([...$('results').querySelectorAll('details[open]')].map(e => e.dataset.trip))
   const {board} = q
@@ -273,12 +363,14 @@ function render() {
   }
   if (!board && q.from === q.to && q.from) {
     $('results').textContent = tr('same');
+    if(selected())$('results').insertAdjacentHTML('beforeend','<article>'+finalWalk+' · '+estimate(foot(data.stops[q.to],goal))+'<div class="foot">'+endMaps(data.stops[q.to])+'</div></article>')
     return
   }
-  const list = api.search(q)
+  const managed=!!selected()
+  const list = managed?placeTrips(q):api.search(q)
   let alternatives = []
   // The centre is a walking destination as well as a specific stop.
-  if (!board && (q.from === center || q.to === center)) {
+  if (!managed && !board && (q.from === center || q.to === center)) {
     const leave = q.from === center
     for (const id of ['3603', '2153', '2154']) {
       const m = distance(data.stops[id], data.stops[center])
@@ -299,7 +391,7 @@ function render() {
       }
     }
   }
-  const sorted = board ? list : [...list, ...alternatives].sort((a, b) => a.date.localeCompare(b.date) || a.legs.at(-1).arr + walk(a.endWalk || 0) - b.legs.at(-1).arr - walk(b.endWalk || 0) || a.legs.length - b.legs.length || a.legs[0].m - b.legs[0].m)
+  const sorted = (board || managed) ? list : [...list, ...alternatives].sort((a, b) => a.date.localeCompare(b.date) || a.legs.at(-1).arr + walk(a.endWalk || 0) - b.legs.at(-1).arr - walk(b.endWalk || 0) || a.legs.length - b.legs.length || a.legs[0].m - b.legs[0].m)
   const seen = new Set(),
     shown = sorted.filter(p => {
       const k = p.legs.map(l => l.t.id + (board ? l.i : '')).join('/')
@@ -372,6 +464,7 @@ function setup() {
     box.oninput = () => {
       invalidate();
       chosen[field] = ''
+      showTarget()
       updateSubmit()
       if (field === 'from') {
         locationRequest++
@@ -498,6 +591,7 @@ function setup() {
   }
   const preset = params.get('to')
   if (/^\d+$/.test(preset) && Object.hasOwn(data.stops, preset)) select('to', preset)
+  if(selected())locate()
   $('sources').innerHTML = `<details class="block"><summary>${tr('source')}</summary>
  <p>${tr('verified')} · ${dayName(data.verified)}</p>
  ${Object.values(data.lines).map(l=>`<div>${link(l.source===data.sources.jdf?'https://portal.radekpapez.cz/linka/'+l.number:l.source,type(l)+' '+l.number)}<br><small>${dayName(l.start)} – ${dayName(l.end)}</small></div>`).join('')}
@@ -517,6 +611,13 @@ try {
   })
   if (!response.ok) throw Error(response.status)
   data = await response.json()
+  if(target){
+    const paths=Promise.all([import('./walk.mjs?v=12'),fetch('./bus/paths.json?v=12').then(r=>r.json())]).then(([{footpaths},net])=>{
+      routeLength=footpaths(net)
+      if(running&&selected())refresh()
+    }).catch(()=>{})
+    await Promise.race([paths,new Promise(resolve=>setTimeout(resolve,1300))])
+  }
   setup()
 } catch (err) {
   $('message').innerHTML = esc(tr('offline'))+' '+link('https://idos.cz/','IDOS');

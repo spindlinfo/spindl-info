@@ -251,9 +251,6 @@ const Directory = {
     "art": {
       "cs": "https://www.mestospindleruvmlyn.cz/art-spindl"
     },
-    "rock": {
-      "cs": "https://www.rockpoint.cz/prodejny/"
-    },
     "motionSv": {
       "cs": "https://www.skiareal.cz/skola-pujcovna/pujcovny/pujcovna-svaty-petr",
       "en": "https://www.skiareal.cz/en/school-rentals/rentals/rental-svaty-petr",
@@ -268,16 +265,38 @@ const Directory = {
     },
     "rossi": {
       "cs": "https://www.rossisport.cz/"
+    },
+    "resort": {
+      "cs": "https://www.skiareal.cz/informace/o-nas/infocentra",
+      "en": "https://www.skiareal.cz/en/information/about-us/infocentra",
+      "pl": "https://www.skiareal.cz/pl/informacje/o-nas/infocentra",
+      "de": "https://www.skiareal.cz/de/information/ueber-uns/infocentra"
+    },
+    "resortNews": {
+      "cs": "https://www.skiareal.cz/resort/zima/aktuality",
+      "de": "https://www.skiareal.cz/de/ressort/winter/aktuell",
+      "en": "https://www.skiareal.cz/en/ski-resort/winter/news",
+      "pl": "https://www.skiareal.cz/pl/osrodek-narciarski/zima/aktualnosci"
     }
   },
   "stops": {
+    "2150": "Labská",
+    "2151": "parkovací terminál",
     "2152": "Bedřichov, Jánošík",
+    "2153": "Parkoviště P2 - Hromovka a Sv.Petr",
+    "2154": "zotavovna Grand",
     "2155": "Parkoviště P3 - Medvědín",
     "3592": "Vrchlabí, aut.st.",
+    "3594": "Vrchlabí, nemocnice",
     "3601": "Bártlova lávka",
     "3603": "aut.st.",
+    "21332": "Dívčí lávky",
+    "21333": "Medvědí koleno",
+    "21337": "Špindlerova bouda",
+    "23372": "Bedřichov, Montana",
     "23373": "Bedřichov, Harmony",
     "23374": "Bedřichov, Bedřiška",
+    "23375": "Bedřichov, bytovky",
     "23376": "Bedřichov, Artex",
     "23377": "centrum - Lomnice",
     "23378": "Sv.Petr, skiareál",
@@ -304,7 +323,8 @@ const Directory = {
         ],
         "stop": 23374,
         "point": "50.7285967,15.5999058",
-        "second": "vz"
+        "second": "vz",
+        "trip": "wellness-vzh"
       },
       {
         "name": "Resort Špindl – Aquapark",
@@ -320,7 +340,8 @@ const Directory = {
         "hours": "10:00–21:00",
         "stop": 2155,
         "point": "50.7340556,15.6093550",
-        "second": "w2"
+        "second": "w2",
+        "trip": "wellness-w1"
       },
       {
         "name": "Harmony Hotel",
@@ -335,7 +356,8 @@ const Directory = {
         ],
         "hours": "07:00–22:00",
         "stop": 23373,
-        "point": "50.7302889,15.6013092"
+        "point": "50.7302889,15.6013092",
+        "trip": "wellness-w3"
       },
       {
         "name": "Hotel Bedřiška",
@@ -350,7 +372,8 @@ const Directory = {
         ],
         "hours": "10:00–22:00",
         "stop": 23374,
-        "point": "50.7283806,15.5962456"
+        "point": "50.7283806,15.5962456",
+        "trip": "wellness-w4"
       },
       {
         "name": "Hotel Windsor",
@@ -365,7 +388,8 @@ const Directory = {
         ],
         "hours": "12:00–21:00",
         "stop": 23377,
-        "point": "50.7261953,15.6090386"
+        "point": "50.7261953,15.6090386",
+        "trip": "wellness-w5"
       },
       {
         "name": "Hotel Praha",
@@ -380,7 +404,8 @@ const Directory = {
         ],
         "hours": "14:00–21:00",
         "stop": 23377,
-        "point": "50.7257647,15.6097422"
+        "point": "50.7257647,15.6097422",
+        "trip": "wellness-w6"
       },
       {
         "name": "Zotavovna Přední Labská",
@@ -394,7 +419,8 @@ const Directory = {
           "Sauna for day visitors. Confirm minimum group size, price and time in advance."
         ],
         "stop": 3601,
-        "point": "50.6854344,15.5822756"
+        "point": "50.6854344,15.5822756",
+        "trip": "wellness-w7"
       }
     ],
     "fun": [
@@ -410,9 +436,10 @@ const Directory = {
           "Models and play area. Adults CZK 300, under 3 free. No booking needed. Closes at 15:00 on 24 Dec."
         ],
         "hours": "10:00–18:00",
-        "stop": 3603,
+        "stop": 23377,
         "point": "50.7261213,15.6053213",
-        "osm": 656503085
+        "osm": 656503085,
+        "trip": "fun-lego"
       },
       {
         "name": [
@@ -432,7 +459,8 @@ const Directory = {
         ],
         "hours": "14:00–18:00",
         "stop": 23373,
-        "point": "50.7302889,15.6013092"
+        "point": "50.7302889,15.6013092",
+        "trip": "fun-bunker"
       },
       {
         "name": "Harmony · Bowling",
@@ -447,7 +475,8 @@ const Directory = {
         ],
         "hours": null,
         "stop": 23373,
-        "point": "50.7302889,15.6013092"
+        "point": "50.7302889,15.6013092",
+        "trip": "fun-bowl"
       },
       {
         "name": [
@@ -466,7 +495,8 @@ const Directory = {
           "Indoor play area by the lobby bar. Access for day visitors is unconfirmed."
         ],
         "stop": 23373,
-        "point": "50.7302889,15.6013092"
+        "point": "50.7302889,15.6013092",
+        "trip": "fun-play"
       }
     ],
     "shops": [
@@ -488,7 +518,8 @@ const Directory = {
         "sources": [
           "shops",
           "addr146"
-        ]
+        ],
+        "trip": "shops-norma"
       },
       {
         "name": "JIP Potraviny",
@@ -513,7 +544,8 @@ const Directory = {
         "checked": "2026-12-23",
         "sources": [
           "shops"
-        ]
+        ],
+        "trip": "shops-jip"
       },
       {
         "name": "Asia SHOP · Asia Market",
@@ -532,7 +564,8 @@ const Directory = {
         "point": "50.72517,15.60792",
         "sources": [
           "addr124"
-        ]
+        ],
+        "trip": "shops-shops"
       },
       {
         "name": "Drogerie – Suvenýry",
@@ -551,7 +584,8 @@ const Directory = {
         "point": "50.7256744,15.6079492",
         "sources": [
           "addr232"
-        ]
+        ],
+        "trip": "shops-shops2"
       },
       {
         "type": "sport",
@@ -561,7 +595,7 @@ const Directory = {
         "web": "sportalm",
         "point": "50.7260429,15.6055944",
         "osm": 3357253938,
-        "stop": 3603,
+        "stop": 23377,
         "description": [
           "Sportovní móda a doplňky.",
           "Sportmode und Accessoires.",
@@ -578,7 +612,8 @@ const Directory = {
         "sources": [
           "shops"
         ],
-        "building": "Pasáž Špindl"
+        "building": "Pasáž Špindl",
+        "trip": "shops-sportalm"
       },
       {
         "type": "gift",
@@ -588,7 +623,7 @@ const Directory = {
         "web": "shops",
         "point": "50.7261559,15.6055966",
         "osm": 3357253937,
-        "stop": 3603,
+        "stop": 23377,
         "description": [
           "Dárky a suvenýry ze Špindlu.",
           "Geschenke und Souvenirs aus Špindlerův Mlýn.",
@@ -600,7 +635,8 @@ const Directory = {
         "sources": [
           "shops"
         ],
-        "building": "Pasáž Špindl"
+        "building": "Pasáž Špindl",
+        "trip": "shops-shops3"
       },
       {
         "type": "gift",
@@ -620,7 +656,8 @@ const Directory = {
         "checked": "2026-12-23",
         "sources": [
           "art"
-        ]
+        ],
+        "trip": "shops-artisan"
       },
       {
         "type": "sport",
@@ -643,7 +680,8 @@ const Directory = {
           "Sun–Thu 09:00–17:00 · Fri–Sat 09:00–18:00"
         ],
         "checked": "2026-12-23",
-        "sources": []
+        "sources": [],
+        "trip": "shops-summit"
       },
       {
         "type": "sport",
@@ -666,7 +704,8 @@ const Directory = {
           "Mon–Fri 08:30–16:00 · Sat–Sun 08:00–16:00"
         ],
         "checked": "2026-12-23",
-        "sources": []
+        "sources": [],
+        "trip": "shops-summit2"
       },
       {
         "type": "sport",
@@ -689,7 +728,8 @@ const Directory = {
           "Daily 08:00–16:30"
         ],
         "checked": "2026-12-23",
-        "sources": []
+        "sources": [],
+        "trip": "shops-summit3"
       },
       {
         "type": "sport",
@@ -698,7 +738,7 @@ const Directory = {
         "phone": "770 160 472",
         "web": "summit",
         "point": "50.726686,15.605796",
-        "stop": 3603,
+        "stop": 23377,
         "description": [
           "Sportovní móda a doplňky.",
           "Sportmode und Accessoires.",
@@ -712,29 +752,8 @@ const Directory = {
           "Daily 08:00–20:00"
         ],
         "checked": "2026-12-23",
-        "sources": []
-      },
-      {
-        "type": "sport",
-        "name": "Rock Point",
-        "address": "Špindlerův Mlýn 297",
-        "phone": "722 955 218",
-        "web": "shops",
-        "point": "50.7248188,15.6081413",
-        "osm": 656503105,
-        "stop": 23377,
-        "description": [
-          "Outdoorové oblečení a vybavení. Prodejna chybí v seznamu řetězce. Před cestou zavolejte.",
-          "Outdoorbekleidung und Ausrüstung. Nicht im Filialverzeichnis. Bitte vorher anrufen.",
-          "Odzież i sprzęt turystyczny. Brak na liście sklepów sieci. Najpierw zadzwoń.",
-          "Outdoor clothing and gear. Missing from the chain’s store list. Call before visiting."
-        ],
-        "hours": null,
-        "checked": "2026-12-23",
-        "sources": [
-          "rock"
-        ],
-        "pending": true
+        "sources": [],
+        "trip": "shops-summit4"
       },
       {
         "type": "sport",
@@ -759,7 +778,8 @@ const Directory = {
         "checked": "2026-12-23",
         "sources": [
           "shops"
-        ]
+        ],
+        "trip": "shops-msport"
       },
       {
         "type": "both",
@@ -786,7 +806,8 @@ const Directory = {
         "sources": [
           "shops",
           "rossi"
-        ]
+        ],
+        "trip": "shops-rossic"
       },
       {
         "type": "sport",
@@ -811,7 +832,8 @@ const Directory = {
         "checked": "2026-12-23",
         "sources": [
           "shops"
-        ]
+        ],
+        "trip": "shops-rev"
       },
       {
         "type": "sport",
@@ -837,7 +859,8 @@ const Directory = {
         "checked": "2026-12-23",
         "sources": [
           "shops"
-        ]
+        ],
+        "trip": "shops-bogner"
       },
       {
         "type": "both",
@@ -864,7 +887,8 @@ const Directory = {
         "sources": [
           "shops",
           "motion"
-        ]
+        ],
+        "trip": "shops-motionSv"
       },
       {
         "type": "both",
@@ -891,7 +915,8 @@ const Directory = {
         "sources": [
           "shops",
           "motion"
-        ]
+        ],
+        "trip": "shops-motionMe"
       }
     ],
     "bread": [
@@ -906,7 +931,10 @@ const Directory = {
           "Świeże pieczywo. Źródła podają różne numery (278/289). Zadzwoń przed wizytą.",
           "Fresh baked goods. Sources disagree on the building number (278/289). Call before visiting."
         ],
-        "hours": null
+        "hours": null,
+        "stop": 23377,
+        "point": "50.725066,15.609075",
+        "trip": "bread-dol"
       },
       {
         "name": "Š.PEKÁRNA · NÁŠ CHLÉB",
@@ -918,7 +946,10 @@ const Directory = {
           "Frische Backwaren",
           "Świeże pieczywo",
           "Fresh baked goods"
-        ]
+        ],
+        "stop": 23377,
+        "point": "50.7256744,15.6079492",
+        "trip": "bread-bread"
       },
       {
         "name": "Bogner Pavilon",
@@ -934,7 +965,8 @@ const Directory = {
         "hours": null,
         "stop": 3603,
         "point": "50.725184,15.6055998",
-        "osm": 846942259
+        "osm": 846942259,
+        "trip": "bread-cake"
       }
     ],
     "health": [
@@ -950,7 +982,9 @@ const Directory = {
           "Mountain rescue dispatcher"
         ],
         "hours": null,
-        "stop": 23377
+        "stop": 23377,
+        "point": "50.7247944,15.6096167",
+        "trip": "health-hs"
       },
       {
         "name": [
@@ -969,9 +1003,10 @@ const Directory = {
           "Pharmacy in the Špindl arcade"
         ],
         "hours": null,
-        "stop": 3603,
+        "stop": 23377,
         "point": "50.7261213,15.6053213",
-        "osm": 656503085
+        "osm": 656503085,
+        "trip": "health-health"
       },
       {
         "name": "Ambulance Penta",
@@ -992,7 +1027,8 @@ const Directory = {
         ],
         "stop": 23377,
         "point": "50.7250087,15.6089989",
-        "osm": 656503146
+        "osm": 656503146,
+        "trip": "health-gp"
       },
       {
         "name": "MUDr. Dita Jindrová",
@@ -1008,7 +1044,8 @@ const Directory = {
         "hours": null,
         "stop": 23377,
         "point": "50.7250087,15.6089989",
-        "osm": 656503146
+        "osm": 656503146,
+        "trip": "health-kid"
       },
       {
         "name": "Medical Centrum · MUDr. Leo Černý",
@@ -1024,7 +1061,8 @@ const Directory = {
         "hours": null,
         "stop": 23377,
         "point": "50.7250087,15.6089989",
-        "osm": 656503146
+        "osm": 656503146,
+        "trip": "health-health2"
       },
       {
         "name": "Policie ČR",
@@ -1036,7 +1074,10 @@ const Directory = {
           "Polizeidienststelle, allgemeine Auskünfte",
           "Komisariat, sprawy niewymagające pilnej interwencji",
           "Local police, non-emergency enquiries"
-        ]
+        ],
+        "stop": 2153,
+        "point": "50.7253624,15.6026387",
+        "trip": "health-police"
       },
       {
         "name": "Nemocnice Vrchlabí",
@@ -1048,7 +1089,10 @@ const Directory = {
           "Krankenhaus außerhalb des Ortes. Zentrale.",
           "Szpital poza miastem. Centrala.",
           "Hospital outside town. Switchboard."
-        ]
+        ],
+        "stop": 3594,
+        "point": "50.622412,15.6088939",
+        "trip": "health-hospital"
       },
       {
         "name": "Ambuvet · Vrchlabí",
@@ -1068,7 +1112,8 @@ const Directory = {
           "Closed 23.–27.12.2026, 31.12.2026–3.1.2027"
         ],
         "stop": 3592,
-        "point": "50.621089,15.615369"
+        "point": "50.621089,15.615369",
+        "trip": "health-vet"
       }
     ],
     "services": [
@@ -1090,7 +1135,8 @@ const Directory = {
           "Closed 24.–25.12.2026 · Regular hours Mon–Fri 09:00–12:00 / 12:30–16:00"
         ],
         "stop": 23377,
-        "point": "50.725334,15.606734"
+        "point": "50.725334,15.606734",
+        "trip": "services-post"
       },
       {
         "name": "GO TAXI",
@@ -1116,7 +1162,9 @@ const Directory = {
           "Hairdresser by appointment, first floor"
         ],
         "hours": null,
-        "stop": 23377
+        "stop": 34852,
+        "point": "50.7271565,15.6262885",
+        "trip": "services-services"
       },
       {
         "name": "Hory voní",
@@ -1132,7 +1180,8 @@ const Directory = {
         "hours": null,
         "stop": 23377,
         "point": "50.7250087,15.6089989",
-        "osm": 656503146
+        "osm": 656503146,
+        "trip": "services-salon"
       },
       {
         "name": "ORLEN · B399",
@@ -1147,7 +1196,8 @@ const Directory = {
         ],
         "stop": 2152,
         "point": "50.7243136,15.5967748",
-        "osm": 12794516212
+        "osm": 12794516212,
+        "trip": "services-fuel"
       },
       {
         "name": "Harmony · INCH DUO",
@@ -1161,7 +1211,8 @@ const Directory = {
           "EV charging 2 × 22 kW, CZK 18/kWh. Check access and parking fees for day visitors."
         ],
         "stop": 23373,
-        "point": "50.7302889,15.6013092"
+        "point": "50.7302889,15.6013092",
+        "trip": "services-charge"
       },
       {
         "name": [
@@ -1180,7 +1231,8 @@ const Directory = {
           "At reception for guests. Public access unconfirmed."
         ],
         "stop": 23373,
-        "point": "50.7302889,15.6013092"
+        "point": "50.7302889,15.6013092",
+        "trip": "services-bags"
       }
     ],
     "money": [
@@ -1207,7 +1259,8 @@ const Directory = {
         "contactless": true,
         "sources": [
           "banklist"
-        ]
+        ],
+        "trip": "money-mon92"
       },
       {
         "type": "bank",
@@ -1227,7 +1280,8 @@ const Directory = {
         "contactless": true,
         "sources": [
           "banklist"
-        ]
+        ],
+        "trip": "money-mon106"
       },
       {
         "type": "bank",
@@ -1245,7 +1299,8 @@ const Directory = {
         "hours": "24/7",
         "checked": "2026-12-23",
         "contactless": true,
-        "sources": []
+        "sources": [],
+        "trip": "money-kb"
       },
       {
         "type": "bank",
@@ -1266,7 +1321,8 @@ const Directory = {
         "contactless": true,
         "sources": [
           "banklist"
-        ]
+        ],
+        "trip": "money-uni"
       },
       {
         "type": "bank",
@@ -1292,7 +1348,8 @@ const Directory = {
         "sources": [
           "csol"
         ],
-        "terminal": "S1AC0308"
+        "terminal": "S1AC0308",
+        "trip": "money-csob"
       },
       {
         "type": "bank",
@@ -1314,7 +1371,8 @@ const Directory = {
         "sources": [
           "banklist"
         ],
-        "terminal": "CS6068"
+        "terminal": "CS6068",
+        "trip": "money-csas"
       },
       {
         "type": "independent",
@@ -1341,7 +1399,8 @@ const Directory = {
           "Euronet · häufige Fragen",
           "Euronet · częste pytania",
           "Euronet · FAQ"
-        ]
+        ],
+        "trip": "money-euro"
       },
       {
         "type": "independent",
@@ -1368,7 +1427,8 @@ const Directory = {
           "Euronet · häufige Fragen",
           "Euronet · częste pytania",
           "Euronet · FAQ"
-        ]
+        ],
+        "trip": "money-euro2"
       },
       {
         "type": "independent",
@@ -1376,7 +1436,7 @@ const Directory = {
         "name": "Euronet · Bedřichov 40",
         "address": "Bedřichov 40",
         "point": "50.726442,15.605691",
-        "stop": 3603,
+        "stop": 23377,
         "description": [
           "Před cestou ověřte provoz a přístup pro veřejnost. Pozor na možný poplatek a nevýhodný přepočet měny.",
           "Betrieb und öffentlichen Zugang vorab prüfen. Zusätzliche Gebühren und ungünstige Umrechnung möglich.",
@@ -1395,7 +1455,8 @@ const Directory = {
           "Euronet · häufige Fragen",
           "Euronet · częste pytania",
           "Euronet · FAQ"
-        ]
+        ],
+        "trip": "money-euro3"
       }
     ],
     "wc": [
@@ -1418,7 +1479,8 @@ const Directory = {
         "hours": null,
         "stop": 3603,
         "point": "50.7241274,15.604354",
-        "osm": 2391783274
+        "osm": 2391783274,
+        "trip": "wc-services"
       },
       {
         "name": "WC · Medvědín",
@@ -1434,7 +1496,8 @@ const Directory = {
         "hours": null,
         "stop": 2155,
         "point": "50.7338,15.6066028",
-        "osm": 324243505
+        "osm": 324243505,
+        "trip": "wc-services2"
       },
       {
         "name": "WC · Svatý Petr",
@@ -1450,7 +1513,8 @@ const Directory = {
         "hours": null,
         "stop": 23378,
         "point": "50.7207919,15.6130857",
-        "osm": 7813819447
+        "osm": 7813819447,
+        "trip": "wc-services3"
       }
     ],
     "info": [
@@ -1468,7 +1532,8 @@ const Directory = {
         "hours": "09:00–11:30 / 12:30–17:00",
         "stop": 23377,
         "point": "50.7251319,15.6085921",
-        "osm": 4428647881
+        "osm": 4428647881,
+        "trip": "info-tic"
       },
       {
         "name": "KRNAP",
@@ -1489,7 +1554,8 @@ const Directory = {
         ],
         "stop": 23377,
         "point": "50.7248188,15.6081413",
-        "osm": 656503105
+        "osm": 656503105,
+        "trip": "info-park"
       },
       {
         "name": "Infocentrum Špindl.info",
@@ -1520,7 +1586,140 @@ const Directory = {
             "Christmas Eve 24 Dec 2026"
           ],
           "time": "09:00–12:00 / 12:30–17:00"
-        }
+        },
+        "trip": "info-ic"
+      },
+      {
+        "name": [
+          "Infocentrum Skiareálu · Svatý Petr",
+          "Skigebiet · Kundencenter · Svatý Petr",
+          "Ośrodek narciarski · punkt obsługi · Svatý Petr",
+          "Ski resort · customer centre · Svatý Petr"
+        ],
+        "address": "Skiareál Svatý Petr",
+        "web": "resort",
+        "phone": "499 467 458",
+        "other": "727 983 037",
+        "email": "infosv@skiareal.cz",
+        "point": "50.7208598,15.6120444",
+        "stop": 23378,
+        "checked": "2026-12-23",
+        "sources": [
+          "resortNews"
+        ],
+        "pin": "https://mapy.com/s/kamohunere",
+        "hours": [
+          "Zima 08:00–16:00",
+          "Winter 08:00–16:00",
+          "Zima 08:00–16:00",
+          "Winter 08:00–16:00"
+        ],
+        "description": [
+          "Skipasy, Gopass, lanovky a služby areálu. Zima i léto podle provozu lanovky.",
+          "Skipässe, Gopass, Lifte und Angebote im Skigebiet. Winter und Sommer je nach Liftbetrieb.",
+          "Karnety, Gopass, wyciągi i usługi ośrodka. Zimą i latem, zależnie od pracy kolei.",
+          "Ski passes, Gopass, lifts and resort services. Winter and summer, subject to lift operation."
+        ],
+        "trip": "info-resort"
+      },
+      {
+        "name": [
+          "Infocentrum Skiareálu · Medvědín",
+          "Skigebiet · Kundencenter · Medvědín",
+          "Ośrodek narciarski · punkt obsługi · Medvědín",
+          "Ski resort · customer centre · Medvědín"
+        ],
+        "address": "Skiareál Medvědín",
+        "web": "resort",
+        "phone": "499 467 429",
+        "other": "724 388 177",
+        "email": "infomedvedin@skiareal.cz",
+        "point": "50.7334394,15.6065379",
+        "stop": 2155,
+        "checked": "2026-12-23",
+        "sources": [
+          "resortNews"
+        ],
+        "pin": "https://mapy.com/s/pemuralava",
+        "hours": [
+          "Zima 08:00–16:30",
+          "Winter 08:00–16:30",
+          "Zima 08:00–16:30",
+          "Winter 08:00–16:30"
+        ],
+        "description": [
+          "Skipasy, Gopass, lanovky a služby areálu. Zima i léto podle provozu lanovky.",
+          "Skipässe, Gopass, Lifte und Angebote im Skigebiet. Winter und Sommer je nach Liftbetrieb.",
+          "Karnety, Gopass, wyciągi i usługi ośrodka. Zimą i latem, zależnie od pracy kolei.",
+          "Ski passes, Gopass, lifts and resort services. Winter and summer, subject to lift operation."
+        ],
+        "trip": "info-resort2"
+      },
+      {
+        "name": [
+          "Infocentrum Skiareálu · Hromovka",
+          "Skigebiet · Kundencenter · Hromovka",
+          "Ośrodek narciarski · punkt obsługi · Hromovka",
+          "Ski resort · customer centre · Hromovka"
+        ],
+        "address": "Skiareál Hromovka",
+        "web": "resort",
+        "phone": "499 467 101",
+        "other": "725 372 361",
+        "email": "info@skiareal.cz",
+        "point": "50.7243782,15.6005458",
+        "stop": 2153,
+        "checked": "2026-12-23",
+        "sources": [
+          "resortNews"
+        ],
+        "pin": "https://mapy.com/s/nevesehafu",
+        "hours": [
+          "Zima 08:00–16:30",
+          "Winter 08:00–16:30",
+          "Zima 08:00–16:30",
+          "Winter 08:00–16:30"
+        ],
+        "description": [
+          "Skipasy, Gopass, lanovky a služby areálu. Zimní provoz podle lanovky. Letní provoz nepotvrzen.",
+          "Skipässe, Gopass, Lifte und Angebote im Skigebiet. Im Winter je nach Liftbetrieb. Sommerbetrieb nicht bestätigt.",
+          "Karnety, Gopass, wyciągi i usługi ośrodka. Zimą zgodnie z pracą kolei. Latem brak potwierdzenia.",
+          "Ski passes, Gopass, lifts and resort services. Winter service subject to lift operation. Summer opening unconfirmed."
+        ],
+        "trip": "info-resort3"
+      },
+      {
+        "name": [
+          "Infocentrum Skiareálu · Terminál P1 · Labská přehrada",
+          "Skigebiet · Kundencenter · Terminál P1 · Labská přehrada",
+          "Ośrodek narciarski · punkt obsługi · Terminál P1 · Labská přehrada",
+          "Ski resort · customer centre · Terminál P1 · Labská přehrada"
+        ],
+        "address": "Labská přehrada · P1",
+        "web": "resort",
+        "phone": "499 467 101",
+        "other": null,
+        "email": "infoterminalp1@skiareal.cz",
+        "point": "50.7231564,15.5924052",
+        "stop": 2151,
+        "checked": "2026-12-23",
+        "sources": [
+          "resortNews"
+        ],
+        "pin": "https://mapy.com/s/gurovapafu",
+        "hours": [
+          "Zima 08:00–16:30",
+          "Winter 08:00–16:30",
+          "Zima 08:00–16:30",
+          "Winter 08:00–16:30"
+        ],
+        "description": [
+          "Skipasy, Gopass, lanovky a služby areálu. Zimní provoz podle lanovky. Letní provoz nepotvrzen.",
+          "Skipässe, Gopass, Lifte und Angebote im Skigebiet. Im Winter je nach Liftbetrieb. Sommerbetrieb nicht bestätigt.",
+          "Karnety, Gopass, wyciągi i usługi ośrodka. Zimą zgodnie z pracą kolei. Latem brak potwierdzenia.",
+          "Ski passes, Gopass, lifts and resort services. Winter service subject to lift operation. Summer opening unconfirmed."
+        ],
+        "trip": "info-resort4"
       }
     ]
   },
@@ -1593,7 +1792,8 @@ const Directory = {
       "The currency exchange operates at the information desk in the post office building. Ask about the rate and fees before exchanging cash for CZK."
     ],
     "pending": false,
-    "verifiedInPerson": true
+    "verifiedInPerson": true,
+    "trip": "money-exchange"
   },
   "advice": [
     [

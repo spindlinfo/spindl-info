@@ -87,7 +87,7 @@ export function planner(db) {
     min,
     gps,
     only,
-    board = false
+    access = distance, buffer = 0, withinDay = false, board = false
   }) {
     let origins = from ? [{
       id: from,
@@ -97,6 +97,7 @@ export function planner(db) {
     const checked = new Set()
     for (const d of dates) {
       if (d < date) continue
+      if (withinDay && d !== date) break
       const start = d === date ? min : 0
       const signature = start + ':' + dayTrips(d).map(t => t.id).join(',')
       if (checked.has(signature)) continue
@@ -112,12 +113,12 @@ export function planner(db) {
         if (id === to) continue
         for (const l of at.get(id) || []) {
           if (only && l.t.line.number !== only || l.dep < start) continue
-          const meters = gps && !from ? distance(gps, l.t.points[l.i]) : m
+          const meters = gps && !from ? access(gps, l.t.points[l.i]) : m
           if (meters > 1500) continue
           const first = {
             ...l,
             m: meters,
-            late: l.dep < start + walk(meters)
+            late: l.dep < start + walk(meters) + (gps && !from ? buffer : 0)
           }
           if (board) {
             let j = l.t.calls.length - 1
@@ -140,7 +141,7 @@ export function planner(db) {
               if (path.id === to || path.id === id) continue
 
               for (const next of at.get(path.id) || []) {
-                const between = distance(l.t.points[j], next.t.points[next.i])
+                const between = access(l.t.points[j], next.t.points[next.i])
                 const ready = b[1] + 5 + walk(between)
                 if (between > 300 || next.t === l.t || next.dep < ready || next.dep - ready > 90) continue
                 const second = finish({

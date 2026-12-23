@@ -45,6 +45,7 @@
     '<h1 class="hero-title">'+escape(title)+'</h1>'+
     (health?emergency.map(([number,...labels])=>button('tel:'+number,number.replace('+420','+420 ')+' · '+t(labels))).join(''):'')+
     '<div class="tap-hint notice-hint">'+(cash?position:note+(category==='shops'?' '+position:''))+(['wellness','fun'].includes(category)?' '+hotel:'')+'</div>'+
+    (category==='info'?'<p class="route-desc">'+t(['Centra Skiareálu řeší skipasy a lanovky. Na Horních Mísečkách je pouze samoobslužný Skipas Point.','Die Skigebietszentren beraten zu Skipässen und Liften. In Horní Mísečky gibt es nur einen Selbstbedienungsautomaten (Skipas Point).','Punkty ośrodka obsługują karnety i wyciągi. W Horních Mísečkach jest tylko samoobsługowy Skipas Point.','Resort centres handle ski passes and lifts. Horní Mísečky has only a self-service Skipas Point.'])+'</p>':'')+
     advice()+'<div id="geo"></div><div id="cards"></div>'+
     (health?external('dent',['Zubní pohotovost · rozpis VZP','Zahnärztlicher Notdienst · VZP','Dyżury stomatologiczne · VZP','Emergency dentists · VZP roster']):'')+
     button('doprava.html?lang='+lang,t(['🚌 Doprava','🚌 Verkehr','🚌 Transport','🚌 Transport']))+
@@ -81,18 +82,21 @@
       const address = r.address && (r.address.includes('Vrchlabí') || r.address.includes('Špindlerův Mlýn') ? r.address : r.address+', Špindlerův Mlýn')
       const exception = r.specialHours ? '<div data-special-hours hidden><strong>'+escape(t(r.specialHours.label))+'</strong><br>'+escape(r.specialHours.time)+'</div>' : ''
       const sub = [distance!=null?'≈ '+distance+' m':null,r.type?t(Directory.types[r.type]):null,r.building,r.address,r.verifiedInPerson?t(['✓ Osobně ověřeno','✓ Vor Ort bestätigt','✓ Potwierdzono na miejscu','✓ Verified in person']):r.pending?verify:null,r.hours&&r.type==='cash'?t(['Infocentrum','Infostelle','Informacja','Info desk'])+' '+t(r.hours):t(r.hours)].filter(Boolean).join(' · ')
-      const query = r.web==='dol'?'Pekařství U Dolského potoka Špindlerův Mlýn':r.point || (r.web==='fuel'?'ORLEN ':'')+address
+      const query = r.web==='dol'&&!r.point?'Pekařství U Dolského potoka Špindlerův Mlýn':r.point || (r.web==='fuel'?'ORLEN ':'')+address
       return '<details name="guide" class="route-card" data-id="'+id+'"'+(id===open?' open':'')+'>'+
         '<summary class="route-trigger"><div class="route-head"><span class="route-number">'+(i+1)+'</span>'+
         '<div class="route-main"><div class="route-topline"><h2 class="route-title">'+escape(t(r.name))+
         '</h2><span class="chevron" aria-hidden="true">⌄</span></div><div class="route-type">'+exception+escape(sub)+'</div></div></div></summary>'+
         '<div class="item-body"><p class="route-desc">'+escape(t(r.description)+(r.contactless?' '+tap:''))+'</p>'+
         (r.phone?button('tel:+420'+r.phone.replaceAll(' ',''),'📞 +420 '+r.phone):'')+
+        (r.other?button('tel:+420'+r.other.replaceAll(' ',''),'📞 +420 '+r.other):'')+
+        (r.email?button('mailto:'+r.email,r.email):'')+
+        (r.web==='resort'?external('resortNews',['Aktuální provoz','Aktueller Betrieb','Aktualne warunki','Operating updates']):'')+
         external(r.web,r.label || (r.web==='vzh'?['Provozní doba','Öffnungszeiten','Godziny otwarcia','Opening hours']:r.second?['Aquapark · ceník','Aquapark · Preise','Aquapark · ceny','Water park · prices']:
           ['Web a informace','Website und Infos','Strona i informacje','Website and details']))+
         external(r.second,r.second==='vz'?['Vodní ráj · ceník','Vodní ráj · Preise','Vodní ráj · ceny','Vodní ráj · prices']:['Wellness · ceník','Wellness · Preise','Wellness · ceny','Wellness · prices'])+
         (address?SpindlMaps.pair(query):'')+
-        (r.stop?button('doprava.html?lang='+lang+'&to='+r.stop,'🚌 '+stops[r.stop]):'')+'</div></details>'
+        (r.trip?Travel.button(r.trip,lang):'')+'</div></details>'
     }).join('')
     updateHours()
   }

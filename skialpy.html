@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12204a"><title>SPINDL info – Skialpinismus</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="cards.css">
-<link rel="stylesheet" href="guide.css?v=261221b">
+<link rel="stylesheet" href="guide.css?v=12">
 <script src="guide.js?v=261221b"></script>
 <script defer src="analytics.js?v=261221b"></script></head>
 <body><main class="card"><section class="top"><div class="logo-box"><img src="hora.png" alt="SPINDL info"></div><div class="subtitle" id="subtitle"></div></section><section class="content" id="content"></section><div class="footer"><a href="https://www.spindleruv-mlyn.com/">WWW.SPINDLERUV-MLYN.COM</a></div></main>
@@ -10,4 +10,4 @@ const requested=new URLSearchParams(location.search).get("lang"); const i=Math.m
 const link=(text,url)=>'<a class="button '+(url.includes("mapy.com/")?"btn-transport":"btn-main")+'" target="_blank" rel="noopener noreferrer" href="'+url+'">'+text+'</a>';
 document.getElementById("content").innerHTML='<a class="button btn-main" href="index.html?lang='+langs[i]+'">'+t(labels.back)+'</a><h1 class="hero-title">'+t(data.title)+'</h1><p class="hero-lead">'+t(data.lead)+'</p><div class="tap-hint notice-hint">'+t(data.notice)+'</div>'+data.links.map(a=>link(t(a[0]),a[1])).join("")+'<div class="section-title">'+t(labels.detail)+'</div>'+data.routes.map((r,n)=>'<details name="guide" class="route-card'+(r.warning?' route-restricted':'')+'"><summary class="route-trigger"><div class="route-head"><span class="route-number">'+(n+1)+'</span><div class="route-main"><div class="route-topline"><span class="route-title">'+r.title+'</span><span class="chevron" aria-hidden="true">⌄</span></div><div class="route-type">'+r.sub+'</div></div></div>'+(r.warning?'<span class="route-warning">'+t(r.warning)+'</span>':'')+'</summary><div class="item-body"><p class="route-desc">'+t(r.desc)+'</p>'+r.links.map(a=>link(t(a[0]),Array.isArray(a[1])?t(a[1]):a[1])).join("")+'</div></details>').join("")+'<p class="tap-hint">'+t(labels.note)+'</p>';
 </script><script src="localized-links.js"></script>
-</body></html>
+<script src="travel.js?v=12"></script></body></html>

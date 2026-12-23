@@ -101,3 +101,5 @@ summary > .chevron { float:right; margin-left:6px; }
 
 body {flex-direction:column}
 body:has(#main-menu) .beta-note {max-width:430px}
+
+.card a.destination-bus {display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:100%;padding:12px 9px;margin:9px 0;min-height:44px;background:#12204a;color:white!important;border-radius:12px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;white-space:normal;grid-column:1/-1}
