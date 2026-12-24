@@ -779,6 +779,16 @@ const Directory = {
         "sources": [
           "shops"
         ],
+        "specialHours": {
+          "until": "2026-12-28T00:00:00+01:00",
+          "label": [
+            "Vánoční otevírací doba (platí místo běžné)",
+            "Weihnachtsöffnungszeiten (statt regulärer Zeiten)",
+            "Świąteczne godziny otwarcia (zamiast zwykłych)",
+            "Christmas opening hours (instead of regular hours)"
+          ],
+          "time": "24.12. 10:00–12:00 · 25.12. 14:00–18:00 · 26.–27.12. 10:00–12:00 / 14:00–18:00"
+        },
         "trip": "shops-msport"
       },
       {
