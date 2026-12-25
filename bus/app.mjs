@@ -387,7 +387,8 @@ function render() {
   }
   const managed=!!selected()
   const list = managed?placeTrips(q):api.search(q)
-  let alternatives = []
+  const explicitStops = !board && !managed && q.from && q.to
+  const alternatives = []
   // The centre is a walking destination as well as a specific stop.
   if (!managed && !board && (q.from === center || q.to === center)) {
     const leave = q.from === center
@@ -399,10 +400,8 @@ function render() {
       } : {
         to: id
       }
-      for (const p of api.search({
-          ...q,
-          ...opts
-        }).slice(0, 5)) {
+      const paths = api.search({ ...q, ...opts })
+      for (const p of explicitStops ? paths : paths.slice(0, 5)) {
         if (p.legs.length !== 1 || p.legs[0].a[0] === p.legs[0].t.calls[p.legs[0].j][0]) continue
         if (leave) p.legs[0].m = m
         else p.endWalk = m
@@ -410,10 +409,12 @@ function render() {
       }
     }
   }
-  // An explicit stop-to-stop search keeps its own departures ahead of walk-to/from alternatives on the same day.
-  const explicitStops = !board && !managed && q.from && q.to
-  const primary = new Set(list)
-  const sorted = (board || managed) ? list : [...list, ...alternatives].sort((a, b) => a.date.localeCompare(b.date) || (explicitStops ? Number(!primary.has(a)) - Number(!primary.has(b)) : 0) || a.legs.at(-1).arr + walk(a.endWalk || 0) - b.legs.at(-1).arr - walk(b.endWalk || 0) || a.legs.length - b.legs.length || a.legs[0].m - b.legs[0].m)
+  const arrival = p => p.legs.at(-1).arr + walk(p.endWalk || 0)
+  // Retain earlier, useful rides on the same circular trip; skip a walk to/from another stop if the exact ride reaches the destination just as soon.
+  const usefulAlternatives = explicitStops ? alternatives.filter(p => !list.some(e =>
+    e.date === p.date && e.legs.length === 1 && e.legs[0].t.id === p.legs[0].t.id && arrival(e) <= arrival(p))) : alternatives
+  // In stop-to-stop mode, the displayed boarding times are chronological.
+  const sorted = (board || managed) ? list : [...list, ...usefulAlternatives].sort((a, b) => a.date.localeCompare(b.date) || (explicitStops ? a.legs[0].dep - b.legs[0].dep : 0) || arrival(a) - arrival(b) || a.legs.length - b.legs.length || a.legs[0].m - b.legs[0].m)
   const seen = new Set(),
     shown = sorted.filter(p => {
       // A circular trip can visit different boarding/alighting calls: those are not duplicate journeys.
