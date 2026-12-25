@@ -410,10 +410,14 @@ function render() {
       }
     }
   }
-  const sorted = (board || managed) ? list : [...list, ...alternatives].sort((a, b) => a.date.localeCompare(b.date) || a.legs.at(-1).arr + walk(a.endWalk || 0) - b.legs.at(-1).arr - walk(b.endWalk || 0) || a.legs.length - b.legs.length || a.legs[0].m - b.legs[0].m)
+  // An explicit stop-to-stop search keeps its own departures ahead of walk-to/from alternatives on the same day.
+  const explicitStops = !board && !managed && q.from && q.to
+  const primary = new Set(list)
+  const sorted = (board || managed) ? list : [...list, ...alternatives].sort((a, b) => a.date.localeCompare(b.date) || (explicitStops ? Number(!primary.has(a)) - Number(!primary.has(b)) : 0) || a.legs.at(-1).arr + walk(a.endWalk || 0) - b.legs.at(-1).arr - walk(b.endWalk || 0) || a.legs.length - b.legs.length || a.legs[0].m - b.legs[0].m)
   const seen = new Set(),
     shown = sorted.filter(p => {
-      const k = p.legs.map(l => l.t.id + (board ? l.i : '')).join('/')
+      // A circular trip can visit different boarding/alighting calls: those are not duplicate journeys.
+      const k = p.legs.map(l => l.t.id + (explicitStops ? ':' + l.i + ':' + l.j : board ? l.i : '')).join('/')
       if (p.date !== sorted[0].date || seen.has(k)) return false
       seen.add(k);
       return true
